@@ -1,0 +1,1870 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Candy &amp; Benjamin · Kansai 2027 Master Daybook (关西10天最终版)</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Jan 23 – Feb 1, 2027 · 10 Days 9 Nights · Kyoto (4N) → Osaka (5N) · Solaniwa Private Onsen, USJ, Biwako Snow, Kobe Luminarie & Capybaras, RM Budget & Bilingual EN/中文">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Candy &amp; Benjamin · Kansai Winter 2027 (关西十天慢游版)">
+<meta property="og:description" content="10D9N · Only 2 Spa Hotels (Kyoto 4N → Osaka 5N) · Solaniwa Private Onsen · Kobe Capybaras &amp; Luminarie · RM 14k Budget · EN / 中文">
+<meta property="og:image" content="https://yeohwh95.github.io/kansai-2027-daybook/images/luminarie.jpg">
+<meta property="og:url" content="https://yeohwh95.github.io/kansai-2027-daybook/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+<style>
+  :root {
+    --bg: #f6f3ed;
+    --surface: #ffffff;
+    --ink: #15252b;
+    --muted: #52646c;
+    --line: #dde4e2;
+    --teal: #146c60;
+    --teal-soft: #e6f4f1;
+    --vermilion: #c6482f;
+    --vermilion-soft: #fdf0ed;
+    --amber: #b86e00;
+    --amber-soft: #fef6e6;
+    --indigo: #172e38;
+    --gold: #ebb248;
+    --radius: 18px;
+    --shadow: 0 10px 30px rgba(20, 38, 45, 0.07);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 15.5px/1.68 system-ui, -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, h4, p { margin: 0; }
+  a { color: var(--teal); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  /* Multi-language toggle */
+  html[data-lang="en"] .zh { display: none !important; }
+  html[data-lang="zh"] .en { display: none !important; }
+
+  /* Hero */
+  .hero {
+    position: relative;
+    background: linear-gradient(125deg, rgba(13,30,38,0.92) 0%, rgba(19,51,61,0.84) 55%, rgba(14,31,38,0.93) 100%),
+                url('images/luminarie.jpg') center/cover no-repeat;
+    color: #f4f9f7;
+    padding: 36px 20px 34px;
+    border-bottom: 4px solid var(--gold);
+  }
+  .hero-inner {
+    max-width: 1180px; margin: 0 auto;
+    display: grid; grid-template-columns: 1.25fr 0.95fr; gap: 28px; align-items: center;
+  }
+  .eyebrow {
+    font-size: 12.5px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase;
+    color: #98ded0; margin-bottom: 10px;
+  }
+  .hero h1 { font-size: clamp(1.95rem, 4.3vw, 3.1rem); line-height: 1.14; letter-spacing: -0.025em; margin-bottom: 12px; }
+  .hero p.lead { color: #d9eae6; max-width: 58ch; font-size: 15.3px; margin-bottom: 18px; }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    border-radius: 11px; padding: 10px 16px; font-weight: 750; font-size: 14px;
+    cursor: pointer; border: none; transition: transform 0.12s ease, background 0.15s ease;
+    text-decoration: none !important;
+  }
+  .btn:active { transform: translateY(1px); }
+  .btn-primary { background: var(--gold); color: #162429; }
+  .btn-primary:hover { background: #f3c160; }
+  .btn-ghost { background: rgba(255,255,255,0.13); color: #fff; border: 1px solid rgba(255,255,255,0.25); }
+  .btn-ghost:hover { background: rgba(255,255,255,0.22); }
+
+  .score-panel {
+    background: rgba(11, 25, 31, 0.76); border: 1px solid rgba(255,255,255,0.18);
+    border-radius: 18px; padding: 18px; backdrop-filter: blur(10px);
+  }
+  .score-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .kpi { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 10px 12px; }
+  .kpi .val { font-size: 1.18rem; font-weight: 850; color: #fff; line-height: 1.2; }
+  .kpi .val.accent { color: #8be6cf; }
+  .kpi .val.gold { color: #f7c96e; }
+  .kpi .lbl { font-size: 11.8px; color: #c4dad5; margin-top: 3px; }
+  .flight-strip {
+    margin-top: 12px; padding-top: 10px; border-top: 1px dashed rgba(255,255,255,0.22);
+    font-size: 12.5px; color: #deedea; line-height: 1.56;
+  }
+
+  /* Sticky Top Bar + Language Toggle */
+  .topnav {
+    position: sticky; top: 0; z-index: 600;
+    background: rgba(246, 243, 237, 0.96); backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+  }
+  .topnav-inner {
+    max-width: 1180px; margin: 0 auto; padding: 9px 16px;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  }
+  .nav-links { display: flex; gap: 7px; overflow-x: auto; scrollbar-width: none; padding: 2px 0; }
+  .nav-links::-webkit-scrollbar { display: none; }
+  .nav-links a {
+    flex: none; padding: 7px 12px; border-radius: 999px; background: #fff;
+    border: 1px solid var(--line); color: var(--ink); font-weight: 700; font-size: 13px; white-space: nowrap;
+  }
+  .nav-links a:hover { background: var(--indigo); color: #fff; border-color: var(--indigo); text-decoration: none; }
+
+  .lang-switch {
+    flex: none; display: inline-flex; background: #e3eae8; padding: 3px;
+    border-radius: 999px; border: 1px solid #cbd7d4;
+  }
+  .lang-btn {
+    border: none; background: transparent; padding: 5px 12px; border-radius: 999px;
+    font-weight: 800; font-size: 12.5px; color: var(--muted); cursor: pointer;
+  }
+  .lang-btn.active { background: var(--indigo); color: #fff; box-shadow: 0 2px 6px rgba(0,0,0,0.16); }
+
+  /* Container */
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 24px 18px 80px; }
+  section.block { margin-bottom: 48px; scroll-margin-top: 72px; }
+  .sec-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; margin-bottom: 16px; }
+  .sec-head h2 { font-size: clamp(1.38rem, 2.6vw, 1.88rem); letter-spacing: -0.02em; color: var(--indigo); }
+  .sec-head .sub { color: var(--muted); font-size: 14.3px; margin-top: 4px; }
+
+  /* Common Components */
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow); }
+  .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+
+  .badge {
+    display: inline-block; font-size: 11.2px; font-weight: 800; letter-spacing: 0.02em;
+    padding: 3px 9px; border-radius: 999px; vertical-align: middle;
+  }
+  .b-red { background: var(--vermilion-soft); color: var(--vermilion); border: 1px solid #f2c9c0; }
+  .b-teal { background: var(--teal-soft); color: var(--teal); border: 1px solid #bce2da; }
+  .b-amber { background: var(--amber-soft); color: var(--amber); border: 1px solid #f1d8a8; }
+  .b-dark { background: #e8eef0; color: var(--indigo); }
+  .b-candy { background: #fcebf3; color: #a62666; border: 1px solid #f3c4dc; }
+  .b-ben { background: #e8f1fc; color: #1956a6; border: 1px solid #c3daf8; }
+  .rm { display: inline-block; background: #eef6f4; color: #0f564c; border: 1px solid #cbe6df; border-radius: 7px; padding: 1px 7px; font-size: 12.8px; font-weight: 800; white-space: nowrap; }
+  .rm small { font-weight: 600; color: #547570; font-size: 11.2px; }
+
+  .callout { border-radius: 12px; padding: 13px 16px; margin: 12px 0; font-size: 14px; }
+  .callout.danger { background: var(--vermilion-soft); border-left: 4px solid var(--vermilion); color: #5c1c10; }
+  .callout.tip { background: var(--teal-soft); border-left: 4px solid var(--teal); color: #103b35; }
+  .callout.amber { background: var(--amber-soft); border-left: 4px solid var(--amber); color: #5c3a00; }
+
+  /* Preview Strip */
+  .strip-wrap { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
+  .strip-card {
+    position: relative; border-radius: 14px; overflow: hidden; aspect-ratio: 16/10;
+    display: block; box-shadow: 0 6px 18px rgba(20,38,45,0.12); border: 1px solid rgba(0,0,0,0.08);
+    transition: transform 0.18s ease;
+  }
+  .strip-card:hover { transform: translateY(-3px); text-decoration: none; }
+  .strip-card img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.35s ease; }
+  .strip-card:hover img { transform: scale(1.06); }
+  .strip-cap { position: absolute; inset: auto 0 0 0; padding: 24px 10px 8px; background: linear-gradient(transparent, rgba(11,22,28,0.88)); color: #fff; }
+  .strip-cap .dtag { font-size: 10.5px; font-weight: 850; color: #9be8d8; letter-spacing: 0.04em; }
+  .strip-cap .dname { font-size: 13px; font-weight: 800; line-height: 1.25; }
+
+  /* Interactive Leaflet Map Section */
+  .map-shell {
+    background: #fff; border: 1px solid var(--line); border-radius: 20px; overflow: hidden; box-shadow: var(--shadow);
+  }
+  .map-toolbar {
+    padding: 12px 16px; background: #f8faf9; border-bottom: 1px solid var(--line);
+    display: flex; flex-wrap: wrap; gap: 7px; align-items: center; justify-content: space-between;
+  }
+  .map-filters { display: flex; flex-wrap: wrap; gap: 6px; }
+  .mfilter {
+    padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line); background: #fff;
+    font-size: 12.6px; font-weight: 750; color: var(--muted); cursor: pointer; transition: all 0.15s;
+  }
+  .mfilter.active { background: var(--indigo); color: #fff; border-color: var(--indigo); }
+  #kansai-map { width: 100%; height: 460px; z-index: 1; }
+  .custom-pin {
+    display: flex; align-items: center; justify-content: center;
+    width: 30px; height: 30px; border-radius: 50%; color: #fff; font-weight: 900; font-size: 12.5px;
+    border: 2.5px solid #fff; box-shadow: 0 4px 12px rgba(0,0,0,0.32);
+  }
+  .leaflet-popup-content-wrapper { border-radius: 14px !important; padding: 0 !important; overflow: hidden; }
+  .leaflet-popup-content { margin: 0 !important; width: 230px !important; }
+  .pop-img { width: 100%; height: 112px; object-fit: cover; display: block; }
+  .pop-body { padding: 10px 12px; font-family: system-ui, 'PingFang SC', sans-serif; }
+  .pop-body h4 { font-size: 14px; color: var(--indigo); margin-bottom: 3px; }
+  .pop-body p { font-size: 12px; color: var(--muted); margin: 0; line-height: 1.45; }
+
+  .rail-legs {
+    display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px;
+    padding: 14px 16px; background: #fafcfb; border-top: 1px solid var(--line);
+  }
+  .leg-card { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; font-size: 12.5px; }
+  .leg-card strong { display: block; color: var(--indigo); font-size: 13px; margin-bottom: 2px; }
+  .leg-card .lmeta { color: var(--muted); }
+
+  /* Hotel Cards with Full Photo Headers */
+  .tab-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+  .tab-btn { padding: 9px 16px; border-radius: 11px; border: 1px solid var(--line); background: #fff; font-weight: 750; font-size: 14px; color: var(--muted); cursor: pointer; }
+  .tab-btn.active { background: var(--indigo); color: #fff; border-color: var(--indigo); }
+  .tab-pane { display: none; }
+  .tab-pane.active { display: block; }
+  .hotel-card {
+    background: #fff; border: 1px solid var(--line); border-radius: 16px; overflow: hidden;
+    display: flex; flex-direction: column; justify-content: space-between; box-shadow: var(--shadow);
+  }
+  .hotel-card.top-pick { border: 2px solid var(--teal); }
+  .hotel-img-box { position: relative; aspect-ratio: 16/10; overflow: hidden; cursor: zoom-in; background: #dce5e4; }
+  .hotel-img-box img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.35s ease; }
+  .hotel-card:hover .hotel-img-box img { transform: scale(1.04); }
+  .hotel-img-badge {
+    position: absolute; top: 10px; left: 10px; background: rgba(16,33,40,0.86); color: #fff;
+    font-size: 11px; font-weight: 800; padding: 3px 10px; border-radius: 999px; backdrop-filter: blur(4px);
+  }
+  .hotel-img-badge.green { background: rgba(20,108,96,0.92); }
+  .hotel-body { padding: 14px 16px 16px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+  .hotel-body h3 { font-size: 15.8px; color: var(--indigo); margin-bottom: 6px; }
+  .hotel-meta { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 9px; }
+  .hotel-body ul { margin: 0 0 12px; padding-left: 17px; font-size: 13.4px; color: var(--muted); }
+  .hotel-body li { margin-bottom: 4px; }
+  .hotel-price {
+    padding-top: 10px; border-top: 1px solid var(--line);
+    display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    font-weight: 800; font-size: 13.8px; color: var(--indigo);
+  }
+
+  /* Photo Feature Cards */
+  .photo-card {
+    background: #fff; border: 1px solid var(--line); border-radius: 16px; overflow: hidden;
+    box-shadow: var(--shadow); display: flex; flex-direction: column; transition: transform 0.16s ease;
+  }
+  .photo-card:hover { transform: translateY(-2px); }
+  .photo-card .pic-box { position: relative; aspect-ratio: 16/10; overflow: hidden; cursor: zoom-in; background: #dfe7e6; }
+  .photo-card .pic-box img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.35s ease; }
+  .photo-card:hover .pic-box img { transform: scale(1.04); }
+  .photo-card .pic-badge { position: absolute; top: 10px; left: 10px; background: rgba(16,33,40,0.84); color: #fff; font-size: 11px; font-weight: 800; padding: 3px 9px; border-radius: 999px; }
+  .photo-card .pic-badge.red { background: rgba(198,72,47,0.92); }
+  .photo-card .pic-body { padding: 13px 15px 15px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+  .photo-card h3 { font-size: 15.2px; color: var(--indigo); margin-bottom: 5px; }
+  .photo-card p { font-size: 13.3px; color: var(--muted); margin-bottom: 10px; }
+  .photo-card .pic-meta { display: flex; justify-content: space-between; align-items: center; gap: 6px; padding-top: 8px; border-top: 1px solid #edf2f1; font-size: 12.4px; font-weight: 750; color: var(--teal); }
+
+  /* Wishlist grid */
+  .wish-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  .wish-item {
+    background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 11px 13px;
+    display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; font-size: 13.5px;
+  }
+  .wish-item strong { display: block; color: var(--indigo); font-size: 14px; }
+  .wish-item span.wsub { color: var(--muted); font-size: 12.5px; }
+
+  /* Daybook Cards */
+  .day-pills { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 18px; }
+  .day-pills a { padding: 6px 11px; border-radius: 9px; background: #fff; border: 1px solid var(--line); font-size: 13px; font-weight: 750; color: var(--indigo); }
+  .day-pills a:hover { background: var(--teal-soft); border-color: var(--teal); text-decoration: none; }
+
+  .day-card { background: #fff; border: 1px solid var(--line); border-radius: 20px; margin-bottom: 24px; overflow: hidden; box-shadow: var(--shadow); scroll-margin-top: 72px; }
+  .day-photos { display: grid; gap: 3px; background: #14262d; }
+  .day-photos.p1 { grid-template-columns: 1fr; }
+  .day-photos.p2 { grid-template-columns: 1fr 1fr; }
+  .day-photos.p3 { grid-template-columns: 1.2fr 1fr 1fr; }
+  .day-photo-tile { position: relative; height: 215px; overflow: hidden; cursor: zoom-in; }
+  .day-photo-tile img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.35s ease; }
+  .day-photo-tile:hover img { transform: scale(1.04); }
+  .day-photo-tile span.pcap {
+    position: absolute; bottom: 8px; left: 10px; background: rgba(13,26,33,0.78); color: #f5faf9;
+    font-size: 11.4px; font-weight: 700; padding: 3px 9px; border-radius: 999px;
+  }
+  .day-head {
+    background: linear-gradient(115deg, #eaf4f1 0%, #f8fafa 100%);
+    padding: 16px 20px; border-bottom: 1px solid var(--line);
+    display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap;
+  }
+  .day-head.special { background: linear-gradient(115deg, #fdf1e6 0%, #faf6f1 100%); }
+  .day-date { font-size: 12.5px; font-weight: 850; color: var(--teal); letter-spacing: 0.04em; text-transform: uppercase; }
+  .day-head.special .day-date { color: var(--vermilion); }
+  .day-head h3 { font-size: 1.26rem; margin: 3px 0 4px; color: var(--indigo); }
+  .day-sub { font-size: 13.7px; color: var(--muted); }
+  .day-tags { display: flex; gap: 6px; flex-wrap: wrap; }
+
+  .step-list { padding: 4px 0; }
+  .step { display: grid; grid-template-columns: 114px minmax(0, 1fr); gap: 14px; padding: 12px 20px; border-bottom: 1px solid #edf2f1; }
+  .step:last-child { border-bottom: none; }
+  .step-time { font-weight: 850; color: var(--teal); font-size: 13.5px; white-space: nowrap; }
+  .step-body h4 { font-size: 14.8px; color: var(--indigo); margin-bottom: 3px; }
+  .step-body p { font-size: 13.8px; color: var(--muted); }
+  .step-foot { background: #f8faf9; border-top: 1px solid var(--line); padding: 11px 20px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; font-size: 13.3px; }
+
+  /* Apps & Packing Cards */
+  .app-card {
+    background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 15px;
+    display: flex; gap: 12px; align-items: flex-start; box-shadow: var(--shadow);
+  }
+  .app-ico {
+    flex: none; width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center;
+    font-size: 22px; background: var(--teal-soft); border: 1px solid #c3e4dc;
+  }
+  .app-card h4 { font-size: 14.8px; color: var(--indigo); margin-bottom: 3px; }
+  .app-card p { font-size: 13.2px; color: var(--muted); }
+
+  /* Budget Builder */
+  .budget-grid { display: grid; grid-template-columns: 1.18fr 0.82fr; gap: 18px; align-items: start; }
+  .control-group { margin-bottom: 15px; padding-bottom: 13px; border-bottom: 1px dashed var(--line); }
+  .control-group:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+  .control-group label.grp-title { display: block; font-weight: 800; font-size: 14px; color: var(--indigo); margin-bottom: 8px; }
+  .opt-row { display: flex; flex-wrap: wrap; gap: 7px; }
+  .choice-pill { display: inline-flex; align-items: center; gap: 6px; padding: 7px 11px; border-radius: 10px; border: 1px solid var(--line); background: #fafcfb; font-size: 13px; font-weight: 650; cursor: pointer; user-select: none; }
+  .choice-pill input { accent-color: var(--teal); margin: 0; }
+  .choice-pill.selected { background: var(--teal-soft); border-color: var(--teal); color: var(--indigo); }
+
+  .summary-sticky { position: sticky; top: 68px; background: var(--indigo); color: #f4f9f7; border-radius: 18px; padding: 20px; box-shadow: 0 12px 32px rgba(20,38,45,0.18); }
+  .summary-sticky .big-num { font-size: 2.25rem; font-weight: 900; color: var(--gold); line-height: 1.1; margin: 6px 0 4px; }
+  .summary-sticky .big-num.under { color: #79ebc9; }
+  .summary-line { display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px solid rgba(255,255,255,0.1); font-size: 13.4px; }
+  .summary-line.muted { color: #b9d3ce; }
+  .meter-track { height: 10px; border-radius: 999px; background: rgba(255,255,255,0.15); overflow: hidden; margin: 12px 0 6px; }
+  .meter-fill { height: 100%; background: linear-gradient(90deg, #52d1b2, #f5be54, #e7694f); border-radius: 999px; transition: width 0.25s ease; }
+
+  /* Checklists */
+  .check-item { display: flex; align-items: flex-start; gap: 10px; padding: 9px 12px; border-radius: 10px; border: 1px solid var(--line); background: #fff; margin-bottom: 7px; cursor: pointer; font-size: 13.6px; }
+  .check-item input { margin-top: 3px; width: 17px; height: 17px; accent-color: var(--teal); flex: none; }
+  .check-item.done { background: #f3f9f7; opacity: 0.68; text-decoration: line-through; }
+
+  /* Modals */
+  .modal-backdrop { display: none; position: fixed; inset: 0; z-index: 900; background: rgba(12, 24, 30, 0.84); backdrop-filter: blur(6px); padding: 20px; align-items: center; justify-content: center; }
+  .modal-backdrop.open { display: flex; }
+  .modal-box { background: #fff; max-width: 560px; width: 100%; border-radius: 20px; padding: 24px; box-shadow: 0 20px 60px rgba(0,0,0,0.35); }
+  .jp-card { background: #fdf6f4; border: 2px solid var(--vermilion); border-radius: 14px; padding: 18px; margin: 14px 0; font-size: 19px; font-weight: 800; line-height: 1.65; color: #21100d; }
+  .lightbox-inner { max-width: 960px; width: 100%; text-align: center; }
+  .lightbox-inner img { max-width: 100%; max-height: 82vh; border-radius: 14px; box-shadow: 0 20px 60px rgba(0,0,0,0.5); }
+  .lightbox-cap { color: #eef7f5; margin-top: 10px; font-weight: 700; font-size: 15px; }
+
+  footer.credits { border-top: 1px solid var(--line); padding: 20px 0 10px; color: var(--muted); font-size: 12.5px; text-align: center; }
+
+  @media (max-width: 920px) {
+    .hero-inner, .grid-2, .grid-3, .grid-4, .wish-grid, .budget-grid, .rail-legs { grid-template-columns: 1fr; }
+    .strip-wrap { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .day-photos.p2, .day-photos.p3 { grid-template-columns: 1fr; }
+    .day-photo-tile { height: 190px; }
+    .step { grid-template-columns: 1fr; gap: 4px; }
+    #kansai-map { height: 360px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div>
+      <div class="eyebrow">
+        <span class="en">Final 2027 Kansai Master Daybook · Jan 23 – Feb 1 (10D9N)</span>
+        <span class="zh">2027 关西最终完美版行程 · 1/23 – 2/1（10天9晚）</span>
+      </div>
+      <h1>
+        <span class="en">Candy &amp; Benjamin<br>Kansai Winter 2027</span>
+        <span class="zh">Candy &amp; Benjamin<br>关西冬日十天 · 慢游版</span>
+      </h1>
+      <p class="lead">
+        <span class="en">Built comfortably inside your <strong>RM 14,000 budget</strong> (all prices in <strong>RM</strong>!). <strong>Only 2 hotels for the entire 10 days</strong> (Kyoto 4N → Osaka 5N), spa/onsen/massage hotels <strong>2–6 min from stations</strong>, 90-min <strong>Solaniwa Private Garden Onsen</strong>, 100% of Candy’s wishlist + Japan-only fun &amp; non-beef eats!</span>
+        <span class="zh">轻松稳控在 <strong>RM 14,000 预算内</strong>（全页均标 <strong>RM 马币</strong>！）。全程<strong>只需住 2 间酒店</strong>（京都连住 4 晚 → 大阪连住 5 晚），精选带<strong>天然温泉、大浴场、免费按摩椅与 SPA</strong> 的近车站净房 + <strong>大阪空庭温泉 90 分钟露天私汤</strong>，100% 满足 Candy 愿望清单！</span>
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#replan"><span class="en">10-Day Seamless Plan</span><span class="zh">看 10 天无缝行程</span></a>
+        <a class="btn btn-ghost" href="#budget"><span class="en">RM 14k Budget Builder</span><span class="zh">RM 14k 预算计算器</span></a>
+        <button class="btn btn-ghost" type="button" onclick="openDietaryModal()">🇯🇵 <span class="en">No-Beef Waiter Card</span><span class="zh">日语免牛肉卡</span></button>
+      </div>
+    </div>
+
+    <div class="score-panel">
+      <div class="score-grid">
+        <div class="kpi">
+          <div class="val accent">RM 12,900</div>
+          <div class="lbl"><span class="en">RM 1,100 Under RM 14k Target!</span><span class="zh">比 RM 14k 预算还省 RM 1,100！</span></div>
+        </div>
+        <div class="kpi">
+          <div class="val gold"><span class="en">Only 2 Hotels!</span><span class="zh">全程仅 2 间酒店</span></div>
+          <div class="lbl"><span class="en">Kyoto 4N → Osaka 5N (Easy!)</span><span class="zh">京都4晚→大阪5晚 · 滑雪不退房</span></div>
+        </div>
+        <div class="kpi">
+          <div class="val accent"><span class="en">Spa &amp; Private Onsen</span><span class="zh">私汤 + 按摩 SPA</span></div>
+          <div class="lbl"><span class="en">Solaniwa 90m Bath + Spa Hotels</span><span class="zh">空庭 90m 私汤 + 温泉按摩酒店</span></div>
+        </div>
+        <div class="kpi">
+          <div class="val gold">¥100 ≈ RM 2.65</div>
+          <div class="lbl"><span class="en">All Costs Shown in RM</span><span class="zh">全页统一换算马币标价</span></div>
+        </div>
+      </div>
+      <div class="flight-strip">
+        <strong><span class="en">Confirmed AirAsia X (Paid RM 5,400 · Booking Saved):</span><span class="zh">已确认亚航 X 机票（已付 RM 5,400）：</span></strong><br>
+        ✈️ <span class="en">Out: <strong>Sat 1/23 · 02:15 KUL T2 → 09:45 KIX T1</strong> (D7 532 · 38B/38C)</span><span class="zh">去程：<strong>1/23 六 02:15 KUL T2 → 09:45 KIX T1</strong>（D7 532 · 38B/38C）</span><br>
+        ✈️ <span class="en">Back: <strong>Mon 2/1 · 11:00 KIX T1 → 17:30 KUL T2</strong> (D7 533 · 40B/40C)</span><span class="zh">回程：<strong>2/1 一 11:00 KIX T1 → 17:30 KUL T2</strong>（D7 533 · 40B/40C）</span><br>
+        🧳 <span class="en">20 kg checked + 7 kg carry-on each · Meals &amp; water pre-booked</span><span class="zh">每人来回 20kg 托运 + 7kg 登机 · 已含热餐与水</span><br>
+        🚫 <span class="en"><strong>Dietary:</strong> No Beef / Beef Broth / Beef Tallow · No Matcha · Light Seafood</span><span class="zh"><strong>饮食铁律：</strong>不吃牛肉／牛高汤／牛脂油 · 不吃抹茶 · 少海鲜</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<nav class="topnav">
+  <div class="topnav-inner">
+    <div class="nav-links">
+      <a href="#preview"><span class="en">📸 Overview</span><span class="zh">📸 实景总览</span></a>
+      <a href="#wishlist"><span class="en">💗 Wishlist</span><span class="zh">💗 愿望核对</span></a>
+      <a href="#mapsec"><span class="en">🗺️ Live Map</span><span class="zh">🗺️ 互动地图</span></a>
+      <a href="#hotels"><span class="en">🏨 Hotels</span><span class="zh">🏨 实拍酒店</span></a>
+      <a href="#activities"><span class="en">✨ Activities &amp; Food</span><span class="zh">✨ 必玩必吃</span></a>
+      <a href="#replan"><span class="en">📅 10-Day Plan</span><span class="zh">📅 每日无缝行程</span></a>
+      <a href="#budget"><span class="en">💰 RM Budget</span><span class="zh">💰 RM 预算</span></a>
+      <a href="#apps"><span class="en">📱 Apps</span><span class="zh">📱 必备 App</span></a>
+      <a href="#packing"><span class="en">🧳 Checklist</span><span class="zh">🧳 行李与订票</span></a>
+    </div>
+    <div class="lang-switch" role="group" aria-label="Language switcher">
+      <button class="lang-btn active" id="btn-en" type="button" onclick="setLang('en')">EN</button>
+      <button class="lang-btn" id="btn-zh" type="button" onclick="setLang('zh')">中文</button>
+    </div>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <!-- 10-DAY PHOTO STRIP -->
+  <section class="block" id="preview">
+    <div class="sec-head">
+      <div>
+        <h2><span class="en">10-Day Visual Preview — Click Any Photo to Jump</span><span class="zh">十天实景速览 · 点照片直达当天详细时间表</span></h2>
+        <p class="sub"><span class="en">Balanced pace every day (1–2 main highlights), seamless connections, click any image on this page to view full-screen.</span><span class="zh">每天仅 1–2 个主力亮点、前后衔接无空档，全页任意照片均可点击放大看高清原图。</span></p>
+      </div>
+    </div>
+    <div class="strip-wrap">
+      <a class="strip-card" href="#day1"><img src="images/kyoto_station.jpg" alt="Kyoto Station"><div class="strip-cap"><div class="dtag">D1 · 1/23 SAT</div><div class="dname"><span class="en">Haruka → Kyoto Stn</span><span class="zh">直达京都站休整</span></div></div></a>
+      <a class="strip-card" href="#day2"><img src="images/pontocho.jpg" alt="Pontocho Kyoto"><div class="strip-cap"><div class="dtag">D2 · 1/24 SUN</div><div class="dname"><span class="en">Inari · Craft · Pontocho</span><span class="zh">红鸟居·手作·先斗町</span></div></div></a>
+      <a class="strip-card" href="#day3"><img src="images/kiyomizu.webp" alt="Kiyomizu-dera"><div class="strip-cap"><div class="dtag">D3 · 1/25 MON</div><div class="dname"><span class="en">Kimono · Tofu · Rickshaw</span><span class="zh">和服·汤豆腐·人力车</span></div></div></a>
+      <a class="strip-card" href="#day4"><img src="images/snow.webp" alt="Biwako Valley Ski"><div class="strip-cap"><div class="dtag">D4 · 1/26 TUE</div><div class="dname"><span class="en">Biwako Snow + Hotel Spa</span><span class="zh">琵琶湖滑雪·回酒店泡汤</span></div></div></a>
+      <a class="strip-card" href="#day5"><img src="images/act_solaniwa.jpg" alt="Solaniwa Private Onsen"><div class="strip-cap"><div class="dtag">D5 · 1/27 WED</div><div class="dname"><span class="en">Solaniwa Private Onsen</span><span class="zh">空庭 90m 私汤·大阪烧</span></div></div></a>
+      <a class="strip-card" href="#day6"><img src="images/nintendo.webp" alt="USJ Nintendo"><div class="strip-cap"><div class="dtag">D6 · 1/28 THU</div><div class="dname"><span class="en">USJ Full Day</span><span class="zh">USJ 环球影城</span></div></div></a>
+      <a class="strip-card" href="#day7"><img src="images/act_sumo.jpg" alt="Hirakuza Sumo & Shopping"><div class="strip-cap"><div class="dtag">D7 · 1/29 FRI</div><div class="dname"><span class="en">Omurice · Bags · Sumo/DIY</span><span class="zh">蛋包饭·中古包·相扑/DIY</span></div></div></a>
+      <a class="strip-card" href="#day8"><img src="images/luminarie.jpg" alt="Kobe Luminarie"><div class="strip-cap"><div class="dtag">D8 · 1/30 SAT ★</div><div class="dname"><span class="en">Capybara &amp; Luminarie</span><span class="zh">水豚·港塔·神户光祭</span></div></div></a>
+      <a class="strip-card" href="#day9"><img src="images/nara.webp" alt="Nara Deer"><div class="strip-cap"><div class="dtag">D9 · 1/31 SUN</div><div class="dname"><span class="en">Nara Deer &amp; Imai</span><span class="zh">奈良小鹿·今井乌冬</span></div></div></a>
+      <a class="strip-card" href="#day10"><img src="images/kix.webp" alt="KIX Airport"><div class="strip-cap"><div class="dtag">D10 · 2/1 MON</div><div class="dname"><span class="en">Easy Rapi:t → KIX</span><span class="zh">直达关西机场回马</span></div></div></a>
+    </div>
+  </section>
+
+  <!-- SECTION 1: CANDY & BENJAMIN WISHLIST TRACKER -->
+  <section class="block" id="wishlist">
+    <div class="sec-head">
+      <div>
+        <h2><span class="en">1. Candy &amp; Benjamin Wishlist — 100% Checked Off</span><span class="zh">1. Candy &amp; Benjamin 愿望清单 · 100% 全部安排妥当</span></h2>
+        <p class="sub"><span class="en">Every single food, shop, and activity Candy wanted + Benjamin’s walk-less &amp; Japan-exclusive goals, verified against open days.</span><span class="zh">Candy 点名的吃喝玩乐与购物一项不漏，并融入 Benjamin 的少走路、干净大房与日本限定新体验。</span></p>
+      </div>
+    </div>
+
+    <div class="wish-grid">
+      <div class="wish-item"><div><strong>✓ <span class="en">Okonomiyaki &amp; Konbini</span><span class="zh">大阪烧 &amp; 便利店</span></strong><span class="wsub"><span class="en">D5 Mizuno/Fukutaro pork (Chibo backup) + Lawson/7-11 nights</span><span class="zh">D5 美津の/福太郎猪肉大阪烧 + 每天便利店布丁泡芙</span></span></div><span class="badge b-candy">D1 / D5</span></div>
+      <div class="wish-item"><div><strong>✓ <span class="en">Donburi &amp; Kitsune Udon</span><span class="zh">日式亲子丼 &amp; 豆皮乌冬</span></strong><span class="wsub"><span class="en">D9 Dotonbori Imai Honten (Verified OPEN Sunday!)</span><span class="zh">D9 道顿堀今井本店（已核对周日营业，避开周三公休！）</span></span></div><span class="badge b-candy">D9 Sun</span></div>
+      <div class="wish-item"><div><strong>✓ <span class="en">Classic Tomato Omurice</span><span class="zh">老式番茄鸡肉蛋包饭</span></strong><span class="wsub"><span class="en">D7 Hokkyokusei Shinsaibashi Main Store (11:15)</span><span class="zh">D7 北极星心斋桥本店（睡饱吃午餐，顺路逛街）</span></span></div><span class="badge b-candy">D7 Fri</span></div>
+      <div class="wish-item"><div><strong>✓ <span class="en">Strawberries &amp; Daifuku</span><span class="zh">草莓大福 &amp; 当季白草莓</span></strong><span class="wsub"><span class="en">D7 Strawberry Mania + peak Jan Awayuki/Amaou berries</span><span class="zh">D7 Strawberry Mania 大福 + 大丸/超市买淡雪/古都华草莓</span></span></div><span class="badge b-candy">D7 Fri</span></div>
+      <div class="wish-item"><div><strong>✓ <span class="en">Vintage Bags · Instax · Gacha</span><span class="zh">中古包 · 拍立得相纸 · 扭蛋</span></strong><span class="wsub"><span class="en">D7 KOMEHYO, BRAND OFF, Bic Camera &amp; Bandai Gachapon</span><span class="zh">D7 心斋桥两家中古大店、Bic Camera 相纸、扭蛋/一番赏</span></span></div><span class="badge b-candy">D7 Fri</span></div>
+      <div class="wish-item"><div><strong>✓ <span class="en">USJ Full Day</span><span class="zh">USJ 大阪环球影城</span></strong><span class="wsub"><span class="en">D6 Weekday (Nintendo, Donkey Kong, Harry Potter)</span><span class="zh">D6 平日入园（任天堂、咚奇刚、哈利波特，隔天睡到自然醒）</span></span></div><span class="badge b-candy">D6 Thu</span></div>
+      <div class="wish-item"><div><strong>✓ <span class="en">Couple Kimono + Omamori</span><span class="zh">情侣和服 + 清水寺御守</span></strong><span class="wsub"><span class="en">D3 Weekday Okamoto Kiyomizu + Taxi (No Bus 206!)</span><span class="zh">D3 周一冈本清水店 + 寺内顺买御守（打车免挤巴士！）</span></span></div><span class="badge b-candy">D3 Mon</span></div>
+      <div class="wish-item"><div><strong>✓ <span class="en">Kyoto Tofu &amp; Yakitori</span><span class="zh">京都汤豆腐 &amp; 炭火烧鸟</span></strong><span class="wsub"><span class="en">D3 Okutan Tofu (OPEN Mon!) + D2/D6 Torikizoku Yakitori</span><span class="zh">D3 奥丹清水汤豆腐（周一开！）+ D2/D6 鸟贵族烧鸟</span></span></div><span class="badge b-candy">D3 / D6</span></div>
+      <div class="wish-item"><div><strong>✓ <span class="en">Skiing + Private Onsen + Spa</span><span class="zh">琵琶湖滑雪 + 露天私汤 + 按摩</span></strong><span class="wsub"><span class="en">D4 Hands-free Biwako Ski + D5 Solaniwa 90m Private Garden Bath &amp; Spa!</span><span class="zh">D4 轻装滑雪回酒店泡汤按脚 + D5 大阪空庭 90m 露天私汤与按摩！</span></span></div><span class="badge b-candy">D4 / D5</span></div>
+      <div class="wish-item"><div><strong>✓ <span class="en">Capybaras + Nara Deer</span><span class="zh">神户水豚 + 奈良小鹿大佛</span></strong><span class="wsub"><span class="en">D8 Kobe Animal Kingdom (Indoor!) + D9 Nara Park Bus</span><span class="zh">D8 室内零距离喂水豚 + D9 奈良搭巴士轻松看大佛小鹿</span></span></div><span class="badge b-candy">D8 / D9</span></div>
+      <div class="wish-item"><div><strong>✓ <span class="en">Kobe Port Tower + Luminarie</span><span class="zh">神户港塔 + 第 32 届光之雕像</span></strong><span class="wsub"><span class="en">D8 Sunset Port Tower + Once-a-year Jan 29–Feb 7 Light Fest!</span><span class="zh">D8 港塔日落 + 年度限定神户光祭（就在港塔正下方！）</span></span></div><span class="badge b-ben">D8 Sat ★</span></div>
+      <div class="wish-item"><div><strong>✓ <span class="en">THE HIRAKUZA Sumo Show</span><span class="zh">THE HIRAKUZA 大阪相扑表演</span></strong><span class="wsub"><span class="en">D7 Fri 18:00 at Namba Parks 8F (Optional +RM 690 / 2)</span><span class="zh">D7 周五 18:00 难波 Parks 8 楼（明确保留！可勾选加入预算）</span></span></div><span class="badge b-ben">D7 Opt.</span></div>
+    </div>
+    <div class="callout tip" style="margin-bottom:0;font-size:13.4px;">
+      <strong>🚫 <span class="en">Strictly Excluded as Agreed:</span><span class="zh">严格避开项（已全程把关）：</span></strong>
+      <span class="en">No beef / beef dashi / beef tallow (avoiding Kushikatsu Daruma &amp; Yaekatsu!) · No matcha / Uji · No heavy seafood platters · No VSPO / Escape Rooms / ROUND1 · No steep mountain hikes.</span>
+      <span class="zh">不含牛肉／牛高汤／牛脂油（已避开牛油炸串达摩与八重胜！）· 不排抹茶/宇治 · 不排重海鲜拼盘 · 不排 VSPO / 密室逃脱 / ROUND1 · 不排辛苦爬山。</span>
+    </div>
+  </section>
+
+  <!-- SECTION 2: UPGRADED INTERACTIVE LEAFLET MAP -->
+  <section class="block" id="mapsec">
+    <div class="sec-head">
+      <div>
+        <h2><span class="en">2. Interactive Kansai Route Map &amp; Rail Transfer Times</span><span class="zh">2. 关西高清互动路线地图 &amp; 城际车程与 RM 车费</span></h2>
+        <p class="sub"><span class="en">Click any day button or numbered pin on the map to zoom in, preview real photos, and see exact train times &amp; RM fares!</span><span class="zh">点击下方区域筛选按钮或地图上任意数字坐标，即可缩放查看实景照片、交通时间与两人 RM 车费！</span></p>
+      </div>
+    </div>
+
+    <div class="map-shell">
+      <div class="map-toolbar">
+        <div class="map-filters">
+          <button class="mfilter active" type="button" onclick="filterMap('all', this)"><span class="en">🗺️ Full 2-Hotel Loop</span><span class="zh">🗺️ 2 酒店全程总览</span></button>
+          <button class="mfilter" type="button" onclick="filterMap('kyoto', this)"><span class="en">① Kyoto Base (D1–D4)</span><span class="zh">① 京都站 4 晚</span></button>
+          <button class="mfilter" type="button" onclick="filterMap('biwako', this)"><span class="en">② Biwako Snow Day (D4)</span><span class="zh">② 琵琶湖滑雪</span></button>
+          <button class="mfilter" type="button" onclick="filterMap('osaka', this)"><span class="en">③ Osaka, Solaniwa &amp; USJ (D5–D7)</span><span class="zh">③ 大阪·空庭私汤·USJ</span></button>
+          <button class="mfilter" type="button" onclick="filterMap('kobe', this)"><span class="en">④ Kobe Luminarie (D8)</span><span class="zh">④ 神户水豚+光祭</span></button>
+          <button class="mfilter" type="button" onclick="filterMap('nara', this)"><span class="en">⑤ Nara &amp; KIX (D9–D10)</span><span class="zh">⑤ 奈良+机场</span></button>
+        </div>
+        <span style="font-size:12.2px;color:var(--muted);font-weight:700;"><span class="en">Click pins for photos · Scroll/pinch to zoom</span><span class="zh">点击圆点看实景 · 可自由缩放拖动</span></span>
+      </div>
+
+      <div id="kansai-map"></div>
+
+      <div class="rail-legs">
+        <div class="leg-card">
+          <strong>① KIX → Kyoto (D1)</strong>
+          <div class="lmeta"><span class="en">JR Haruka Direct · 75 min (Nap!)</span><span class="zh">JR Haruka 特急直达 · 75 分钟</span></div>
+          <div style="margin-top:5px;"><span class="rm">RM 143 / 2 <small>(¥5,400)</small></span></div>
+        </div>
+        <div class="leg-card">
+          <strong>② Kyoto ↔ Biwako Ski (D4)</strong>
+          <div class="lmeta"><span class="en">JR Kosei Direct · 35m + 10m Bus (Hands-free!)</span><span class="zh">JR 湖西线直达 · 空手滑雪回酒店泡汤</span></div>
+          <div style="margin-top:5px;"><span class="rm">RM 106 / 2 <small>RT (¥4k)</small></span></div>
+        </div>
+        <div class="leg-card">
+          <strong>③ Kyoto → Osaka Namba (D5)</strong>
+          <div class="lmeta"><span class="en">JR Rapid 29m + Metro 9m (1 Easy Move!)</span><span class="zh">JR 新快速 29m + 地铁 9m（仅搬 1 次家！）</span></div>
+          <div style="margin-top:5px;"><span class="rm">RM 42 / 2 <small>(¥1,600)</small></span></div>
+        </div>
+        <div class="leg-card">
+          <strong>④ Namba ↔ Kobe / Nara (D8/9)</strong>
+          <div class="lmeta"><span class="en">Hanshin 42m · Kintetsu 35m Direct</span><span class="zh">阪神 42m / 近铁 35m 全部直达</span></div>
+          <div style="margin-top:5px;"><span class="rm">RM 45–72 / 2 <small>RT</small></span></div>
+        </div>
+        <div class="leg-card">
+          <strong>⑤ Namba → KIX T1 (D10)</strong>
+          <div class="lmeta"><span class="en">Nankai Direct · 34–44 min</span><span class="zh">南海电铁直达 · 34–44 分钟</span></div>
+          <div style="margin-top:5px;"><span class="rm">RM 52–78 / 2 <small>(¥1,940+)</small></span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="callout tip" style="margin-bottom:0;">
+      <strong>🧳 <span class="en">Zero-Stress 2-Hotel Flow:</span><span class="zh">全程仅换 1 次酒店 · 极致轻松：</span></strong>
+      <span class="en">Stay <strong>4 continuous nights at Kyoto Station</strong> (ski empty-handed on Tue 1/26!) → 1 easy 45-min hop to <strong>Osaka Namba for 5 continuous nights</strong>! Prefer not rolling bags on Wed 1/27? Optional Yamato Takkyubin delivery is just <span class="rm">+RM 140</span> in the budget builder!</span>
+      <span class="zh"><strong>京都站连住 4 晚</strong>（周二空手去滑雪、晚上直接回酒店泡大浴场+按按摩椅！）→ 周三坐 45 分钟电车丝滑搬去<strong>大阪难波连住 5 晚</strong>！若不想推箱换城，也可花 <span class="rm">+RM 140</span> 请酒店直接把大箱寄去大阪！</span>
+    </div>
+  </section>
+
+  <!-- SECTION 3: ALL HOTELS WITH REAL PHOTOS (ONLY 2 BASES: SPA / ONSEN / MASSAGE FORWARD!) -->
+  <section class="block" id="hotels">
+    <div class="sec-head">
+      <div>
+        <h2><span class="en">3. 18 Spa, Onsen &amp; Massage-Friendly Hotels (Only 2 Bases · Sorted by Value · All With Photos!)</span><span class="zh">3. 18 间精选温泉 / SPA / 按摩友好酒店（仅住 2 间 · 含实拍图与 RM）</span></h2>
+        <p class="sub"><span class="en">Prioritized for <strong>in-house natural onsen, sky baths, free massage chairs, in-room massagers &amp; spas</strong> — while staying spotless, spacious (≥18–25㎡) &amp; 1–6 min from stations!</span><span class="zh">优先把带<strong>天然温泉、高空浴场、免费按摩椅、房内按脚机与水疗 SPA</strong> 的干净大房近车站酒店放最前面，性价比拉满！</span></p>
+      </div>
+    </div>
+
+    <div class="tab-bar">
+      <button class="tab-btn active" type="button" onclick="switchHotelTab('kyoto', this)"><span class="en">1. Kyoto Station · 4 Nights (1/23–27) · 8 Options</span><span class="zh">1. 京都站连住 4 晚（1/23–27）· 8 间可选</span></button>
+      <button class="tab-btn" type="button" onclick="switchHotelTab('osaka', this)"><span class="en">2. Osaka Namba · 5 Nights (1/27–2/1) · 10 Options</span><span class="zh">2. 大阪难波连住 5 晚（1/27–2/1）· 10 间可选</span></button>
+    </div>
+
+    <!-- KYOTO HOTELS (8 OPTIONS: TOP SPA/MASSAGE FIRST) -->
+    <div class="tab-pane active" id="tab-kyoto">
+      <div class="callout tip" style="margin-top:0;">
+        <strong>♨️ <span class="en">Best Kyoto Spa &amp; Massage Picks:</span><span class="zh">京都站泡汤+按摩神选：</span></strong>
+        <span class="en">Want lowest cost + big public bath? Pick <strong>Hotel Elcient (RM 960 / 4N)</strong>. Want <strong>real natural hot springs + FREE full-body massage chairs + free nightly ramen &amp; ice cream</strong>? Pick <strong>Dormy Inn Premium Kyoto (RM 1,400 / 4N)</strong> or barefoot tatami <strong>Onyado Nono Kyoto (RM 1,640 / 4N)</strong> — both still keep you <strong>under RM 14,000</strong>!</span>
+        <span class="zh">想省钱又有大浴场：选 <strong>Elcient（4 晚 RM 960）</strong>；想体验<strong>天然露天温泉 + 免费全自动按摩椅 + 馆内按摩 + 免费夜宵拉面/冰棒/养乐多</strong>：闭眼冲 <strong>多美迎京都站前（4 晚 RM 1,400）</strong>或全榻榻米 <strong>御宿野乃京都七条（4 晚 RM 1,640）</strong>，两家照样压在 RM 14,000 总预算内！</span>
+      </div>
+
+      <div class="grid-4" style="margin-bottom:14px;">
+        <div class="hotel-card top-pick">
+          <div class="hotel-img-box" onclick="zoomImg('images/hotel_elcient.webp', 'Hotel Elcient Kyoto Hachijoguchi (2m Walk + Big Bath & Sauna)')">
+            <img src="images/hotel_elcient.webp" alt="Hotel Elcient Kyoto">
+            <span class="hotel-img-badge green"><span class="en">★ CHEAPEST + PUBLIC BATH</span><span class="zh">★ 最低价 + 大浴场桑拿</span></span>
+          </div>
+          <div class="hotel-body">
+            <div>
+              <h3>Hotel Elcient Kyoto Hachijoguchi<br><span style="font-weight:500;font-size:13px;">京都八条口艾尔森特酒店</span></h3>
+              <div class="hotel-meta"><span class="badge b-teal">🚶 2m Hachijo East</span><span class="badge b-dark">♨️ Big Bath + Sauna</span><span class="badge b-dark">📐 20–22㎡ Twin</span></div>
+              <ul>
+                <li><span class="en">Newly renewed, spotless, <strong>large public bath, sauna &amp; on-call in-room massage</strong> right across from AEON Mall!</span><span class="zh">翻新极干净，<strong>免费大浴场+桑拿</strong> + 可约房内按摩，对面就是永旺商场！</span></li>
+              </ul>
+            </div>
+            <div class="hotel-price">
+              <span class="rm">RM 240/N · RM 960 <small>4N</small></span>
+              <a href="https://www.elcient.com/kyoto/en/" target="_blank" rel="noopener"><span class="en">Site ↗</span><span class="zh">官网 ↗</span></a>
+            </div>
+          </div>
+        </div>
+
+        <div class="hotel-card top-pick">
+          <div class="hotel-img-box" onclick="zoomImg('images/hotel_sakura_kyoto.jpg', 'Sakura Terrace The Gallery (2m Walk + Bath, Sauna & Free Drink)')">
+            <img src="images/hotel_sakura_kyoto.jpg" alt="Sakura Terrace The Gallery">
+            <span class="hotel-img-badge green"><span class="en">★ BATH + SAUNA + FREE DRINK</span><span class="zh">★ 大浴场 + 每晚免费酒饮</span></span>
+          </div>
+          <div class="hotel-body">
+            <div>
+              <h3>Sakura Terrace The Gallery<br><span style="font-weight:500;font-size:13px;">樱花露台画廊酒店</span></h3>
+              <div class="hotel-meta"><span class="badge b-teal">🚶 2m Hachijo West</span><span class="badge b-dark">♨️ Bath + Sauna</span><span class="badge b-dark">📐 19–22㎡</span></div>
+              <ul>
+                <li><span class="en">Boutique fire-pit courtyard, spotless public bath &amp; sauna, free coffee/tea + <strong>1 free welcome cocktail nightly!</strong></span><span class="zh">高颜值篝火庭院、免费大浴场桑拿，住客<strong>每晚免费送 1 杯调酒/饮品</strong>！</span></li>
+              </ul>
+            </div>
+            <div class="hotel-price">
+              <span class="rm">RM 280/N · RM 1,120 <small>4N</small></span>
+              <a href="https://www.sakuraterrace-gallery.jp/en/" target="_blank" rel="noopener"><span class="en">Site ↗</span><span class="zh">官网 ↗</span></a>
+            </div>
+          </div>
+        </div>
+
+        <div class="hotel-card top-pick">
+          <div class="hotel-img-box" onclick="zoomImg('images/hotel_dormy_kyoto.jpg', 'Dormy Inn Premium Kyoto Ekimae (Natural Onsen + FREE Massage Chairs!)')">
+            <img src="images/hotel_dormy_kyoto.jpg" alt="Dormy Inn Premium Kyoto Ekimae">
+            <span class="hotel-img-badge green"><span class="en">★ ONSEN + FREE MASSAGE CHAIRS!</span><span class="zh">★ 天然温泉 + 免费按摩椅！</span></span>
+          </div>
+          <div class="hotel-body">
+            <div>
+              <h3>Dormy Inn Premium Kyoto Ekimae<br><span style="font-weight:500;font-size:13px;">天然温泉 花萤之汤 多美迎京都站前</span></h3>
+              <div class="hotel-meta"><span class="badge b-teal">🚶 3m Central Exit</span><span class="badge b-ben">💆 Free Massage Chairs</span><span class="badge b-dark">📐 20㎡ Twin</span></div>
+              <ul>
+                <li><span class="en"><strong>Top-floor natural hot spring + outdoor bath + sauna + FREE massage chairs + body massage + FREE ramen, ice cream &amp; Yakult!</strong></span><span class="zh"><strong>顶楼天然温泉+露天浴池+桑拿+免费全自动按摩椅</strong>+馆内指压，还免费送夜宵拉面、冰棒与养乐多！<em>（选 20㎡ 双床）</em></span></li>
+              </ul>
+            </div>
+            <div class="hotel-price">
+              <span class="rm">RM 350/N · RM 1,400 <small>4N</small></span>
+              <a href="https://dormy-hotels.com/dormyinn/hotels/kyoto/" target="_blank" rel="noopener"><span class="en">Site ↗</span><span class="zh">官网 ↗</span></a>
+            </div>
+          </div>
+        </div>
+
+        <div class="hotel-card top-pick">
+          <div class="hotel-img-box" onclick="zoomImg('images/hotel_onyado_kyoto.jpg', 'Onyado Nono Kyoto Shichijo (Full Tatami + Natural Onsen + Massage Chairs)')">
+            <img src="images/hotel_onyado_kyoto.jpg" alt="Onyado Nono Kyoto Shichijo">
+            <span class="hotel-img-badge green"><span class="en">★ TATAMI ONSEN + MASSAGE CHAIRS</span><span class="zh">★ 榻榻米温泉 + 免费按摩椅</span></span>
+          </div>
+          <div class="hotel-body">
+            <div>
+              <h3>Onyado Nono Kyoto Shichijo<br><span style="font-weight:500;font-size:13px;">天然温泉 莲花之汤 御宿野乃京都七条</span></h3>
+              <div class="hotel-meta"><span class="badge b-teal">🚶 6–7m Kyoto Stn</span><span class="badge b-ben">💆 Free Chairs + Spa</span><span class="badge b-dark">📐 18–24㎡</span></div>
+              <ul>
+                <li><span class="en"><strong>Barefoot ryokan luxury at hotel price!</strong> Multi-pool natural onsen, outdoor bath, sauna, <strong>free massage chairs, body spa &amp; free ramen!</strong></span><span class="zh"><strong>全馆脱鞋榻榻米温泉旅馆感！</strong>超大天然多池温泉+露天风吕+<strong>免费按摩椅</strong>+免费夜宵拉面与冰棒！</span></li>
+              </ul>
+            </div>
+            <div class="hotel-price">
+              <span class="rm">RM 410/N · RM 1,640 <small>4N</small></span>
+              <a href="https://dormy-hotels.com/dormyinn/hotels/nono_kyoto/" target="_blank" rel="noopener"><span class="en">Site ↗</span><span class="zh">官网 ↗</span></a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-4">
+        <div class="hotel-card">
+          <div class="hotel-img-box" onclick="zoomImg('images/hotel_ref_kyoto.jpg', 'REF Kyoto Hachijoguchi by Vessel (Spacious 20-25㎡)')">
+            <img src="images/hotel_ref_kyoto.jpg" alt="REF Kyoto Hachijoguchi">
+            <span class="hotel-img-badge"><span class="en">BIGGEST BUDGET ROOM</span><span class="zh">平价最大空间</span></span>
+          </div>
+          <div class="hotel-body">
+            <div>
+              <h3>REF Kyoto Hachijoguchi<br><span style="font-weight:500;font-size:13px;">京都八条口 REF 酒店</span></h3>
+              <div class="hotel-meta"><span class="badge b-dark">🚶 3–4m Hachijo</span><span class="badge b-dark">📐 20–25㎡ Roomy!</span></div>
+              <ul><li><span class="en">Generous 20–25㎡ warm Japanese wood rooms, spotless cleanliness + free lobby drinks!</span><span class="zh">20–25㎡ 超宽敞原木和风房间，卫生零差评 + 大堂免费欢迎饮品。</span></li></ul>
+            </div>
+            <div class="hotel-price"><span class="rm">RM 270/N · RM 1,080 <small>4N</small></span><a href="https://www.vessel-hotel.jp/ref/kyoto/" target="_blank" rel="noopener"><span class="en">Site ↗</span><span class="zh">官网 ↗</span></a></div>
+          </div>
+        </div>
+
+        <div class="hotel-card">
+          <div class="hotel-img-box" onclick="zoomImg('images/hotel_keihan_kyoto.jpg', 'Hotel Keihan Kyoto Ekiminami (2m from Kyoto Station)')">
+            <img src="images/hotel_keihan_kyoto.jpg" alt="Hotel Keihan Kyoto Ekiminami">
+            <span class="hotel-img-badge"><span class="en">SEPARATED BATH · 200M</span><span class="zh">干湿分离 · 200米</span></span>
+          </div>
+          <div class="hotel-body">
+            <div>
+              <h3>Hotel Keihan Kyoto Ekiminami<br><span style="font-weight:500;font-size:13px;">京阪京都站南酒店</span></h3>
+              <div class="hotel-meta"><span class="badge b-dark">🚶 2m (200m)</span><span class="badge b-dark">📐 19–22㎡</span></div>
+              <ul><li><span class="en">Modern, spotless, dry/wet separated bathroom right across Hachijo Exit!</span><span class="zh">八条口仅 200 米，很新很干净、卫浴干湿分离！</span></li></ul>
+            </div>
+            <div class="hotel-price"><span class="rm">RM 330/N · RM 1,320 <small>4N</small></span><a href="https://www.hotelkeihan.co.jp/kyoto-e/" target="_blank" rel="noopener"><span class="en">Site ↗</span><span class="zh">官网 ↗</span></a></div>
+          </div>
+        </div>
+
+        <div class="hotel-card">
+          <div class="hotel-img-box" onclick="zoomImg('images/hotel_vischio.jpg', 'Hotel Vischio Kyoto by Granvia (2-3m walk + Public Bath)')">
+            <img src="images/hotel_vischio.jpg" alt="Hotel Vischio Kyoto">
+            <span class="hotel-img-badge"><span class="en">PUBLIC BATH + SAUNA</span><span class="zh">格兰比亚大浴场</span></span>
+          </div>
+          <div class="hotel-body">
+            <div>
+              <h3>Hotel Vischio Kyoto<br><span style="font-weight:500;font-size:13px;">京都比偲奇酒店</span></h3>
+              <div class="hotel-meta"><span class="badge b-dark">🚶 2–3m Hachijo</span><span class="badge b-dark">♨️ Bath + Sauna</span></div>
+              <ul><li><span class="en">21–23㎡ Twin fits two 28" bags open, spotless Granvia standard, public bath &amp; sauna!</span><span class="zh">可平摊两个 28 寸大箱，格兰比亚洁癖级卫生 + 大浴场与桑拿！</span></li></ul>
+            </div>
+            <div class="hotel-price"><span class="rm">RM 450/N · RM 1,800 <small>4N</small></span><a href="https://www.hotelvischio-kyoto.com/en/" target="_blank" rel="noopener"><span class="en">Site ↗</span><span class="zh">官网 ↗</span></a></div>
+          </div>
+        </div>
+
+        <div class="hotel-card">
+          <div class="hotel-img-box" onclick="zoomImg('images/hotel_daiwa.jpg', 'Daiwa Roynet Hotel Kyoto Ekimae PREMIER (Next to Yodobashi)')">
+            <img src="images/hotel_daiwa.jpg" alt="Daiwa Roynet Kyoto PREMIER">
+            <span class="hotel-img-badge"><span class="en">BESIDE YODOBASHI</span><span class="zh">友都八喜+罗森旁</span></span>
+          </div>
+          <div class="hotel-body">
+            <div>
+              <h3>Daiwa Roynet PREMIER<br><span style="font-weight:500;font-size:13px;">大和鲁内京都尊贵版</span></h3>
+              <div class="hotel-meta"><span class="badge b-dark">🚶 4m Central</span><span class="badge b-dark">📐 20–30㎡</span></div>
+              <ul><li><span class="en">Fully separated toilet &amp; shower, right beside Yodobashi Camera &amp; Lawson!</span><span class="zh">卫浴完全干湿分离，隔壁即友都八喜与罗森，豪华双床达 30㎡！</span></li></ul>
+            </div>
+            <div class="hotel-price"><span class="rm">RM 550/N · RM 2,200 <small>4N</small></span><a href="https://www.daiwaroynet.jp/en/kyoto-ekimae/" target="_blank" rel="noopener"><span class="en">Site ↗</span><span class="zh">官网 ↗</span></a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- OSAKA HOTELS (10 OPTIONS: TOP SPA/MASSAGE FIRST!) -->
+    <div class="tab-pane" id="tab-osaka">
+      <div class="callout tip" style="margin-top:0;">
+        <strong>💆 <span class="en">Best Osaka Spa, Sky-Onsen &amp; Massage Hotels:</span><span class="zh">大阪难波温泉 &amp; 按摩酒店王牌：</span></strong>
+        <span class="en"><strong>Hotel Forza (RM 1,450)</strong> has spacious rooms + massage cushions; <strong>Candeo Namba (RM 1,800)</strong> features a stunning <strong>17F Rooftop Open-Air SkySpa + Sauna</strong>; <strong>Onyado Nono Namba (RM 2,000)</strong> has <strong>natural hot springs + Relief Spa shiatsu massage + free ramen</strong>; <strong>Hiyori (RM 2,400)</strong> puts a <strong>foot massager in every room</strong>; and 5-star <strong>Centara Grand (RM 3,400)</strong> houses authentic Thai <strong>SPA Cenvaree</strong>!</span>
+        <span class="zh"><strong>福尔扎 Forza（RM 1,450）</strong>房间大带按摩垫；<strong>光芒 Candeo（RM 1,800）</strong>自带 <strong>17 楼露天天空之汤+桑拿</strong>；<strong>御宿野乃难波（RM 2,000）</strong>带<strong>天然温泉+馆内 Relief Spa 指压+免费夜宵拉面</strong>；<strong>日和 Hiyori（RM 2,400）</strong>每房配<strong>足底按摩机</strong>；五星 <strong>盛泰澜 Centara（RM 3,400）</strong>更有正宗泰式 <strong>SPA Cenvaree</strong>！</span>
+      </div>
+
+      <div class="grid-4" style="margin-bottom:14px;">
+        <div class="hotel-card top-pick">
+          <div class="hotel-img-box" onclick="zoomImg('images/hotel_forza.webp', 'Hotel Forza Osaka Namba Dotonbori (18-24㎡ + Massage Cushion)')">
+            <img src="images/hotel_forza.webp" alt="Hotel Forza Osaka Namba">
+            <span class="hotel-img-badge green"><span class="en">★ BUDGET + MASSAGE CUSHION</span><span class="zh">★ 超值净房 + 房内按摩垫</span></span>
+          </div>
+          <div class="hotel-body">
+            <div>
+              <h3>Hotel Forza Osaka Namba<br><span style="font-weight:500;font-size:13px;">大阪难波福尔扎酒店</span></h3>
+              <div class="hotel-meta"><span class="badge b-teal">🚶 3–5m Namba</span><span class="badge b-ben">💆 In-Room Massager</span><span class="badge b-dark">📐 18–24㎡</span></div>
+              <ul>
+                <li><span class="en">Opened 2021, spotless roomy wood layout, dry/wet bath, <strong>free coffee &amp; massage cushion/chair</strong> (Healing/Forza rooms)!</span><span class="zh">2021 新开业超干净，18–24㎡ 宽敞干湿分离，<strong>免费大堂咖啡 + 房内按摩垫/按摩椅</strong>，下楼即道顿堀！</span></li>
+              </ul>
+            </div>
+            <div class="hotel-price">
+              <span class="rm">RM 290/N · RM 1,450 <small>5N</small></span>
+              <a href="https://www.hotelforza.jp/osakanamba/" target="_blank" rel="noopener"><span class="en">Site ↗</span><span class="zh">官网 ↗</span></a>
+            </div>
+          </div>
+        </div>
+
+        <div class="hotel-card top-pick">
+          <div class="hotel-img-box" onclick="zoomImg('images/hotel_candeo_namba.jpg', 'Candeo Hotels Osaka Namba (17F Rooftop Open-Air SkySpa + Sauna)')">
+            <img src="images/hotel_candeo_namba.jpg" alt="Candeo Hotels Osaka Namba">
+            <span class="hotel-img-badge green"><span class="en">★ 17F ROOFTOP SKY SPA!</span><span class="zh">★ 17楼露天天空浴场+桑拿！</span></span>
+          </div>
+          <div class="hotel-body">
+            <div>
+              <h3>Candeo Hotels Osaka Namba<br><span style="font-weight:500;font-size:13px;">大阪难波光芒/璀璨酒店</span></h3>
+              <div class="hotel-meta"><span class="badge b-teal">🚶 5m Nippombashi/Namba</span><span class="badge b-ben">♨️ 17F SkySpa + Massage</span><span class="badge b-dark">📐 18–23㎡</span></div>
+              <ul>
+                <li><span class="en">Sleek modern design + iconic <strong>17F open-air rooftop SkySpa &amp; panoramic sauna</strong> + in-hotel massage!</span><span class="zh">小红书情侣最爱轻奢风！顶楼 <strong>17F 无敌夜景露天大浴场+高空桑拿</strong>，还提供馆内按摩服务！</span></li>
+              </ul>
+            </div>
+            <div class="hotel-price">
+              <span class="rm">RM 360/N · RM 1,800 <small>5N</small></span>
+              <a href="https://www.candeohotels.com/en/osaka-namba/" target="_blank" rel="noopener"><span class="en">Site ↗</span><span class="zh">官网 ↗</span></a>
+            </div>
+          </div>
+        </div>
+
+        <div class="hotel-card top-pick">
+          <div class="hotel-img-box" onclick="zoomImg('images/hotel_onyado_namba.jpg', 'Onyado Nono Namba Natural Hot Spring & Relief Spa')">
+            <img src="images/hotel_onyado_namba.jpg" alt="Onyado Nono Namba">
+            <span class="hotel-img-badge green"><span class="en">★ NATURAL ONSEN + RELIEF SPA!</span><span class="zh">★ 天然温泉 + 馆内指压SPA！</span></span>
+          </div>
+          <div class="hotel-body">
+            <div>
+              <h3>Onyado Nono Namba<br><span style="font-weight:500;font-size:13px;">天然温泉 花风之汤 御宿野乃难波</span></h3>
+              <div class="hotel-meta"><span class="badge b-teal">🚶 1–3m Nippombashi</span><span class="badge b-ben">♨️ Onsen + Relief Spa</span><span class="badge b-dark">📐 20–24㎡ Twin</span></div>
+              <ul>
+                <li><span class="en">Full barefoot tatami, <strong>natural hot spring + sauna + in-house Relief Spa massage + FREE nightly ramen, ice cream &amp; Yakult!</strong></span><span class="zh">全馆赤脚榻榻米超解压！<strong>天然温泉大浴场+馆内专业指压 SPA</strong>，每晚免费送拉面、冰棒与养乐多！<em>（订 20㎡ 双床）</em></span></li>
+              </ul>
+            </div>
+            <div class="hotel-price">
+              <span class="rm">RM 400/N · RM 2,000 <small>5N</small></span>
+              <a href="https://dormy-hotels.com/dormyinn/hotels/nono_nanba/" target="_blank" rel="noopener"><span class="en">Site ↗</span><span class="zh">官网 ↗</span></a>
+            </div>
+          </div>
+        </div>
+
+        <div class="hotel-card top-pick">
+          <div class="hotel-img-box" onclick="zoomImg('images/hotel_hiyori.jpg', 'Hiyori Hotel Osaka Namba Station (2m Nankai + In-Room Foot Massager)')">
+            <img src="images/hotel_hiyori.jpg" alt="Hiyori Hotel Namba Station">
+            <span class="hotel-img-badge green"><span class="en">★ 2M NANKAI + FOOT MASSAGER</span><span class="zh">★ 2分钟南海 + 每房配按脚机</span></span>
+          </div>
+          <div class="hotel-body">
+            <div>
+              <h3>Hiyori Hotel Namba Station<br><span style="font-weight:500;font-size:13px;">大阪难波站前日和酒店</span></h3>
+              <div class="hotel-meta"><span class="badge b-teal">🚶 2m Nankai · 5m Metro</span><span class="badge b-ben">💆 Foot Massager</span><span class="badge b-dark">📐 21–23㎡</span></div>
+              <ul>
+                <li><span class="en">2m roll to airport Rapi:t + indoor underground walk to all lines + <strong>foot massager in every room &amp; free chazuke supper!</strong></span><span class="zh">南海站正对面推箱 2 分钟去机场，每房标配<strong>足底按摩机</strong> + 免费茶泡饭夜宵！</span></li>
+              </ul>
+            </div>
+            <div class="hotel-price">
+              <span class="rm">RM 480/N · RM 2,400 <small>5N</small></span>
+              <a href="https://namba.hiyori-hotel.jp/" target="_blank" rel="noopener"><span class="en">Site ↗</span><span class="zh">官网 ↗</span></a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-3" style="margin-bottom:14px;">
+        <div class="hotel-card">
+          <div class="hotel-img-box" onclick="zoomImg('images/hotel_sotetsu.jpg', 'Sotetsu Fresa Inn Osaka-Namba (1-3m Walk to Nankai & Metro!)')">
+            <img src="images/hotel_sotetsu.jpg" alt="Sotetsu Fresa Inn Osaka-Namba">
+            <span class="hotel-img-badge"><span class="en">CHEAPEST · 1–3M STATION</span><span class="zh">最低价 · 1–3分钟直达站</span></span>
+          </div>
+          <div class="hotel-body">
+            <div>
+              <h3>Sotetsu Fresa Inn Namba <span style="font-weight:500;font-size:13px;">相铁难波站前</span></h3>
+              <div class="hotel-meta"><span class="badge b-dark">🚶 1–3m Nankai &amp; Metro</span><span class="badge b-amber">📐 Book 18–20㎡ Twin!</span></div>
+              <ul><li><span class="en">Lowest cost right across Nankai Namba! Book Twin (18–20㎡), avoid 12㎡ standard double.</span><span class="zh">南海与地铁口 1–3 分钟，干净便宜；务必选 18–20㎡ 双床房避开迷你房！</span></li></ul>
+            </div>
+            <div class="hotel-price"><span class="rm">RM 260/N · RM 1,300 <small>5N</small></span><a href="https://sotetsu-hotels.com/en/fresa-inn/namba/" target="_blank" rel="noopener"><span class="en">Site ↗</span><span class="zh">官网 ↗</span></a></div>
+          </div>
+        </div>
+
+        <div class="hotel-card">
+          <div class="hotel-img-box" onclick="zoomImg('images/hotel_karaksa.jpg', 'Karaksa Hotel Osaka Namba (19-21㎡ + 24h Free Drink Lounge)')">
+            <img src="images/hotel_karaksa.jpg" alt="Karaksa Hotel Osaka Namba">
+            <span class="hotel-img-badge"><span class="en">24H FREE DRINK LOUNGE</span><span class="zh">24h免费饮品+干湿分离</span></span>
+          </div>
+          <div class="hotel-body">
+            <div>
+              <h3>Karaksa Hotel Osaka Namba <span style="font-weight:500;font-size:13px;">唐草难波</span></h3>
+              <div class="hotel-meta"><span class="badge b-dark">🚶 5m Namba/Shinsaibashi</span><span class="badge b-dark">📐 19–21㎡</span></div>
+              <ul><li><span class="en">Separated toilet &amp; shower, EN/ZH friendly staff + 24-hour free guest drink lounge!</span><span class="zh">卫浴干湿分离、前台中文友好，24 小时免费饮品休息室！</span></li></ul>
+            </div>
+            <div class="hotel-price"><span class="rm">RM 300/N · RM 1,500 <small>5N</small></span><a href="https://karaksahotels.com/en/namba/" target="_blank" rel="noopener"><span class="en">Site ↗</span><span class="zh">官网 ↗</span></a></div>
+          </div>
+        </div>
+
+        <div class="hotel-card">
+          <div class="hotel-img-box" onclick="zoomImg('images/hotel_keihan_namba.jpg', 'Hotel Keihan Namba Grande (2023 New, Free Starbucks)')">
+            <img src="images/hotel_keihan_namba.jpg" alt="Hotel Keihan Namba Grande">
+            <span class="hotel-img-badge"><span class="en">2023 NEW · FREE STARBUCKS</span><span class="zh">2023全新 · 免费星巴克</span></span>
+          </div>
+          <div class="hotel-body">
+            <div>
+              <h3>Hotel Keihan Namba Grande <span style="font-weight:500;font-size:13px;">京阪格兰德</span></h3>
+              <div class="hotel-meta"><span class="badge b-dark">🚶 5–6m Covered Parks</span><span class="badge b-dark">📐 20㎡+</span></div>
+              <ul><li><span class="en">Opened 2023, spotless, free lobby Starbucks, steps from Namba Parks lights &amp; Sumo Hall!</span><span class="zh">2023 全新干净、大堂免费星巴克，出门即灯光秀与相扑馆！</span></li></ul>
+            </div>
+            <div class="hotel-price"><span class="rm">RM 350/N · RM 1,750 <small>5N</small></span><a href="https://namba.hotelkeihan.co.jp/" target="_blank" rel="noopener"><span class="en">Site ↗</span><span class="zh">官网 ↗</span></a></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div class="hotel-card">
+          <div class="hotel-img-box" onclick="zoomImg('images/hotel_centara_osaka.jpg', 'Centara Grand Hotel Osaka (2023 5-Star + Authentic Thai SPA Cenvaree!)')">
+            <img src="images/hotel_centara_osaka.jpg" alt="Centara Grand Hotel Osaka">
+            <span class="hotel-img-badge" style="background:rgba(184,110,0,0.92);"><span class="en">★ 5-STAR THAI SPA CENVAREE</span><span class="zh">★ 五星正宗泰式 SPA 馆</span></span>
+          </div>
+          <div class="hotel-body">
+            <div>
+              <h3>Centara Grand Hotel Osaka <span style="font-weight:500;font-size:13px;">大阪盛泰澜</span></h3>
+              <div class="hotel-meta"><span class="badge b-dark">🚶 4m Nankai Namba</span><span class="badge b-ben">💆 Thai SPA Cenvaree</span><span class="badge b-dark">📐 27–30㎡</span></div>
+              <ul><li><span class="en">Opened 2023! Huge 27–30㎡ 5-star rooms + authentic luxury Thai massage <strong>SPA Cenvaree</strong> inside the hotel!</span><span class="zh">2023 开业五星级，27–30㎡ 超大房，馆内自带正宗高端泰式 <strong>SPA Cenvaree</strong> 按摩馆！</span></li></ul>
+            </div>
+            <div class="hotel-price"><span class="rm">RM 680/N · RM 3,400 <small>5N</small></span><a href="https://www.centarahotelsresorts.com/centaragrand/cgoj" target="_blank" rel="noopener"><span class="en">Site ↗</span><span class="zh">官网 ↗</span></a></div>
+          </div>
+        </div>
+
+        <div class="hotel-card">
+          <div class="hotel-img-box" onclick="zoomImg('images/hotel_royalclassic.png', 'Hotel Royal Classic Osaka by Kengo Kuma (0m Subway)')">
+            <img src="images/hotel_royalclassic.png" alt="Hotel Royal Classic Osaka">
+            <span class="hotel-img-badge"><span class="en">SPLURGE · 0M SUBWAY</span><span class="zh">奢华 · 地铁口正上方</span></span>
+          </div>
+          <div class="hotel-body">
+            <div>
+              <h3>Hotel Royal Classic Osaka <span style="font-weight:500;font-size:13px;">皇家经典</span></h3>
+              <div class="hotel-meta"><span class="badge b-dark">🚇 0m Exit 12</span><span class="badge b-dark">📐 25–33㎡ HUGE</span></div>
+              <ul><li><span class="en">Kengo Kuma 5-star luxury, massive spotless rooms directly above Namba Station Exit 12.</span><span class="zh">隈研吾大师设计、25–33㎡ 超大房，地下直通难波站零淋雨。</span></li></ul>
+            </div>
+            <div class="hotel-price"><span class="rm">RM 820/N · RM 4,100 <small>5N</small></span><a href="https://hotel-royalclassic.jp/en/" target="_blank" rel="noopener"><span class="en">Site ↗</span><span class="zh">官网 ↗</span></a></div>
+          </div>
+        </div>
+
+        <div class="hotel-card">
+          <div class="hotel-img-box" onclick="zoomImg('images/hotel_fraser.jpg', 'Fraser Residence Nankai Osaka Room View (Washer/Dryer)')">
+            <img src="images/hotel_fraser.jpg" alt="Fraser Residence Nankai Osaka">
+            <span class="hotel-img-badge"><span class="en">SPLURGE · WASHER/DRYER</span><span class="zh">奢华公寓 · 带洗烘机</span></span>
+          </div>
+          <div class="hotel-body">
+            <div>
+              <h3>Fraser Residence Nankai <span style="font-weight:500;font-size:13px;">南海辉盛庭</span></h3>
+              <div class="hotel-meta"><span class="badge b-dark">🚶 3m Nankai</span><span class="badge b-dark">📐 28–43㎡ + Washer</span></div>
+              <ul><li><span class="en">Panoramic Namba views, kitchenette &amp; in-room washer/dryer — pack lighter &amp; shop freely!</span><span class="zh">超大落地窗俯瞰难波，房内自带洗烘一体机与厨房！</span></li></ul>
+            </div>
+            <div class="hotel-price"><span class="rm">RM 840/N · RM 4,200 <small>5N</small></span><a href="https://www.frasershospitality.com/en/japan/osaka/fraser-residence-nankai-osaka/" target="_blank" rel="noopener"><span class="en">Site ↗</span><span class="zh">官网 ↗</span></a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4: ALL ACTIVITIES & JAPAN-ONLY FOOD WITH PHOTOS -->
+  <section class="block" id="activities">
+    <div class="sec-head">
+      <div>
+        <h2><span class="en">4. All Activities (Incl. Sumo!) &amp; Must-Eat Non-Beef Food</span><span class="zh">4. 全部推荐体验（含相扑秀！）&amp; 必吃无牛无抹茶美食</span></h2>
+        <p class="sub"><span class="en">Every activity &amp; dish has real photos, exact day slots, and RM costs for 2 adults. Green = already inside RM 14k base!</span><span class="zh">所有推荐活动与美食均附高清实景、安排日期和两人 RM 费用。绿色标签 = 已含在 RM 14k 基础预算内！</span></p>
+      </div>
+    </div>
+
+    <div class="grid-4" style="margin-bottom:22px;">
+      <!-- 1. Sumo -->
+      <div class="photo-card">
+        <div class="pic-box" onclick="zoomImg('images/act_sumo.jpg', 'THE SUMO HALL HIRAKUZA OSAKA (Namba Parks 8F)')"><img src="images/act_sumo.jpg" alt="Hirakuza Sumo"><span class="pic-badge red">D7 Fri 18:00 · OPTIONAL</span></div>
+        <div class="pic-body">
+          <div>
+            <h3><span class="en">THE HIRAKUZA Sumo Show</span><span class="zh">THE HIRAKUZA 大阪相扑表演</span></h3>
+            <p><span class="en">Right at Namba Parks 8F (5m walk!). Live retired pro sumo wrestlers, English MC, interactive ring photo + bento! <em>Pre-book Halal/No-Beef bento (+RM 53/pax) 3 days ahead!</em></span><span class="zh">就在难波 Parks 8 楼（步行 5 分钟！），前职业力士现场对决 + 合影 + 便当！<em>提前 3 天可加 RM 53/人升级无牛 Halal 便当！</em></span></p>
+          </div>
+          <div class="pic-meta"><span>💺 Seated 60m</span><span class="rm">+RM 690 / 2 <small>(¥26k)</small></span></div>
+        </div>
+      </div>
+
+      <!-- 2. Kobe Luminarie -->
+      <div class="photo-card">
+        <div class="pic-box" onclick="zoomImg('images/luminarie.jpg', '32nd Kobe Luminarie (Jan 29 – Feb 7, 2027)')"><img src="images/luminarie.jpg" alt="Kobe Luminarie"><span class="pic-badge" style="background:#146c60;">D8 Sat · IN RM 14k BASE</span></div>
+        <div class="pic-body">
+          <div>
+            <h3><span class="en">32nd Kobe Luminarie</span><span class="zh">第 32 届神户光之雕像祭</span></h3>
+            <p><span class="en">Once-a-year winter light cathedral (Jan 29–Feb 7, 2027) right beside Kobe Port Tower! Pre-book Sat timed advance tickets.</span><span class="zh">一年仅开 10 天的神户冬日巴洛克光影长廊，就在神户港塔正下方！提前买周六定时早鸟票。</span></p>
+          </div>
+          <div class="pic-meta"><span>🚶 Flat</span><span class="rm">RM 40 / 2 <small>(¥1,500)</small></span></div>
+        </div>
+      </div>
+
+      <!-- 3. Kobe Animal Kingdom -->
+      <div class="photo-card">
+        <div class="pic-box" onclick="zoomImg('images/capybara.jpg', 'Kobe Animal Kingdom Indoor Capybara Park')"><img src="images/capybara.jpg" alt="Capybara"><span class="pic-badge" style="background:#146c60;">D8 Sat · IN RM 14k BASE</span></div>
+        <div class="pic-body">
+          <div>
+            <h3><span class="en">Kobe Animal Kingdom</span><span class="zh">神户动物王国 · 撸水豚</span></h3>
+            <p><span class="en">70% warm indoor greenhouse! Feed capybaras inches away, see red pandas, sloths &amp; bird show. Combo covers BOTH trains!</span><span class="zh">70% 室内恒温不怕冷，无笼喂水豚、看小熊猫与飞鸟秀；套票直接包来回阪神电车 + 港湾捷运！</span></p>
+          </div>
+          <div class="pic-meta"><span>🏠 Indoor</span><span class="rm">RM 160 / 2 <small>incl. rail!</small></span></div>
+        </div>
+      </div>
+
+      <!-- 4. USJ -->
+      <div class="photo-card">
+        <div class="pic-box" onclick="zoomImg('images/nintendo.webp', 'USJ Super Nintendo World & Donkey Kong Country')"><img src="images/nintendo.webp" alt="USJ"><span class="pic-badge" style="background:#146c60;">D6 Thu · IN RM 14k BASE</span></div>
+        <div class="pic-body">
+          <div>
+            <h3><span class="en">USJ Nintendo &amp; Potter</span><span class="zh">USJ 任天堂 + 哈利波特</span></h3>
+            <p><span class="en">Mario Kart, Donkey Kong Country &amp; Hogsmeade on a quieter weekday — with a full sleep-in recovery morning next day!</span><span class="zh">平日畅玩超级任天堂、咚奇刚与哈利波特，隔天睡到自然醒完全不赶退房！</span></p>
+          </div>
+          <div class="pic-meta"><span>🎢 Full Day</span><span class="rm">RM 470 / 2 <small>(¥17.8k)</small></span></div>
+        </div>
+      </div>
+
+      <!-- 5. Kimono + Kiyomizu -->
+      <div class="photo-card">
+        <div class="pic-box" onclick="zoomImg('images/kiyomizu.webp', 'Okamoto Couple Kimono & Kiyomizu-dera Omamori')"><img src="images/kiyomizu.webp" alt="Kiyomizu-dera"><span class="pic-badge" style="background:#146c60;">D3 Mon · IN RM 14k BASE</span></div>
+        <div class="pic-body">
+          <div>
+            <h3><span class="en">Couple Kimono &amp; Omamori</span><span class="zh">情侣和服 &amp; 清水寺御守</span></h3>
+            <p><span class="en">Weekday Okamoto Kiyomizu Shop + Kiyomizu-dera wooden stage + lucky omamori charms + direct RM 42 taxi!</span><span class="zh">周一冈本清水店换装（免挤 206 巴士，直接打车 RM 42！），寺内顺手买御守。</span></p>
+          </div>
+          <div class="pic-meta"><span>👘 Downhill</span><span class="rm">RM 230 / 2 <small>(¥8.7k)</small></span></div>
+        </div>
+      </div>
+
+      <!-- 6. Solaniwa Private Onsen + Biwako Ski -->
+      <div class="photo-card">
+        <div class="pic-box" onclick="zoomImg('images/act_solaniwa.jpg', 'Solaniwa Onsen Osaka — 90m Private Open-Air Garden Bath + Yukatas')"><img src="images/act_solaniwa.jpg" alt="Solaniwa Onsen"><span class="pic-badge" style="background:#146c60;">D5 Wed · IN RM 14k BASE</span></div>
+        <div class="pic-body">
+          <div>
+            <h3><span class="en">Solaniwa 90m Private Onsen</span><span class="zh">大阪空庭温泉 · 90分钟私汤</span></h3>
+            <p><span class="en">15m from Namba! Dress in yukatas, stroll the Edo lantern garden &amp; soak together in a <strong>90-min private open-air garden bath</strong>! <em>(No 3rd hotel needed!)</em></span><span class="zh">距难波仅 15 分钟！换免费浴衣逛江户灯笼庭园，独享 <strong>90 分钟露天私汤包间</strong>，省去搬 3 次酒店的麻烦！</span></p>
+          </div>
+          <div class="pic-meta"><span>♨️ 15m Rail</span><span class="rm">RM 380 / 2 <small>incl. entry!</small></span></div>
+        </div>
+      </div>
+
+      <!-- 7. Biwako Ski + Couple Spa/Massage -->
+      <div class="photo-card">
+        <div class="pic-box" onclick="zoomImg('images/act_massage.jpg', 'Japanese Couple Spa, Body Massage & Dry Head Spa')"><img src="images/act_massage.jpg" alt="Couple Spa & Massage"><span class="pic-badge">D3 / D5 / D7 · SPA &amp; MASSAGE</span></div>
+        <div class="pic-body">
+          <div>
+            <h3><span class="en">Japanese Couple Massage &amp; Head Spa</span><span class="zh">日式情侣全身按摩 / 干式头部 SPA</span></h3>
+            <p><span class="en">Add on-site <strong>Solaniwa Body/Foot Massage</strong> (D5, +RM 260), <strong>Kyoto LUNA SPA Couple Room</strong> (D3), or <strong>Osaka Dry Head Spa</strong> (+RM 380) after USJ!</span><span class="zh">在空庭温泉泡完直接按身体/足底（+RM 260），或去<strong>京都 LUNA SPA 情侣包间</strong> / <strong>大阪日式干式头部 SPA</strong> 彻底回血！</span></p>
+          </div>
+          <div class="pic-meta"><span>💆 Pure Bliss</span><span class="rm">+RM 260–380 / 2</span></div>
+        </div>
+      </div>
+
+      <!-- 8. Nara Deer + Biwako Ski -->
+      <div class="photo-card">
+        <div class="pic-box" onclick="zoomImg('images/snow.webp', 'Biwako Valley Winter Skiing (Hands-Free Day Trip!)')"><img src="images/snow.webp" alt="Biwako Ski"><span class="pic-badge" style="background:#146c60;">D4 Tue · IN RM 14k BASE</span></div>
+        <div class="pic-body">
+          <div>
+            <h3><span class="en">Biwako Valley Winter Snow/Ski</span><span class="zh">琵琶湖山谷轻装滑雪玩雪</span></h3>
+            <p><span class="en">Leave ALL bags in your Kyoto room! 35m direct JR → ski/snow play → return to your Kyoto hotel’s onsen &amp; massage chairs!</span><span class="zh">行李全放京都房间！空手搭 35m 直达车上山滑雪，傍晚回酒店泡大浴场+按按摩椅！</span></p>
+          </div>
+          <div class="pic-meta"><span>⛷️ Hands-Free</span><span class="rm">RM 760 / 2 <small>lift+gear</small></span></div>
+        </div>
+      </div>
+
+      <!-- 9. Ebisuya Rickshaw -->
+      <div class="photo-card">
+        <div class="pic-box" onclick="zoomImg('images/rickshaw.jpg', '30-Min Ebisuya Kimono Rickshaw in Higashiyama')"><img src="images/rickshaw.jpg" alt="Kyoto Rickshaw"><span class="pic-badge">D3 Mon · OPTIONAL</span></div>
+        <div class="pic-body">
+          <div>
+            <h3><span class="en">Ebisuya Kimono Rickshaw</span><span class="zh">京都惠比寿屋和服人力车</span></h3>
+            <p><span class="en">30-min ride past Yasaka Pagoda &amp; quiet lanes — saves Candy’s feet in kimono sandals + puller takes pro couple photos!</span><span class="zh">穿和服不磨脚！车夫拉你们穿行八坂塔古巷并帮拍专业级情侣写真。</span></p>
+          </div>
+          <div class="pic-meta"><span>💺 Zero walk</span><span class="rm">+RM 280 / 2 <small>(¥10.5k)</small></span></div>
+        </div>
+      </div>
+
+      <!-- 10. Kyoto Couple Craft DIY -->
+      <div class="photo-card">
+        <div class="pic-box" onclick="zoomImg('images/act_craft.jpg', 'Kyoto Couple Craft Workshop: Wagasa / Ring / Perfume')"><img src="images/act_craft.jpg" alt="Kyoto Craft DIY"><span class="pic-badge">D2 Sun · OPTIONAL</span></div>
+        <div class="pic-body">
+          <div>
+            <h3><span class="en">Kyoto Couple Craft DIY</span><span class="zh">京都情侣手作（银戒/香水/和伞）</span></h3>
+            <p><span class="en">Seated 60-min studio: hammer custom Silver/Coin Couple Rings, blend Kyoto Perfume, or assemble a Mini Wagasa!</span><span class="zh">下午坐着充电做一件大马没有的纪念品：手工敲银戒、互调京都香水或老店迷你和伞！</span></p>
+          </div>
+          <div class="pic-meta"><span>💍 Seated</span><span class="rm">+RM 250 / 2 <small>(¥9.5k)</small></span></div>
+        </div>
+      </div>
+
+      <!-- 11. Design Pocket Food Replica -->
+      <div class="photo-card">
+        <div class="pic-box" onclick="zoomImg('images/act_designpocket.jpg', 'Design Pocket Osaka Food Replica DIY (3m from Namba)')"><img src="images/act_designpocket.jpg" alt="Design Pocket Food Model"><span class="pic-badge">D7 Fri · OPTIONAL</span></div>
+        <div class="pic-body">
+          <div>
+            <h3><span class="en">Design Pocket Food Model DIY</span><span class="zh">难波食品模型 DIY 制作体验</span></h3>
+            <p><span class="en">3 min from Namba! Spend 45 min seated with Japanese artisans making hyper-realistic sushi/takoyaki keychains!</span><span class="zh">难波站 3 分钟！和日本职人亲手做以假乱真的寿司/章鱼烧/芭菲挂件带回家！</span></p>
+          </div>
+          <div class="pic-meta"><span>🍣 Seated</span><span class="rm">+RM 190 / 2 <small>(¥7.2k)</small></span></div>
+        </div>
+      </div>
+
+      <!-- 12. Tombori Cruise + teamLab -->
+      <div class="photo-card">
+        <div class="pic-box" onclick="zoomImg('images/act_teamlab.jpg', 'teamLab Botanical Garden Osaka + Tombori River Cruise')"><img src="images/act_teamlab.jpg" alt="teamLab Botanical Garden"><span class="pic-badge">D5 / D7 · OPTIONAL</span></div>
+        <div class="pic-body">
+          <div>
+            <h3><span class="en">teamLab Night &amp; River Cruise</span><span class="zh">teamLab 夜间光影 + 道顿堀游船</span></h3>
+            <p><span class="en"><strong>Tombori Cruise</strong> (D5, 20m neon canal, +RM 106) &amp; <strong>teamLab Botanical Garden</strong> (D7, 15m direct Metro, +RM 117) + FREE Namba Parks lights!</span><span class="zh">道顿堀 20 分钟霓虹游船（+RM 106）&amp; 地铁直达 15 分钟的 <strong>teamLab 植物园</strong>（+RM 117）+ 免费 Namba Parks 灯光瀑布！</span></p>
+          </div>
+          <div class="pic-meta"><span>🌌 Easy night</span><span class="rm">+RM 106 / +RM 117</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MUST-EAT NON-BEEF FOOD GALLERY -->
+    <h3 style="font-size:17px;color:var(--indigo);margin-bottom:8px;">🍜 <span class="en">Must-Eat Japan-Only Food (Strictly NO Beef · NO Matcha · Light Seafood)</span><span class="zh">必吃日本限定美食（严格无牛 · 无抹茶 · 少海鲜 · 均标 RM）</span></h3>
+    <div class="callout danger" style="margin-top:0; margin-bottom:14px;">
+      <strong>⚠️ <span class="en">BEEF-TALLOW WARNING:</span><span class="zh">必看避雷 · 牛脂油陷阱：</span></strong>
+      <span class="en">Avoid <strong>Kushikatsu Daruma (元祖串炸达摩)</strong> &amp; <strong>Yaekatsu (八重胜)</strong> — classic Osaka kushikatsu shops fry ALL skewers (even chicken &amp; veggies) in <strong>100% beef tallow (牛脂)</strong>!</span>
+      <span class="zh">避开<strong>元祖串炸达摩</strong>与<strong>八重胜</strong>！传统大阪炸串全锅使用 <strong>100% 牛脂油（ヘット）</strong>，点鸡肉蔬菜也会沾到牛油！</span>
+    </div>
+
+    <div class="grid-4">
+      <div class="photo-card">
+        <div class="pic-box" onclick="zoomImg('images/ramen.jpg', 'Torisoba Zagin Creamy Chicken Paitan Ramen (~RM 65 / 2)')"><img src="images/ramen.jpg" alt="Torisoba Zagin"><span class="pic-badge">100% CHICKEN · ZERO BEEF</span></div>
+        <div class="pic-body"><div><h3><span class="en">Torisoba Zagin (鶏Soba 座銀)</span><span class="zh">座银泡沫鸡白汤拉面</span></h3><p><span class="en">Michelin-level creamy foaming chicken broth + fried burdock flower + pork chashu.</span><span class="zh">奶油般浓厚纯鸡白汤配炸牛蒡花，零牛肉、大马绝对吃不到这水准！</span></p></div><div class="pic-meta"><span>D7 Fri</span><span class="rm">~RM 65 / 2 <small>(¥2.4k)</small></span></div></div>
+      </div>
+      <div class="photo-card">
+        <div class="pic-box" onclick="zoomImg('images/tonkatsu.jpg', 'Katsukura & Tonkatsu Daiki Brand Pork Tonkatsu')"><img src="images/tonkatsu.jpg" alt="Tonkatsu"><span class="pic-badge">THICK BRAND PORK</span></div>
+        <div class="pic-body"><div><h3><span class="en">Katsukura &amp; Tonkatsu Daiki</span><span class="zh">名代猪排 &amp; 大喜厚切炸猪排</span></h3><p><span class="en">Crisp, juicy pink-center Japanese brand pork loin (<em>Daiki closed Sun → open Fri!</em>).</span><span class="zh">京都站名代猪排（D1）&amp; 心斋桥米其林大喜鹿儿岛粉红嫩猪排（周日休！）。</span></p></div><div class="pic-meta"><span>D1 / D7</span><span class="rm">RM 105–115 / 2</span></div></div>
+      </div>
+      <div class="photo-card">
+        <div class="pic-box" onclick="zoomImg('images/okonomiyaki.jpg', 'Mizuno & Fukutaro Authentic Pork Okonomiyaki')"><img src="images/okonomiyaki.jpg" alt="Okonomiyaki"><span class="pic-badge">DAILY OPEN</span></div>
+        <div class="pic-body"><div><h3><span class="en">Mizuno / Fukutaro / Hokkyokusei</span><span class="zh">美津の大阪烧 / 北极星蛋包饭</span></h3><p><span class="en">Michelin yam-batter pork okonomiyaki (D5, Chibo = no-wait backup) + Candy’s classic chicken omurice (D7).</span><span class="zh">D5 米其林山药泥猪肉大阪烧（千房免排队备选）+ D7 Candy 必吃北极星蛋包饭！</span></p></div><div class="pic-meta"><span>D5 / D7</span><span class="rm">RM 70–90 / 2</span></div></div>
+      </div>
+      <div class="photo-card">
+        <div class="pic-box" onclick="zoomImg('images/daifuku.jpg', 'Strawberry Mania Daifuku, 551 Horai Pork Buns & Rikuro Cheesecake')"><img src="images/daifuku.jpg" alt="Strawberry Daifuku"><span class="pic-badge">KANSAI EXCLUSIVES</span></div>
+        <div class="pic-body"><div><h3><span class="en">Daifuku · 551 Buns · Rikuro’s</span><span class="zh">草莓大福 · 551 肉包 · 老爷爷蛋糕</span></h3><p><span class="en">Peak Jan white <em>Awayuki</em> strawberries, Kansai-only <strong>551 Horai</strong> pork buns &amp; jiggly <strong>Rikuro’s Cheesecake</strong>!</span><span class="zh">1 月巅峰白草莓 + 关西限定 <strong>551 肉包</strong>（RM 12）+ 现烤<strong>老爷爷起司蛋糕</strong>（RM 28）！</span></p></div><div class="pic-meta"><span>D5 / D7</span><span class="rm">RM 12–55</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 5: SEAMLESS 10-DAY ITINERARY (ZERO BREAKPOINTS, ALL RM!) -->
+  <section class="block" id="replan">
+    <div class="sec-head">
+      <div>
+        <h2><span class="en">5. Seamless 10-Day Daybook (Zero Breakpoints · All Costs in RM)</span><span class="zh">5. 10 天无缝实景行程表（零断层 · 全标 RM 马币）</span></h2>
+        <p class="sub"><span class="en">Door-to-door continuous timing from morning to hotel rest · Every restaurant open day verified · Built within RM 14k!</span><span class="zh">每天从起床到回酒店无缝衔接，所有店公休日已核对，交通与餐饮全附两人 RM 参考价！</span></p>
+      </div>
+    </div>
+
+    <div class="day-pills">
+      <a href="#day0">D0 · 1/22</a><a href="#day1">D1 · 1/23</a><a href="#day2">D2 · 1/24</a><a href="#day3">D3 · 1/25</a><a href="#day4">D4 · 1/26</a>
+      <a href="#day5">D5 · 1/27</a><a href="#day6">D6 · 1/28</a><a href="#day7">D7 · 1/29</a><a href="#day8">D8 · 1/30 ★</a><a href="#day9">D9 · 1/31</a><a href="#day10">D10 · 2/1</a>
+    </div>
+
+    <!-- DAY 0 -->
+    <article class="day-card" id="day0">
+      <div class="day-head">
+        <div>
+          <div class="day-date"><span class="en">Day 0 · Fri Jan 22 (Night, MYT)</span><span class="zh">Day 0 · 1/22 五 夜间（马来西亚时间）</span></div>
+          <h3><span class="en">Southlink → KLIA T2 · AirAsia X D7 532</span><span class="zh">Southlink → KLIA T2 · 搭亚航 X D7 532 飞大阪</span></h3>
+          <div class="day-sub"><span class="en">Jan 22 is Thaipusam in KL/Selangor — check live Grab early &amp; pick 6-seater if needed for 2×20 kg bags.</span><span class="zh">1/22 为雪隆大宝森节，提前看 Grab 实时车程，两件大箱可直接叫 6 座车。</span></div>
+        </div>
+        <div class="day-tags"><span class="badge b-dark">D7 532 · Seats 38B/38C</span></div>
+      </div>
+      <div class="step-list">
+        <div class="step"><div class="step-time">21:45–23:20</div><div class="step-body"><h4><span class="en">Grab Southlink → KLIA Terminal 2 Departures</span><span class="zh">叫 Grab 前往 KLIA T2 出发层</span> <span class="rm">RM 85–100</span></h4><p><span class="en">Allow 55–65 min due to Thaipusam evening traffic. Target arrival ~23:15–23:25.</span><span class="zh">预留 55–65 分钟车程，目标 23:15–23:25 抵达 T2。</span></p></div></div>
+        <div class="step"><div class="step-time">23:20–02:15</div><div class="step-body"><h4><span class="en">Bag Drop (cutoff 01:15) → Gate (closes 01:55) → Depart 02:15 MYT</span><span class="zh">托运行李（01:15 截止）→ 登机口（01:55 关闭）→ 02:15 起飞</span> <span class="rm">Paid ✅</span></h4><p><span class="en">Confirmed: 20 kg checked + 7 kg carry-on each, Seats <strong>38B &amp; 38C</strong>, water &amp; pre-booked hot meals (Uncle Chin’s Chicken Rice / Pasta Primavera).</span><span class="zh">已确认：每人 20kg 托运 + 7kg 登机，座位 <strong>38B &amp; 38C</strong>，已含水与飞机餐（陈叔叔鸡饭 / 素食意面）。</span></p></div></div>
+      </div>
+    </article>
+
+    <!-- DAY 1 -->
+    <article class="day-card" id="day1">
+      <div class="day-photos p2">
+        <div class="day-photo-tile" onclick="zoomImg('images/kyoto_station.jpg', 'Kyoto Station Grand Hall & Free 10F Skyway')"><img src="images/kyoto_station.jpg" alt="Kyoto Station"><span class="pcap"><span class="en">Kyoto Station &amp; Free 10F Skyway</span><span class="zh">京都站大厅 &amp; 10F 免费空中步道</span></span></div>
+        <div class="day-photo-tile" onclick="zoomImg('images/tonkatsu.jpg', 'Katsukura Kyoto Station Brand Pork Tonkatsu')"><img src="images/tonkatsu.jpg" alt="Katsukura Tonkatsu"><span class="pcap"><span class="en">Zero-Walk Lunch: Katsukura Tonkatsu</span><span class="zh">零走路午餐：名代炸猪排</span></span></div>
+      </div>
+      <div class="day-head">
+        <div>
+          <div class="day-date"><span class="en">Day 1 · Sat Jan 23 · Kyoto Station Night 1/4</span><span class="zh">Day 1 · 1/23 六 · 京都站酒店（连住 4 晚 · 第 1/4 晚）</span></div>
+          <h3><span class="en">Haruka Direct Nap → Kyoto Station Recovery</span><span class="zh">关西机场直达京都站 · 零折腾补觉休整</span></h3>
+          <div class="day-sub"><span class="en">Zero transfers after red-eye! Plush reserved seats right to your 2-min hotel.</span><span class="zh">红眼落地直上指定席特急补觉 75 分钟，下车走 2 分钟即到酒店！</span></div>
+        </div>
+        <div class="day-tags"><span class="badge b-teal"><span class="en">Pace: Very Light</span><span class="zh">节奏：极轻松</span></span></div>
+      </div>
+      <div class="step-list">
+        <div class="step"><div class="step-time">09:45–11:15</div><div class="step-body"><h4><span class="en">Land KIX T1 → Visit Japan Web QR → 5m Bridge to JR Station</span><span class="zh">09:45 落地过关取箱 → 过 2F 连廊步行 5 分钟到 JR 站</span></h4><p><span class="en">Follow blue JR signs (not Nankai) and redeem your pre-booked JR Haruka tourist ticket.</span><span class="zh">跟着蓝色 JR 标识走，兑换提前网购的 Haruka 游客优惠票。</span></p></div></div>
+        <div class="step"><div class="step-time">11:15–12:30</div><div class="step-body"><h4><span class="en">JR Haruka Limited Express Direct to Kyoto Station (75m Nap!)</span><span class="zh">搭 JR Haruka 特急直达京都站（75 分钟车上补觉）</span> <span class="rm">RM 143 / 2 <small>(¥5,400)</small></span></h4><p><span class="en">Reserved seats + dedicated suitcase racks right at the car door.</span><span class="zh">对号入座带大件行李架，直达不换乘。</span></p></div></div>
+        <div class="step"><div class="step-time">12:40–14:45</div><div class="step-body"><h4><span class="en">Drop Bags (2m Walk) → Kyoto Station Lunch: Katsukura Tonkatsu</span><span class="zh">步行 2 分钟寄放行李 → 京都站内吃名代猪排午餐</span> <span class="rm">~RM 105 / 2 <small>(¥4,000)</small></span></h4><p><span class="en">Eat right inside Kyoto Station Cube/Porta — crisp brand pork loin &amp; fresh sesame grinding (zero beef!).</span><span class="zh">就在京都站大楼内吃酥脆厚切炸猪排，现磨芝麻酱，完全不用额外走路！</span></p></div></div>
+        <div class="step"><div class="step-time">15:00–17:15</div><div class="step-body"><h4><span class="en">Check-In → Hot Shower → 2-Hour Real Nap</span><span class="zh">15:00 办理入住 → 冲热水澡 → 踏实补觉 2 小时</span></h4><p><span class="en">Erase red-eye fatigue completely so Days 2–4 feel super fresh!</span><span class="zh">彻底消除熬夜疲惫，把体力存满给后面几天！</span></p></div></div>
+        <div class="step"><div class="step-time">17:30–20:30</div><div class="step-body"><h4><span class="en">Free 10F Skyway Night View → Porta Dinner → Candy’s 1st Konbini Run</span><span class="zh">免费 10F 空中步道夜景 → 站内晚餐 → 首次便利店寻宝</span> <span class="rm">~RM 120 / 2 <small>(¥4,500)</small></span></h4><p><span class="en">Indoor Kyoto panorama → warm chicken ramen / yakitori at Kyoto Station Porta → Lawson/7-Eleven pudding, choux cream &amp; fresh Jan strawberries → early sleep!</span><span class="zh">室内免费看京都塔夜景 → 站内吃鸡肉拉面/烧鸟 → 逛罗森/7-11 买布丁泡芙、饭团和当季草莓 → 早睡！</span></p></div></div>
+      </div>
+    </article>
+
+    <!-- DAY 2 -->
+    <article class="day-card" id="day2">
+      <div class="day-photos p3">
+        <div class="day-photo-tile" onclick="zoomImg('images/inari.webp', 'Fushimi Inari Red Torii Lower Loop')"><img src="images/inari.webp" alt="Fushimi Inari"><span class="pcap"><span class="en">09:10 Fushimi Inari (No Climb)</span><span class="zh">09:10 红鸟居前段（不爬山）</span></span></div>
+        <div class="day-photo-tile" onclick="zoomImg('images/act_craft.jpg', 'Seated Kyoto Couple Craft Workshop')"><img src="images/act_craft.jpg" alt="Kyoto Craft DIY"><span class="pcap"><span class="en">13:30 Seated Couple Craft DIY</span><span class="zh">13:30 室内情侣手作体验</span></span></div>
+        <div class="day-photo-tile" onclick="zoomImg('images/pontocho.jpg', 'Pontocho Alley Lantern Night')"><img src="images/pontocho.jpg" alt="Pontocho Kyoto"><span class="pcap"><span class="en">16:30 Pontocho Lantern Dusk</span><span class="zh">16:30 先斗町灯笼夜景</span></span></div>
+      </div>
+      <div class="day-head">
+        <div>
+          <div class="day-date"><span class="en">Day 2 · Sun Jan 24 · Kyoto Station Night 2/4</span><span class="zh">Day 2 · 1/24 日 · 京都站酒店（第 2/4 晚）</span></div>
+          <h3><span class="en">Short Red Torii → Seated Couple Craft → Lantern-Lit Pontocho</span><span class="zh">红鸟居短线 → 情侣京都手作 → 鸭川与先斗町灯笼夜</span></h3>
+          <div class="day-sub"><span class="en">Smooth, continuous loop with zero backtracking and a seated afternoon craft recharge!</span><span class="zh">从早到晚顺路不回头，下午室内坐着做手作兼歇脚，傍晚看绝美灯笼古巷！</span></div>
+        </div>
+        <div class="day-tags"><span class="badge b-teal"><span class="en">Pace: Easy-Balanced</span><span class="zh">节奏：轻松充实</span></span></div>
+      </div>
+      <div class="step-list">
+        <div class="step"><div class="step-time">08:30–09:10</div><div class="step-body"><h4><span class="en">Quick Breakfast → Direct 5m JR Nara Local to JR Inari</span><span class="zh">早餐 → 京都站直搭 JR 奈良线普通车 5 分钟到稻荷</span> <span class="rm">RM 38 / 2 <small>food+rail</small></span></h4><p><span class="en">Take Local (not Rapid which skips Inari). Gate is literally 40m across the street!</span><span class="zh">认准 Local 普通车，出稻荷站过马路 1 分钟即达大鸟居入口。</span></p></div></div>
+        <div class="step"><div class="step-time">09:10–10:25</div><div class="step-body"><h4><span class="en">Fushimi Inari Taisha (Lower Senbon Torii Only · Free)</span><span class="zh">伏见稻荷大社 · 千本鸟居前段拍照（免费、不爬山）</span> <span class="rm">FREE</span></h4><p><span class="en">Beat peak tour buses, shoot iconic twin red torii gates, turn around before steep uphill trails.</span><span class="zh">趁上午人少拍完红鸟居前段立刻折返，把脚力留给后面。</span></p></div></div>
+        <div class="step"><div class="step-time">10:30–13:15</div><div class="step-body"><h4><span class="en">Keihan Line Direct (10m) → Gion-Shijo Lunch &amp; Non-Matcha Sweets</span><span class="zh">京阪线 10 分钟直达祇园四条 → 午餐 + 非抹茶甜品</span> <span class="rm">~RM 145 / 2 <small>rail+food</small></span></h4><p><span class="en">Walk 4m to Keihan Fushimi-Inari → Gion-Shijo. Eat Kyoto chicken oyakodon / obanzai + warm roasted mitarashi dango, warabimochi or <strong>RAU</strong> patisserie!</span><span class="zh">在河原町/先斗町吃京都鸡肉亲子丼或家庭料理，顺买炙烤酱油团子、蕨饼或 RAU 艺术甜点（全无抹茶）。</span></p></div></div>
+        <div class="step"><div class="step-time">13:30–15:30</div><div class="step-body"><h4><span class="en">Seated Kyoto Couple Craft Workshop (Optional) OR Riverside Café</span><span class="zh">京都室内情侣手作（可选）或鸭川河景咖啡厅悠闲歇脚</span> <span class="rm">Opt +RM 250 / 2</span></h4><p><span class="en">Pick one: <strong>Silver/Coin Couple Ring DIY</strong> (<em>glänta / itoaware</em>), <strong>My Only Fragrance</strong> custom perfume, or <strong>Tsujikura Mini Wagasa</strong> — or relax at a riverside bakery café + Nishiki window shopping!</span><span class="zh">大马玩不到：手工敲情侣银戒 / 定制京都香水 / 300 年老店迷你和伞三选一；若控 RM 14k 预算则改逛锦市场外围 + 鸭川河景咖啡歇脚！</span></p></div></div>
+        <div class="step"><div class="step-time">16:00–19:30</div><div class="step-body"><h4><span class="en">Kamogawa Dusk → Pontocho Alley Dinner → Short Taxi Home</span><span class="zh">鸭川黄昏 → 先斗町灯笼晚餐 → 打车 10 分钟回京都站</span> <span class="rm">~RM 175 / 2 <small>dinner+taxi</small></span></h4><p><span class="en">Flat scenic stroll as paper lanterns light up → <strong>Pork Shabu-Shabu / Duck Kamo Nabe / Charcoal Yakitori</strong> (confirm no beef dashi) → <strong>GO/Uber taxi ~RM 32 (¥1,200)</strong> straight to your hotel door!</span><span class="zh">平路漫步看灯笼亮起，吃京都猪肉涮涮锅/鸭肉锅/炭火烧鸟（确认无牛汤），饭后打车约 <strong>RM 32 (¥1,200)</strong> 直回酒店！</span></p></div></div>
+      </div>
+    </article>
+
+    <!-- DAY 3 -->
+    <article class="day-card" id="day3">
+      <div class="day-photos p3">
+        <div class="day-photo-tile" onclick="zoomImg('images/kiyomizu.webp', 'Kiyomizu-dera Temple Winter View')"><img src="images/kiyomizu.webp" alt="Kiyomizu-dera"><span class="pcap"><span class="en">11:15 Kiyomizu-dera + Omamori</span><span class="zh">11:15 清水寺 + 顺买御守</span></span></div>
+        <div class="day-photo-tile" onclick="zoomImg('images/ninenzaka.webp', 'Downhill Sannenzaka & Ninenzaka')"><img src="images/ninenzaka.webp" alt="Ninenzaka"><span class="pcap"><span class="en">14:00 Downhill Ancient Lanes</span><span class="zh">14:00 只走下坡二三年坂</span></span></div>
+        <div class="day-photo-tile" onclick="zoomImg('images/rickshaw.jpg', 'Optional 30m Ebisuya Kimono Rickshaw')"><img src="images/rickshaw.jpg" alt="Kyoto Rickshaw"><span class="pcap"><span class="en">15:15 Opt. Kimono Rickshaw</span><span class="zh">15:15 可选和服人力车</span></span></div>
+      </div>
+      <div class="day-head">
+        <div>
+          <div class="day-date"><span class="en">Day 3 · Mon Jan 25 (WEEKDAY!) · Kyoto Station Night 3/4</span><span class="zh">Day 3 · 1/25 一（平日人少！）· 京都站酒店（第 3/4 晚）</span></div>
+          <h3><span class="en">Couple Kimono → Kiyomizu-dera &amp; Okutan Tofu → Hotel Spa &amp; Massage</span><span class="zh">情侣和服 → 清水寺御守 &amp; 奥丹汤豆腐 → 晚间泡汤按摩回血</span></h3>
+          <div class="day-sub"><span class="en">Direct RM 42 taxi skips Bus 206! Downhill-only kimono walk + zero luggage packing tonight!</span><span class="zh">直接打车 RM 42 完美避开爆满的 206 巴士！全程走下坡不磨脚，今晚也不用折腾打包寄箱！</span></div>
+        </div>
+        <div class="day-tags"><span class="badge b-teal"><span class="en">Pace: Balanced</span><span class="zh">节奏：舒适均衡</span></span><span class="badge b-candy"><span class="en">Kimono &amp; Tofu</span><span class="zh">和服与汤豆腐</span></span></div>
+      </div>
+      <div class="step-list">
+        <div class="step"><div class="step-time">09:00–11:15</div><div class="step-body"><h4><span class="en">Breakfast → 12m Direct Taxi → Okamoto Kimono Kiyomizu</span><span class="zh">早餐 → 打车 12 分钟直达冈本和服清水店（10:00 场）</span> <span class="rm">RM 247 / 2 <small>taxi+kimono</small></span></h4><p><span class="en">Taxi ~RM 42 (¥1,600) drops you uphill near the shop! Wear wide-neck Heattech top &amp; warm leggings underneath.</span><span class="zh">打车约 RM 42 (¥1,600) 直接送到坡顶省掉爬坡，和服内穿大领口保暖内衣与打底裤。</span></p></div></div>
+        <div class="step"><div class="step-time">11:15–13:50</div><div class="step-body"><h4><span class="en">Kiyomizu-dera + Omamori → Okutan Kiyomizu Tofu <span class="badge b-teal">OPEN Mon</span></span><span class="zh">清水寺看景顺买御守 → 奥丹清水汤豆腐午餐 <span class="badge b-teal">周一营业</span></span> <span class="rm">RM 202 / 2 <small>entry+tofu</small></span></h4><p><span class="en">3m walk to temple (RM 27) → pick Candy’s omamori → serene garden Kyoto boiled tofu lunch (RM 175 for 2, bring cash; closed Thu).</span><span class="zh">步行 3 分钟进寺（门票 RM 27）买御守，中午在百年庭院吃汤豆腐（两人 RM 175，备现金；周四休，周一稳开！）。</span></p></div></div>
+        <div class="step"><div class="step-time">14:00–16:45</div><div class="step-body"><h4><span class="en">Downhill Sannenzaka/Ninenzaka + Opt. Rickshaw → Return &amp; Taxi Back</span><span class="zh">只走下坡逛二三年坂 + 可选人力车 → 还衣打车回站</span> <span class="rm">RM 67 <small>snacks+taxi</small></span></h4><p><span class="en">Slow photo stroll downhill + optional <strong>30m Ebisuya Rickshaw (+RM 280)</strong> with Okamoto partner discount → return kimono before 17:50 → RM 42 taxi straight back to hotel!</span><span class="zh">悠闲下坡拍石板古街（可选用冈本优惠坐 30 分钟人力车 +RM 280）→ 16:15 轻松还衣 → 打车 RM 42 直回京都站！</span></p></div></div>
+        <div class="step"><div class="step-time">17:30–20:30</div><div class="step-body"><h4><span class="en">Easy Station Dinner → Optional Kyoto LUNA SPA Couple Massage / Hotel Onsen &amp; Massage Chairs</span><span class="zh">京都站轻松晚餐 → 可选 LUNA SPA 情侣按摩 或 酒店免费温泉+按摩椅</span> <span class="rm">~RM 85 <small>dinner</small></span></h4><p><span class="en">Zero packing tonight! Unwind in your hotel’s natural hot spring &amp; free massage chairs (Dormy Inn / Onyado Nono / Elcient) — or book a private 60m couple oil massage at <strong>Kyoto LUNA SPA</strong>!</span><span class="zh">今晚零打包负担！直接回酒店泡天然大浴场、躺免费按摩椅吃夜宵拉面（或预约京都 <strong>LUNA SPA 情侣包间</strong> 60 分钟全身精油按摩），养足精神明天去滑雪！</span></p></div></div>
+      </div>
+    </article>
+
+    <!-- DAY 4 -->
+    <article class="day-card" id="day4">
+      <div class="day-photos p3">
+        <div class="day-photo-tile" onclick="zoomImg('images/biwako.webp', 'Lake Biwa Summit View from Biwako Valley')"><img src="images/biwako.webp" alt="Biwako View"><span class="pcap"><span class="en">Lake Biwa Summit View</span><span class="zh">琵琶湖山顶绝景</span></span></div>
+        <div class="day-photo-tile" onclick="zoomImg('images/snow.webp', 'Biwako Valley Winter Snow Skiing (Hands-Free!)')"><img src="images/snow.webp" alt="Snow Ski"><span class="pcap"><span class="en">09:30–14:45 Empty-Handed Ski</span><span class="zh">09:30–14:45 空手轻装滑雪</span></span></div>
+        <div class="day-photo-tile" onclick="zoomImg('images/hotel_onyado_namba.jpg', 'Evening Hotel Natural Hot Spring & Free Massage Chairs')"><img src="images/hotel_onyado_namba.jpg" alt="Hotel Natural Onsen"><span class="pcap"><span class="en">17:30 Hotel Onsen &amp; Massage Chairs</span><span class="zh">17:30 回酒店泡汤+免费按摩椅</span></span></div>
+      </div>
+      <div class="day-head special">
+        <div>
+          <div class="day-date"><span class="en">Day 4 · Tue Jan 26 (WEEKDAY!) · Kyoto Station Night 4/4</span><span class="zh">Day 4 · 1/26 二（平日人少！）· 京都站酒店（第 4/4 晚）</span></div>
+          <h3><span class="en">Hands-Free Biwako Valley Snow/Ski → Kyoto Hotel Onsen &amp; Massage</span><span class="zh">空手轻装琵琶湖滑雪玩雪 → 回京都酒店泡汤按脚吃热面</span></h3>
+          <div class="day-sub"><span class="en">Leave ALL luggage in your room! Zero checkout, zero coin locker hunting, shortest weekday ski queues!</span><span class="zh">行李全放酒店房！不用退房、不用找寄物柜，滑完雪 35 分钟直回酒店泡温泉+按摩椅彻底放松！</span></div>
+        </div>
+        <div class="day-tags"><span class="badge b-amber"><span class="en">Hands-Free Snow Day</span><span class="zh">空手滑雪日</span></span></div>
+      </div>
+      <div class="step-list">
+        <div class="step"><div class="step-time">07:15 CHECK</div><div class="step-body"><h4><span class="en">Live Wind Check Before Boarding Train</span><span class="zh">出门前先刷琵琶湖官网风速与缆车公告</span></h4><p><span class="en">Check <a href="https://www.biwako-valley.com/winter/" target="_blank" rel="noopener">biwako-valley.com/winter</a>. If wind-cancelled → pivot cleanly to <strong>Rokkosan Snow Park</strong> (zero wind risk!) OR <strong>Kyoto Railway Museum + Aquarium + Couple Spa</strong>!</span><span class="zh">若强风停运不白跑！直接改去不受风影响的<strong>六甲山滑雪场</strong>，或改逛<strong>京都铁道博物馆 + 水族馆 + 情侣 SPA 按摩</strong>！</span></p></div></div>
+        <div class="step"><div class="step-time">07:45–09:15</div><div class="step-body"><h4><span class="en">Direct JR Kosei Line (35m) → Shiga Ski Bus (10m)</span><span class="zh">京都站直搭 JR 湖西线（35m）→ 志贺雪场巴士（10m）</span> <span class="rm">RM 106 / 2 <small>full RT rail+bus</small></span></h4><p><span class="en">Zero transfers &amp; zero suitcases — carry only your waterproof ski gloves, goggles, beanie &amp; phone!</span><span class="zh">完全零大包负担，只带防水手套、雪镜、毛线帽和手机轻装上山！</span></p></div></div>
+        <div class="step"><div class="step-time">09:30–14:45</div><div class="step-body"><h4><span class="en">Biwako Valley Snow/Ski + Summit Warm Lunch</span><span class="zh">琵琶湖山谷滑雪/戏雪 + 山顶暖食午餐</span> <span class="rm">RM 760 <small>ski+gear</small> + RM 80 <small>lunch</small></span></h4><p><span class="en">Pre-register rental gear online day before. If first time skiing, add a <strong>1.5–2h beginner lesson (+RM 450)</strong> or enjoy snow sledding + Biwako Terrace winter coffee safely!</span><span class="zh">前晚官网预填雪具尺码。若纯新手建议加 1.5–2 小时教练课（+RM 450）学刹车，或结合玩雪盆与观景咖啡开心不受伤！</span></p></div></div>
+        <div class="step"><div class="step-time">15:00–21:00</div><div class="step-body"><h4><span class="en">16:05 Bus → 35m Direct JR to Kyoto → Dinner → Hotel Onsen &amp; Massage Chairs!</span><span class="zh">16:05 下山巴士 → 35m 直回京都站 → 热汤晚餐 → 酒店泡温泉+按按摩椅！</span> <span class="rm">~RM 95 <small>dinner</small></span></h4><p><span class="en">Never risk the 17:00 last ropeway! Back at your Kyoto Station hotel by 17:30 — warm pork/chicken hotpot or ramen dinner, then soak in your hotel’s natural bath &amp; sauna + free massage chairs + free late-night ramen!</span><span class="zh">15:00 还装备搭 16:05 下山巴士，17:30 就舒服回到京都站！吃完热腾腾晚餐，直接回酒店泡大浴场+躺免费按摩椅回血，超爽！</span></p></div></div>
+      </div>
+    </article>
+
+    <!-- DAY 5 -->
+    <article class="day-card" id="day5">
+      <div class="day-photos p3">
+        <div class="day-photo-tile" onclick="zoomImg('images/act_solaniwa.jpg', 'Solaniwa Onsen Osaka — Yukatas, Edo Lantern Street & 90m Private Bath!')"><img src="images/act_solaniwa.jpg" alt="Solaniwa Onsen"><span class="pcap"><span class="en">14:00 Solaniwa 90m Private Onsen!</span><span class="zh">14:00 空庭温泉 90m 露天私汤！</span></span></div>
+        <div class="day-photo-tile" onclick="zoomImg('images/act_massage.jpg', 'Optional On-Site Japanese Body/Foot Massage at Solaniwa')"><img src="images/act_massage.jpg" alt="Solaniwa Massage"><span class="pcap"><span class="en">16:00 Opt. On-Site Spa Massage</span><span class="zh">16:00 可选馆内日式身体/足底按摩</span></span></div>
+        <div class="day-photo-tile" onclick="zoomImg('images/okonomiyaki.jpg', 'Mizuno / Fukutaro Authentic Pork Okonomiyaki')"><img src="images/okonomiyaki.jpg" alt="Okonomiyaki"><span class="pcap"><span class="en">19:00 Pork Okonomiyaki &amp; Lights</span><span class="zh">19:00 猪肉大阪烧 &amp; 免费灯光秀</span></span></div>
+      </div>
+      <div class="day-head special">
+        <div>
+          <div class="day-date"><span class="en">Day 5 · Wed Jan 27 · Osaka Namba Night 1/5 (Only 1 Move All Trip!)</span><span class="zh">Day 5 · 1/27 三 · 大阪难波连住 5 晚（整趟唯一一次换酒店！）</span></div>
+          <h3><span class="en">Easy 45m Move to Osaka → Solaniwa 90m Private Onsen &amp; Spa → Okonomiyaki</span><span class="zh">45 分钟丝滑搬到大阪 → 空庭温泉 90m 露天私汤 &amp; 按摩 → 大阪烧</span></h3>
+          <div class="day-sub"><span class="en">The ultimate spa &amp; private onsen day — 15 min from Namba, zero remote ryokan travel!</span><span class="zh">最舒服的温泉水疗日！空庭温泉距难波仅 15 分钟，穿浴衣拍古风照 + 两人独享 90 分钟露天私汤 + 按摩！</span></div>
+        </div>
+        <div class="day-tags"><span class="badge b-teal"><span class="en">Pace: Pure Relaxation</span><span class="zh">节奏：极致放松</span></span><span class="badge b-candy"><span class="en">Private Onsen + Spa</span><span class="zh">私人温泉 + 按摩</span></span></div>
+      </div>
+      <div class="step-list">
+        <div class="step"><div class="step-time">09:30–11:15</div><div class="step-body"><h4><span class="en">Checkout Kyoto → 45m Direct Move to Osaka Namba → Drop Bags</span><span class="zh">09:30 京都退房 → 45 分钟抵大阪难波酒店寄行李</span> <span class="rm">RM 42 / 2 <small>(¥1,600)</small></span></h4><p><span class="en">JR Special Rapid Kyoto → Osaka (29m) → Midosuji Line to Namba (9m) → 2–5m walk to hotel! <em>(Or tick Optional Takkyubin +RM 140 to forward big bags hands-free!)</em></span><span class="zh">JR 新快速 29 分钟到大阪转御堂筋线 9 分钟到难波，步行 2–5 分钟放行李！（不想推箱也可勾选 +RM 140 寄大箱）</span></p></div></div>
+        <div class="step"><div class="step-time">11:30–13:15</div><div class="step-body"><h4><span class="en">Kansai-Exclusive 551 Horai Pork Buns + Namba City Lunch</span><span class="zh">午餐先尝 551 蓬莱肉包 + 难波乌冬/鸡肉定食</span> <span class="rm">~RM 65 / 2</span></h4><p><span class="en">Try piping-hot 551 Horai pork buns (RM 12!) + warm lunch inside Namba City before your spa afternoon.</span><span class="zh">先在难波商圈轻松吃午餐，随后 13:30 搭地铁/JR 15 分钟直达弁天町空庭温泉！</span></p></div></div>
+        <div class="step"><div class="step-time">14:00–17:30</div><div class="step-body"><h4><span class="en">★ SOLANIWA ONSEN: Yukatas + 90-Min Private Open-Air Garden Bath + Opt. Massage!</span><span class="zh">★ 大阪空庭温泉：换浴衣拍照 + 90 分钟情侣露天私汤 + 可选日式按摩！</span> <span class="rm">RM 380 / 2 <small>incl. entry+private bath</small></span></h4><p><span class="en">15m from Namba (RM 16 RT)! Pick colorful yukatas, snap photos in the Edo lantern garden &amp; rooftop footbath → soak together in your <strong>90-min Private Open-Air Bath Room (贷切风吕)</strong>! Book on-site <strong>Body/Foot Massage (+RM 260 / 2)</strong> as soon as you enter! <em>(Note: cover any tattoos in public areas with stickers).</em></span><span class="zh">入馆选漂亮浴衣逛江户灯笼街与天空足汤 → 两人独享 <strong>90 分钟露天私汤包间</strong>！喜欢按摩一进馆立刻约馆内日式身体/足底按摩（+RM 260/两人）或加岩盘浴！<em>（注：公共区域若有纹身需贴遮盖贴）</em></span></p></div></div>
+        <div class="step"><div class="step-time">18:15–21:00</div><div class="step-body"><h4><span class="en">Check-In Namba → Namba Parks Lights → Opt. Cruise → Okonomiyaki &amp; Rikuro’s</span><span class="zh">回难波入住 → 免费光瀑布 → 可选游船 → 猪肉大阪烧 &amp; 老爷爷蛋糕</span> <span class="rm">~RM 140 / 2 <small>food</small></span></h4><p><span class="en">Free 18m winter illumination waterfall → Glico &amp; optional <strong>Tombori River Cruise (+RM 106)</strong> → Dinner at <strong>Mizuno (美津の)</strong> or <strong>Fukutaro (福太郎)</strong> (open Wed! pork, confirm beef-free sauce; Chibo = no-wait backup) → grab <strong>Rikuro’s Cheesecake (RM 28)</strong>!</span><span class="zh">回酒店拿房放包 → 免费逛 Namba Parks 光瀑布 → 拍格力高 &amp; 可选 20m 游船（+RM 106）→ 吃<strong>美津の/福太郎</strong>猪肉大阪烧（确认无牛酱汁，千房备选）→ 带盒<strong>老爷爷蛋糕（RM 28）</strong>回房！</span></p></div></div>
+      </div>
+    </article>
+
+    <!-- DAY 6 -->
+    <article class="day-card" id="day6">
+      <div class="day-photos p2">
+        <div class="day-photo-tile" onclick="zoomImg('images/nintendo.webp', 'USJ Super Nintendo World')"><img src="images/nintendo.webp" alt="Super Nintendo World"><span class="pcap"><span class="en">Super Nintendo World</span><span class="zh">超级任天堂世界</span></span></div>
+        <div class="day-photo-tile" onclick="zoomImg('images/donkey.webp', 'Donkey Kong Country at USJ')"><img src="images/donkey.webp" alt="Donkey Kong"><span class="pcap"><span class="en">Donkey Kong Country</span><span class="zh">咚奇刚国度</span></span></div>
+      </div>
+      <div class="day-head">
+        <div>
+          <div class="day-date"><span class="en">Day 6 · Thu Jan 28 (WEEKDAY!) · Osaka Namba Night 2/5</span><span class="zh">Day 6 · 1/28 四（平日！）· 大阪难波（第 2/5 晚）</span></div>
+          <h3><span class="en">Universal Studios Japan (USJ) Full Day</span><span class="zh">USJ 大阪环球影城一整天（隔天睡到自然醒！）</span></h3>
+          <div class="day-sub"><span class="en">No hotel checkout tomorrow! Note: Flying Snoopy reopens Fri 1/29 — swap Thu↔Fri if you want to ride it.</span><span class="zh">无次日早起退房压力！注：飞天史努比 1/29 重开，若想玩可将 D6 与 D7 互换！</span></div>
+        </div>
+        <div class="day-tags"><span class="badge b-amber"><span class="en">Pace: Active Anchor</span><span class="zh">节奏：高能主力日</span></span></div>
+      </div>
+      <div class="step-list">
+        <div class="step"><div class="step-time">07:15–08:15</div><div class="step-body"><h4><span class="en">Konbini Breakfast → Hanshin (8m) → JR Yumesaki (5m) → USJ Gate</span><span class="zh">便利店早餐 → 阪神转 JR 梦咲线直抵 USJ 大门</span> <span class="rm">RM 67 / 2 <small>food+RT rail</small></span></h4><p><span class="en">Walk indoors via Namba underground corridors to Osaka-Namba (5–8m), transfer at Nishikujo straight to Universal City.</span><span class="zh">走难波地下通道去阪神大阪难波站免吹冷风，西九条换乘 JR 仅 5 分钟到乐园站。</span></p></div></div>
+        <div class="step"><div class="step-time">08:15–19:00</div><div class="step-body"><h4><span class="en">Super Nintendo World + Donkey Kong + Harry Potter</span><span class="zh">超级任天堂 + 咚奇刚 + 哈利波特魔法世界</span> <span class="rm">RM 470 <small>tickets</small> + RM 135 <small>food</small></span></h4><p><span class="en">Pre-load both Studio Pass QRs into the USJ App night before; grab Nintendo timed entry immediately on entry (or optional Express Pass +RM 780). Eat early (~11:00) to skip lunch queues.</span><span class="zh">前一晚把两张门票绑定官方 App，进园秒抢任天堂免费整理券（或另加快通 +RM 780）。11:00 错峰吃鸡肉/非牛肉午餐。</span></p></div></div>
+        <div class="step"><div class="step-time">19:00–21:00</div><div class="step-body"><h4><span class="en">Train Back → Torikizoku Charcoal Chicken Yakitori → Rest!</span><span class="zh">回难波吃鸟贵族炭火鸡肉串烧 → 舒舒服服回房休息！</span> <span class="rm">~RM 95 / 2 <small>(¥3,600)</small></span></h4><p><span class="en">Fun all-chicken izakaya right in Namba with English/Chinese tablet ordering (100% beef-free, affordable!).</span><span class="zh">难波平价高人气全鸡肉串烧居酒屋，平板点餐无压力，零牛肉吃得超满足！</span></p></div></div>
+      </div>
+    </article>
+
+    <!-- DAY 7 -->
+    <article class="day-card" id="day7">
+      <div class="day-photos p3">
+        <div class="day-photo-tile" onclick="zoomImg('images/omurice.jpg', 'Hokkyokusei Classic Tomato Chicken Omurice')"><img src="images/omurice.jpg" alt="Omurice"><span class="pcap"><span class="en">11:15 Hokkyokusei Omurice</span><span class="zh">11:15 北极星蛋包饭</span></span></div>
+        <div class="day-photo-tile" onclick="zoomImg('images/act_designpocket.jpg', 'Design Pocket Food Model DIY (3m from Namba)')"><img src="images/act_designpocket.jpg" alt="Design Pocket"><span class="pcap"><span class="en">15:30 Opt. Food Model DIY</span><span class="zh">15:30 可选食品模型 DIY</span></span></div>
+        <div class="day-photo-tile" onclick="zoomImg('images/act_sumo.jpg', 'THE HIRAKUZA Sumo Show (Fri 18:00, Namba Parks 8F)')"><img src="images/act_sumo.jpg" alt="Hirakuza Sumo"><span class="pcap"><span class="en">18:00 Opt. Sumo / Ramen / teamLab</span><span class="zh">18:00 可选相扑秀 / 拉面 / teamLab</span></span></div>
+      </div>
+      <div class="day-head">
+        <div>
+          <div class="day-date"><span class="en">Day 7 · Fri Jan 29 · Osaka Namba Night 3/5</span><span class="zh">Day 7 · 1/29 五 · 大阪难波（第 3/5 晚）</span></div>
+          <h3><span class="en">Sleep-In + Omurice + Vintage Bags + Food Model DIY + Sumo / Ramen / teamLab</span><span class="zh">睡饱吃北极星蛋包饭 · 心斋桥中古包 · 食品模型 DIY · 相扑秀 / 拉面 / teamLab</span></h3>
+          <div class="day-sub"><span class="en">95% flat covered arcades — zero morning rush, Candy’s shopping paradise + your favorite evening highlight!</span><span class="zh">USJ 隔天不设闹钟！全程有顶棚平路逛街，下午晚上自由选相扑表演、食品模型 DIY 或 teamLab！</span></div>
+        </div>
+        <div class="day-tags"><span class="badge b-teal"><span class="en">Pace: Chill &amp; Fun</span><span class="zh">节奏：松弛好玩</span></span><span class="badge b-candy"><span class="en">Shopping + Sumo Slot</span><span class="zh">购物 + 相扑时段</span></span></div>
+      </div>
+      <div class="step-list">
+        <div class="step"><div class="step-time">09:30–12:30</div><div class="step-body"><h4><span class="en">Sleep In → Bakery Coffee → 11:15 Hokkyokusei Shinsaibashi <span class="badge b-teal">OPEN Daily</span></span><span class="zh">睡到自然醒 → 11:15 北极星心斋桥本店番茄鸡肉蛋包饭 <span class="badge b-teal">每日营业</span></span> <span class="rm">~RM 95 / 2</span></h4><p><span class="en">Candy’s #1 requested old-school chicken omurice in a classic tatami courtyard house (confirm beef-free sauce).</span><span class="zh">Candy 最期待的日式庭院老店老式蛋包饭，确认酱汁不含牛高汤。</span></p></div></div>
+        <div class="step"><div class="step-time">12:30–15:15</div><div class="step-body"><h4><span class="en">Flat Covered Shopping Loop (2–5m Between Every Stop!)</span><span class="zh">心斋桥平路连逛（每店相隔仅 2–5 分钟！）</span> <span class="rm">~RM 55 <small>berries/daifuku</small></span></h4><p><span class="en"><strong>KOMEHYO</strong> + <strong>BRAND OFF</strong> vintage bags (pay tax-incl., keep passport-linked receipts for KIX refund!) → <strong>Strawberry Mania</strong> daifuku + <strong>Daimaru B1</strong> white strawberries → <strong>Bic Camera Namba</strong> Instax film + Namba Parks 6F <strong>Bandai Gachapon / Ichiban Kuji / Purikura</strong>!</span><span class="zh">逛 KOMEHYO 与 BRAND OFF 试背比价中古包 → 买 Strawberry Mania 草莓大福 + 大丸 B1 挑淡雪白草莓 → Bic Camera 买拍立得相纸 + 难波 Parks 6F 扭蛋/一番赏/日式大头贴！</span></p></div></div>
+        <div class="step"><div class="step-time">15:30–16:45</div><div class="step-body"><h4><span class="en">Optional: Osaka Japanese Dry Head Spa (+RM 380) OR Design Pocket Food Model DIY (+RM 190)</span><span class="zh">可选：大阪日式干式头部 SPA / 全身按摩（+RM 380）或 难波食品模型 DIY（+RM 190）</span></h4><p><span class="en">Ultimate post-USJ pampering: try Japan’s famous sleep-inducing <strong>Dry Head Spa / Couple Shiatsu</strong> in Shinsaibashi/Namba, OR craft hyper-realistic sushi/takoyaki food models 3m from Namba!</span><span class="zh">USJ 隔天最爽回血方式：在心斋桥/难波体验日本超火的<strong>干式头部 SPA / 情侣全身按摩</strong>，或去难波 3 分钟的 Design Pocket 亲手做食品模型！</span></p></div></div>
+        <div class="step"><div class="step-time">17:30–21:00</div><div class="step-body"><h4><span class="en">Choose Your Friday Night: Option A (Ramen/Tonkatsu + Opt. teamLab) OR Option B (THE HIRAKUZA Sumo!)</span><span class="zh">周五晚二选一：A 方案（座银拉面/大喜猪排 + 可选 teamLab）或 B 方案（THE HIRAKUZA 相扑表演！）</span></h4><p><span class="en"><strong>Option A (In RM 14k Budget):</strong> Dinner at <strong>Torisoba Zagin</strong> foaming chicken ramen (<span class="rm">~RM 65 / 2</span>) OR Michelin <strong>Tonkatsu Daiki</strong> (<em>open Fri, closed Sun!</em> <span class="rm">~RM 115 / 2</span>) + optional <strong>teamLab Botanical Garden</strong> (15m direct Midosuji Line, <span class="rm">+RM 117 / 2</span>).<br><strong>Option B (Sumo!):</strong> <strong>THE HIRAKUZA OSAKA</strong> right at <strong>Namba Parks 8F</strong> (5m walk! Doors 17:00, Show 18:00 · <span class="rm">+RM 690 / 2</span>; upgrade Halal/No-Beef bento <span class="rm">+RM 106 / 2</span> by 3 days before!).</span><span class="zh"><strong>A 方案（RM 14k 预算内）：</strong>吃米其林级<strong>座银鸡白汤拉面</strong>（<span class="rm">约 RM 65</span>）或<strong>大喜厚切猪排</strong>（<em>周日休，周五开！</em><span class="rm">约 RM 115</span>）+ 可选地铁直达 15 分钟看 <strong>teamLab 植物园</strong>（<span class="rm">+RM 117</span>）。<br><strong>B 方案（相扑表演！）：</strong>就在酒店旁 5 分钟的 <strong>Namba Parks 8F · THE HIRAKUZA</strong>（17:00 入场、18:00 开演 · <span class="rm">+RM 690/两人</span>，提前 3 天可加 <span class="rm">+RM 106/两人</span> 换无牛 Halal 便当！）。</span></p></div></div>
+      </div>
+    </article>
+
+    <!-- DAY 8 -->
+    <article class="day-card" id="day8">
+      <div class="day-photos p3">
+        <div class="day-photo-tile" onclick="zoomImg('images/capybara.jpg', 'Kobe Animal Kingdom Indoor Capybara Park')"><img src="images/capybara.jpg" alt="Capybara"><span class="pcap"><span class="en">10:45 Indoor Capybara Park</span><span class="zh">10:45 室内喂水豚</span></span></div>
+        <div class="day-photo-tile" onclick="zoomImg('images/kobe.webp', 'Kobe Port Tower Sunset')"><img src="images/kobe.webp" alt="Kobe Port Tower"><span class="pcap"><span class="en">16:15 Port Tower Sunset</span><span class="zh">16:15 神户港塔日落</span></span></div>
+        <div class="day-photo-tile" onclick="zoomImg('images/luminarie.jpg', '32nd Kobe Luminarie (Jan 29 – Feb 7, 2027)')"><img src="images/luminarie.jpg" alt="Kobe Luminarie"><span class="pcap"><span class="en">17:30 32nd Kobe Luminarie!</span><span class="zh">17:30 神户光之雕像祭！</span></span></div>
+      </div>
+      <div class="day-head special">
+        <div>
+          <div class="day-date"><span class="en">Day 8 · Sat Jan 30 · ★ TRIP HIGHLIGHT · Osaka Night 4/5</span><span class="zh">Day 8 · 1/30 六 · ★ 整趟高光日 · 大阪难波（第 4/5 晚）</span></div>
+          <h3><span class="en">Kobe Capybaras → Harbor Sunset → 32nd KOBE LUMINARIE!</span><span class="zh">神户动物王国撸水豚 → 港塔日落 → 年度限定神户光之雕像！</span></h3>
+          <div class="day-sub"><span class="en">Once-a-year Jan 29–Feb 7 light cathedral unlocked! Two RM 30 short taxis eliminate all seaside fatigue!</span><span class="zh">完美撞上一年只开 10 天的神户光祭！水豚与港区全都要，两趟 RM 30 短打车彻底免暴走！</span></div>
+        </div>
+        <div class="day-tags"><span class="badge b-red">★ 32nd Luminarie</span><span class="badge b-candy"><span class="en">Capybaras</span><span class="zh">水豚</span></span></div>
+      </div>
+      <div class="step-list">
+        <div class="step"><div class="step-time">09:20–13:30</div><div class="step-body"><h4><span class="en">Hanshin Combo Ticket → Kobe Animal Kingdom <span class="badge b-teal">OPEN Sat</span></span><span class="zh">买阪神+动物王国套票 → 室内喂水豚 + 园内午餐 <span class="badge b-teal">周六营业</span></span> <span class="rm">RM 160 <small>combo</small> + RM 90 <small>lunch</small></span></h4><p><span class="en">Combo covers round-trip Hanshin (42m) + Port Liner (14m) + zoo entry! 70% warm indoor greenhouse: feed capybaras (RM 5), meet red pandas, sloths &amp; bird show.</span><span class="zh">套票直接包来回阪神电车+港湾捷运+门票！70% 恒温室内温室喂水豚（饲料 RM 5）、看小熊猫与飞鸟秀，园内直接吃午餐。</span></p></div></div>
+        <div class="step"><div class="step-time">13:45–17:15</div><div class="step-body"><h4><span class="en">Port Liner → 6m Taxi to Harborland → Sea Café → Port Tower Sunset</span><span class="zh">回三宫打车 6 分钟直达港区 → 海景咖啡 → 港塔日落</span> <span class="rm">RM 30 <small>taxi</small> + RM 98 <small>café+tower</small></span></h4><p><span class="en">Skip the 25-min walk! Short RM 30 taxi to Mosaic → relax at a sea-view café → <strong>BE KOBE</strong> photo → go up <strong>Kobe Port Tower</strong> at 16:15 (RM 53) for sunset into twilight!</span><span class="zh">绝不暴走 1.8 公里！打车 RM 30 直抵马赛克广场喝海景下午茶、拍 BE KOBE，16:15 登港塔（RM 53）看日落亮灯！</span></p></div></div>
+        <div class="step"><div class="step-time">17:30–21:30</div><div class="step-body"><h4><span class="en">✨ 32nd KOBE LUMINARIE → Akashiyaki Dinner → Short Taxi &amp; Direct Train Home</span><span class="zh">✨ 第 32 届神户光之雕像 → 明石烧/无牛晚餐 → 打车回三宫直达难波</span> <span class="rm">RM 40 <small>adv</small> + RM 135 <small>food+taxi</small></span></h4><p><span class="en">Walk straight out of Port Tower into the glowing cathedral (pre-book Sat timed advance tickets RM 40 / 2!). Dinner: fluffy dashi-dipped <strong>Akashiyaki (明石烧)</strong> or chicken/pork yoshoku (NO Kobe beef!) → RM 30 taxi to Sannomiya → direct Hanshin home (covered by combo)!</span><span class="zh">下港塔直接走进震撼巴洛克光影长廊（提前网购周六早鸟票两人 RM 40！）。晚餐吃松软沾高汤的<strong>明石烧</strong>或神户无牛洋食，打车 RM 30 回三宫坐直达电车回难波（车费已含套票）！</span></p></div></div>
+      </div>
+    </article>
+
+    <!-- DAY 9 -->
+    <article class="day-card" id="day9">
+      <div class="day-photos p1">
+        <div class="day-photo-tile" style="height:235px;" onclick="zoomImg('images/nara.webp', 'Nara Park Deer & Todai-ji Great Buddha')"><img src="images/nara.webp" alt="Nara Park Deer"><span class="pcap"><span class="en">Nara Park Deer + Todai-ji (RM 13 Loop Bus Saves 20m Uphill!)</span><span class="zh">奈良公园小鹿 + 东大寺大佛（坐 RM 13 巴士免爬坡）</span></span></div>
+      </div>
+      <div class="day-head">
+        <div>
+          <div class="day-date"><span class="en">Day 9 · Sun Jan 31 · Osaka Namba Night 5/5</span><span class="zh">Day 9 · 1/31 日 · 大阪难波（最后一晚 · 第 5/5 晚）</span></div>
+          <h3><span class="en">Easy Nara Half-Day → Candy’s Dotonbori Imai → Calm Packing</span><span class="zh">奈良轻松半日游 → 道顿堀今井本店 → 称重从容收箱</span></h3>
+          <div class="day-sub"><span class="en">Back in Osaka by 15:00 — guaranteed-open Sunday dinner at Imai Honten &amp; calm 20 kg bag weighing!</span><span class="zh">下午 3 点就回到难波！完美打卡周日营业的今井本店，晚上轻松称重不慌乱！</span></div>
+        </div>
+        <div class="day-tags"><span class="badge b-teal"><span class="en">Pace: Light &amp; Easy</span><span class="zh">节奏：悠闲收官</span></span></div>
+      </div>
+      <div class="step-list">
+        <div class="step"><div class="step-time">09:00–12:30</div><div class="step-body"><h4><span class="en">Kintetsu Direct (35m) → RM 13 Loop Bus → Todai-ji &amp; Nara Deer</span><span class="zh">大阪难波近铁直达 → 坐 RM 13 巴士直抵东大寺看大佛喂鹿</span> <span class="rm">RM 137 / 2 <small>rail+bus+entry</small></span></h4><p><span class="en">Direct Kintetsu Rapid Express (RM 72 RT) → Loop Bus right outside station (RM 13) skips 20m uphill! Todai-ji Great Buddha (RM 42) + optional deer crackers (RM 10).</span><span class="zh">近铁直达（来回 RM 72），出站搭循环巴士（RM 13）直抵东大寺（门票 RM 42），平地看鹿轻松不累。</span></p></div></div>
+        <div class="step"><div class="step-time">12:30–15:00</div><div class="step-body"><h4><span class="en">Nara Chicken Kamameshi + Nakatanidou Hot Mochi → Direct Train Back</span><span class="zh">奈良鸡肉釜饭 + 中谷堂现捣热麻糬 → 直达回难波</span> <span class="rm">~RM 97 / 2</span></h4><p><span class="en">Lunch at <strong>Shizuka Kamameshi (志津香釜饭)</strong> or cozy udon → grab freshly pounded hot yomogi red-bean mochi at <strong>Nakatanidou (RM 12)</strong> → back in Namba by 15:00!</span><span class="zh">吃现煮鸡肉釜饭或乌冬，回站前 5 分钟顺买热乎乎的中谷堂艾草麻糬（RM 12），下午 3 点回到难波。</span></p></div></div>
+        <div class="step"><div class="step-time">16:30–20:30</div><div class="step-body"><h4><span class="en">Dotonbori Imai Honten <span class="badge b-teal">OPEN Sun</span> → Final Snacks → Weigh 20 kg Bags!</span><span class="zh">道顿堀今井本店 <span class="badge b-teal">周日营业</span> → 补手信 → 称重打包（限 20kg！）</span> <span class="rm">~RM 85 / 2</span></h4><p><span class="en">Zero-queue early dinner for Candy’s iconic <strong>Oyakodon + Kitsune Udon</strong>! Final Don Quijote pickup. <strong>Weigh both checked suitcases tonight (20 kg each + 7 kg carry-on)</strong> — top up in AirAsia MOVE tonight if over! Keep tax-free items near top of bag for tomorrow’s KIX kiosk.</span><span class="zh">16:30 免排队吃 Candy 必点的今井亲子丼与豆皮乌冬！补完手信回房<strong>务必称重（托运每人限 20kg + 登机 7kg）</strong>，若超重今晚在亚航 App 加买便宜超多！退税商品放箱顶方便明天机场核验。</span></p></div></div>
+      </div>
+    </article>
+
+    <!-- DAY 10 -->
+    <article class="day-card" id="day10">
+      <div class="day-photos p1">
+        <div class="day-photo-tile" style="height:205px;" onclick="zoomImg('images/kix.webp', 'Kansai Airport Station & T1 Skybridge')"><img src="images/kix.webp" alt="Kansai Airport"><span class="pcap"><span class="en">07:00 Direct Nankai Train → KIX T1 → Tax-Free Kiosk BEFORE Bag Drop!</span><span class="zh">07:00 南海电铁直达关西机场 → 先扫退税机再托运！</span></span></div>
+      </div>
+      <div class="day-head">
+        <div>
+          <div class="day-date"><span class="en">Day 10 · Mon Feb 1 · Fly Home</span><span class="zh">Day 10 · 2/1 一 · 从容飞回吉隆坡</span></div>
+          <h3><span class="en">Nankai Direct → KIX Tax-Free Kiosk → D7 533 Home</span><span class="zh">南海电铁直达机场 → 退税核验 → 11:00 起飞回家</span></h3>
+          <div class="day-sub"><span class="en">Pre-booked hot lunch &amp; water on board (Seats 40B &amp; 40C) — just grab a relaxing coffee at the gate!</span><span class="zh">机上热餐与水均已订好（40B/40C），过关后悠闲喝杯咖啡即可登机！</span></div>
+        </div>
+        <div class="day-tags"><span class="badge b-amber"><span class="en">Tax-Free BEFORE Bag Drop!</span><span class="zh">先扫退税再托运！</span></span></div>
+      </div>
+      <div class="step-list">
+        <div class="step"><div class="step-time">06:40–07:40</div><div class="step-body"><h4><span class="en">Checkout → Nankai Namba Direct to KIX T1 (34–44m)</span><span class="zh">06:40 退房 → 南海电铁直达关西机场 T1</span> <span class="rm">RM 52–78 / 2 <small>(¥1.9k–2.9k)</small></span></h4><p><span class="en">Airport Express (RM 52, 44m) or Rapi:t reserved seats (RM 78, 34m) → 5–8m bridge walk into T1 4F Departures.</span><span class="zh">空港急行 RM 52（44m）或 Rapi:t 对号特急 RM 78（34m），直抵关西机场站步行过连廊到 T1 4F。</span></p></div></div>
+        <div class="step"><div class="step-time">07:50–08:20</div><div class="step-body"><h4><span class="en">⚠️ KIX Departure Tax-Free Kiosk Scan (BEFORE Checking Bags!)</span><span class="zh">⚠️ 关西机场退税自助机核验（先核验、再托运！）</span></h4><p><span class="en">Scan passport / Visit Japan Web QR. <strong>Green</strong> = digitally cleared, head straight to AirAsia counter! <strong>Red</strong> = quick customs check of items before dropping suitcases.</span><span class="zh">刷护照或 Visit Japan Web 退税码：<strong>绿灯</strong>直接去亚航托运；<strong>红灯</strong>先带商品给海关核验后再托运！</span></p></div></div>
+        <div class="step"><div class="step-time">08:20–17:30</div><div class="step-body"><h4><span class="en">Bag Drop (cutoff ~10:00) → 11:00 JST D7 533 → 17:30 MYT KUL T2 → Grab Home</span><span class="zh">托运安检 → 11:00 起飞 → 17:30 MYT 抵 KLIA T2 → Grab 回家</span> <span class="rm">RM 115 <small>coffee+Grab</small></span></h4><p><span class="en">Pre-booked meals on board (Black Pepper Chicken / Prawn &amp; Chicken Wonton Noodles). Home at Southlink ~19:30–20:15 MYT!</span><span class="zh">机上享用黑胡椒烤鸡与鲜虾鸡肉云吞面；抵马取箱叫 Grab（约 RM 90）回 Southlink！</span></p></div></div>
+      </div>
+    </article>
+  </section>
+
+  <!-- SECTION 6: RM 14,000 LIVE BUDGET BUILDER (2-HOTEL + SOLANIWA + SPA HOTELS!) -->
+  <section class="block" id="budget">
+    <div class="sec-head">
+      <div>
+        <h2><span class="en">6. RM 14,000 Live Budget Builder (2-Hotel Base = RM 12,900!)</span><span class="zh">6. RM 14,000 实时预算计算器（2 间酒店基础版 = RM 12,900！）</span></h2>
+        <p class="sub"><span class="en">Skipping the 3rd hotel drops your base trip to <strong>RM 12,900</strong> (already including Solaniwa 90m Private Onsen!) — giving you <strong>RM 1,100 headroom inside RM 14k</strong> to upgrade BOTH hotels to Natural Onsen / SkySpa + add Couple Massage or Sumo!</span><span class="zh">省掉第 3 间酒店后基础总价仅 <strong>RM 12,900</strong>（已含空庭 90 分钟露天私汤！），在 RM 14k 内直接多出 <strong>RM 1,100 空间</strong>，够把两间酒店都升级成天然温泉/高空浴场 + 加购情侣按摩或相扑秀！</span></p>
+      </div>
+    </div>
+
+    <div class="budget-grid">
+      <div class="card">
+        <div class="control-group">
+          <label class="grp-title"><span class="en">1. Kyoto Station Hotel (4 Continuous Nights: Sat 1/23 – Wed 1/27)</span><span class="zh">1. 京都站酒店（连住 4 晚：1/23 六 – 1/27 三）</span></label>
+          <div class="opt-row">
+            <label class="choice-pill"><input type="radio" name="kyoto" value="960" checked> <span class="en">★ Elcient 20㎡ Twin + Bath &amp; Sauna (RM 960)</span><span class="zh">★ 艾尔森特+大浴场桑拿 (RM 960)</span></label>
+            <label class="choice-pill"><input type="radio" name="kyoto" value="1120"> <span class="en">Sakura Terrace + Bath &amp; Free Drink (RM 1,120)</span><span class="zh">樱花露台+浴场+免费酒 (RM 1,120)</span></label>
+            <label class="choice-pill"><input type="radio" name="kyoto" value="1400"> <span class="en">♨️ Dormy Inn Natural Onsen + Free Massage Chairs (RM 1,400)</span><span class="zh">♨️ 多美迎天然温泉+免费按摩椅 (RM 1,400)</span></label>
+            <label class="choice-pill"><input type="radio" name="kyoto" value="1640"> <span class="en">♨️ Onyado Nono Tatami Onsen + Chairs (RM 1,640)</span><span class="zh">♨️ 御宿野乃榻榻米温泉+按摩椅 (RM 1,640)</span></label>
+            <label class="choice-pill"><input type="radio" name="kyoto" value="1800"> <span class="en">Vischio + Public Bath (RM 1,800)</span><span class="zh">比偲奇+大浴场 (RM 1,800)</span></label>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <label class="grp-title"><span class="en">2. Osaka Namba Hotel (5 Continuous Nights: Wed 1/27 – Mon 2/1)</span><span class="zh">2. 大阪难波酒店（连住 5 晚：1/27 三 – 2/1 一）</span></label>
+          <div class="opt-row">
+            <label class="choice-pill"><input type="radio" name="osaka" value="1300"> <span class="en">Sotetsu Fresa Twin 1–3m (RM 1,300)</span><span class="zh">相铁双床 1-3m (RM 1,300)</span></label>
+            <label class="choice-pill"><input type="radio" name="osaka" value="1450" checked> <span class="en">★ Forza Namba 18–24㎡ + Massage Cushion (RM 1,450)</span><span class="zh">★ 福尔扎+按摩垫 (RM 1,450)</span></label>
+            <label class="choice-pill"><input type="radio" name="osaka" value="1800"> <span class="en">♨️ Candeo Namba 17F Rooftop SkySpa (RM 1,800)</span><span class="zh">♨️ 光芒 17F 露天天空浴场 (RM 1,800)</span></label>
+            <label class="choice-pill"><input type="radio" name="osaka" value="2000"> <span class="en">♨️ Onyado Nono Natural Onsen + Relief Spa (RM 2,000)</span><span class="zh">♨️ 御宿野乃温泉+指压SPA (RM 2,000)</span></label>
+            <label class="choice-pill"><input type="radio" name="osaka" value="2400"> <span class="en">💆 Hiyori + In-Room Foot Massager (RM 2,400)</span><span class="zh">💆 日和+每房足底按摩机 (RM 2,400)</span></label>
+            <label class="choice-pill"><input type="radio" name="osaka" value="3400"> <span class="en">✨ Centara Grand 5★ Thai SPA Cenvaree (RM 3,400)</span><span class="zh">✨ 盛泰澜五星泰式SPA (RM 3,400)</span></label>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <label class="grp-title"><span class="en">3. Food &amp; Treats Budget (9 Days, 2 Pax)</span><span class="zh">3. 餐饮零食与草莓预算（9 天两人）</span></label>
+          <div class="opt-row">
+            <label class="choice-pill"><input type="radio" name="food" value="1850" checked> <span class="en">★ Smart Japan Foodie (RM 1,850 · ~RM 205/day)</span><span class="zh">★ 精明吃遍清单 (RM 1,850 · 约 RM205/天)</span></label>
+            <label class="choice-pill"><input type="radio" name="food" value="2400"> <span class="en">Extra Cafés &amp; Berries (RM 2,400 · ~RM 267/day)</span><span class="zh">加倍甜品白草莓 (RM 2,400 · 约 RM267/天)</span></label>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <label class="grp-title"><span class="en">4. Optional Spa, Massage, Sumo &amp; Fun Add-Ons (Toggle Anytime!)</span><span class="zh">4. 可选按摩 SPA、相扑秀与趣味加购（自由勾选！）</span></label>
+          <div class="opt-row">
+            <label class="choice-pill"><input type="checkbox" class="extra-chk" data-cost="260"> <span class="en">💆 Solaniwa On-Site Body/Foot Massage (+RM 260)</span><span class="zh">💆 空庭温泉馆内身体/足底按摩 (+RM 260)</span></label>
+            <label class="choice-pill"><input type="checkbox" class="extra-chk" data-cost="380"> <span class="en">💆‍♀️ Osaka Dry Head Spa / Kyoto LUNA Couple Spa (+RM 380)</span><span class="zh">💆‍♀️ 大阪日式干式头部SPA / 京都情侣SPA (+RM 380)</span></label>
+            <label class="choice-pill"><input type="checkbox" class="extra-chk" data-cost="690"> <span class="en">🤼 THE HIRAKUZA Sumo Show (+RM 690)</span><span class="zh">🤼 THE HIRAKUZA 相扑表演 (+RM 690)</span></label>
+            <label class="choice-pill"><input type="checkbox" class="extra-chk" data-cost="106"> <span class="en">🍱 Sumo Halal/No-Beef Bento 2× (+RM 106)</span><span class="zh">🍱 相扑无牛 Halal 便当升级 (+RM 106)</span></label>
+            <label class="choice-pill"><input type="checkbox" class="extra-chk" data-cost="280"> <span class="en">👘 Ebisuya Kimono Rickshaw (+RM 280)</span><span class="zh">👘 京都和服人力车 (+RM 280)</span></label>
+            <label class="choice-pill"><input type="checkbox" class="extra-chk" data-cost="250"> <span class="en">💍 Kyoto Couple Craft DIY (+RM 250)</span><span class="zh">💍 京都情侣手作 DIY (+RM 250)</span></label>
+            <label class="choice-pill"><input type="checkbox" class="extra-chk" data-cost="190"> <span class="en">🍣 Design Pocket Food Model (+RM 190)</span><span class="zh">🍣 难波食品模型 DIY (+RM 190)</span></label>
+            <label class="choice-pill"><input type="checkbox" class="extra-chk" data-cost="106"> <span class="en">🚤 Tombori River Cruise (+RM 106)</span><span class="zh">🚤 道顿堀水上观光船 (+RM 106)</span></label>
+            <label class="choice-pill"><input type="checkbox" class="extra-chk" data-cost="117"> <span class="en">🌌 teamLab Botanical Garden (+RM 117)</span><span class="zh">🌌 teamLab 夜间植物园 (+RM 117)</span></label>
+            <label class="choice-pill"><input type="checkbox" class="extra-chk" data-cost="450"> <span class="en">⛷️ Biwako 1.5–2h Ski Lesson (+RM 450)</span><span class="zh">⛷️ 琵琶湖新手滑雪教练课 (+RM 450)</span></label>
+            <label class="choice-pill"><input type="checkbox" class="extra-chk" data-cost="140"> <span class="en">🧳 Opt. Takkyubin Ship 2 Bags Kyoto→Osaka (+RM 140)</span><span class="zh">🧳 可选京都寄 2 大箱到大阪 (+RM 140)</span></label>
+            <label class="choice-pill"><input type="checkbox" class="extra-chk" data-cost="780"> <span class="en">🎢 USJ Express Pass 4 (+RM 780)</span><span class="zh">🎢 USJ 任天堂快通 4 项 (+RM 780)</span></label>
+          </div>
+        </div>
+      </div>
+
+      <div class="summary-sticky">
+        <div style="font-size:12px;font-weight:800;letter-spacing:0.08em;color:#98ded0;text-transform:uppercase;"><span class="en">Live 2-Person Total (RM)</span><span class="zh">两人实时总预算（马币 RM）</span></div>
+        <div class="big-num under" id="b-total">RM 12,900</div>
+        <div style="font-size:13px;color:#d2e6e2;" id="b-delta"></div>
+
+        <div class="meter-track"><div class="meter-fill" id="b-bar" style="width:35%"></div></div>
+        <div style="display:flex;justify-content:space-between;font-size:11.5px;color:#a8c8c2;margin-bottom:14px;">
+          <span>RM 12.5k</span><span>🎯 RM 14k</span><span>RM 18k+</span>
+        </div>
+
+        <div class="summary-line"><span>✈️ <span class="en">Flights (Already Paid ✅)</span><span class="zh">往返机票（已付 ✅）</span></span><strong>RM 5,400</strong></div>
+        <div class="summary-line"><span>🏨 <span class="en">Only 2 Hotels (Kyoto 4N + Osaka 5N)</span><span class="zh">仅 2 间酒店（京都4晚+大阪5晚）</span></span><strong id="b-hotels">RM 2,410</strong></div>
+        <div class="summary-line"><span>🍜 <span class="en">Food, Snacks &amp; Strawberries</span><span class="zh">9 天餐饮甜品与草莓</span></span><strong id="b-food">RM 1,850</strong></div>
+        <div class="summary-line"><span>🚆 <span class="en">Trains + Strategic Short Taxis</span><span class="zh">全段电车 + 短途省力打车</span></span><strong>RM 720</strong></div>
+        <div class="summary-line"><span>🎢♨️ <span class="en">Solaniwa Private Onsen + USJ + Ski + Kimono + Kobe + Nara</span><span class="zh">空庭90m私汤+USJ+滑雪+和服+神户+奈良</span></span><strong>RM 2,100</strong></div>
+        <div class="summary-line"><span>✨ <span class="en">Selected Spa / Sumo / Fun Extras</span><span class="zh">已选按摩 / 相扑 / 额外加购</span></span><strong id="b-extras">RM 0</strong></div>
+        <div class="summary-line muted"><span>🚕 <span class="en">KL Grab (2x) + eSIM + Ski Insurance</span><span class="zh">KL Grab + eSIM + 滑雪旅游险</span></span><strong>RM 420</strong></div>
+        <div class="summary-line" style="border-bottom:none;padding-top:10px;color:#98ded0;">
+          <span><span class="en">Remaining Cash Needed (Excl. Flights)</span><span class="zh">还需花费（扣除已付机票）</span></span><strong id="b-remain">RM 7,500</strong>
+        </div>
+        <button class="btn btn-ghost" type="button" style="width:100%;justify-content:center;margin-top:8px;font-size:12.5px;background:rgba(121,235,201,0.18);border-color:rgba(121,235,201,0.4);" onclick="applySpaPreset()">♨️ <span class="en">1-Click Spa Dream Combo (RM 13,950!)</span><span class="zh">一键试算：双温泉SPA酒店+按摩 (RM 13,950!)</span></button>
+        <button class="btn btn-ghost" type="button" style="width:100%;justify-content:center;margin-top:7px;font-size:12.5px;" onclick="resetToBudget()">↺ <span class="en">Reset to RM 12,900 Base Plan</span><span class="zh">一键恢复 RM 12,900 极简预算版</span></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 7: MUST-DOWNLOAD JAPAN APPS -->
+  <section class="block" id="apps">
+    <div class="sec-head">
+      <div>
+        <h2><span class="en">7. Must-Download Japan Apps (Install &amp; Set Up Before Flying!)</span><span class="zh">7. 去日本必装 App 清单（出发前在马来西亚先装好！）</span></h2>
+        <p class="sub"><span class="en">Everything you need for trains, taxis, restaurant menus, beef-free ingredient scanning, USJ, and airport tax-free refunds.</span><span class="zh">涵盖坐电车、叫计程车、查路线、扫食品成分防误吃牛肉、USJ 抢券与退税全套工具！</span></p>
+      </div>
+    </div>
+
+    <div class="grid-3">
+      <div class="app-card">
+        <div class="app-ico">💳</div>
+        <div>
+          <h4><span class="en">Apple Wallet: Suica / ICOCA</span><span class="zh">Apple 钱包：电子 Suica / ICOCA</span></h4>
+          <p><span class="en"><strong>#1 Must-Do for iPhone!</strong> Add ICOCA/Suica right inside Apple Wallet &amp; top up with Wise/Apple Pay — tap phone at every train, bus, locker &amp; Lawson with zero ticket queues! <em>(Android: buy physical ICOCA card at KIX).</em></span><span class="zh"><strong>iPhone 必加！</strong>直接在 Apple Wallet 开通电子西瓜卡/ICOCA，用 Wise 或信用卡充值，坐地铁/巴士/便利店/投币柜全刷手机不用排队买票！<em>（安卓落地在机场买实体 ICOCA）</em></span></p>
+        </div>
+      </div>
+
+      <div class="app-card">
+        <div class="app-ico">🗺️</div>
+        <div>
+          <h4><span class="en">Google Maps + Japan Travel (NAVITIME)</span><span class="zh">Google Maps + 乘换案内 / NAVITIME</span></h4>
+          <p><span class="en"><strong>Google Maps</strong> shows exact train platform numbers, best car to board, exit numbers &amp; RM-equivalent Yen fares. Keep <strong>NAVITIME</strong> as backup for JR vs private rail checks.</span><span class="zh"><strong>Google Maps</strong> 会精准显示几号站台、坐几号车厢最靠近出口、车费多少；装一个 <strong>Japan Travel by NAVITIME</strong> 作 JR 线路备用查询。</span></p>
+        </div>
+      </div>
+
+      <div class="app-card">
+        <div class="app-ico">🚕</div>
+        <div>
+          <h4><span class="en">GO Taxi + Uber Japan</span><span class="zh">GO 打车 App + Uber（日本版）</span></h4>
+          <p><span class="en"><strong>GO</strong> is Japan’s #1 Grab equivalent (super fast pickup in Kyoto &amp; Kobe!). Register with your Malaysian phone &amp; card <strong>before flying</strong>. <strong>Uber</strong> also hails licensed Japanese taxis effortlessly!</span><span class="zh"><strong>GO</strong> 是日本最普及的打车软件（京都、神户秒接单！），<strong>出发前用大马手机号绑卡</strong>；平常用的 <strong>Uber</strong> 在大阪京都神户也能直接叫正规日本计程车！</span></p>
+        </div>
+      </div>
+
+      <div class="app-card">
+        <div class="app-ico">🛂</div>
+        <div>
+          <h4><span class="en">Visit Japan Web (Browser Bookmark)</span><span class="zh">Visit Japan Web（网页保存桌面）</span></h4>
+          <p><span class="en">Fill 1 week before departure to generate <strong>Immigration QR + Customs QR + 2026/2027 Tax-Free Refund QR</strong>. Screenshot all QRs offline for KIX arrival &amp; departure kiosks!</span><span class="zh">出发前一周填妥生成<strong>入境码 + 海关码 + 2027 新退税二维码</strong>，全部截图离线保存，关西机场落地与回程退税机秒过！</span></p>
+        </div>
+      </div>
+
+      <div class="app-card">
+        <div class="app-ico">🎢</div>
+        <div>
+          <h4><span class="en">USJ Official App + Klook / KKday</span><span class="zh">USJ 官方 App + Klook / KKday</span></h4>
+          <p><span class="en">Scan both Studio Pass QRs into the <strong>USJ App</strong> the night before so you can book Super Nintendo World timed entry together in 10 seconds! Use <strong>Klook</strong> for Haruka, eSIM &amp; Luminarie.</span><span class="zh">前一晚把两张 USJ 门票扫进<strong>官方 App</strong>，入园 10 秒内一起抢任天堂整理券！<strong>Klook</strong> 方便集中管理 Haruka、eSIM 与门票。</span></p>
+        </div>
+      </div>
+
+      <div class="app-card">
+        <div class="app-ico">🔍</div>
+        <div>
+          <h4><span class="en">Google Translate + Payke (No-Beef Scanner!)</span><span class="zh">Google 翻译 + Payke（扫条码防牛肉神器！）</span></h4>
+          <p><span class="en">Download offline Japanese in <strong>Google Translate</strong> for instant camera menu translation. Use <strong>Payke</strong> to scan Japanese snack/konbini barcodes &amp; immediately check in EN/Chinese for hidden beef or beef extract!</span><span class="zh"><strong>Google 翻译</strong>提前下好离线日语，相机一扫立刻看懂菜单；<strong>Payke</strong> 扫便利店/超市商品条码直接跳出中英文成分表，轻松查清有无牛肉或牛油！</span></p>
+        </div>
+      </div>
+
+      <div class="app-card">
+        <div class="app-ico">💰</div>
+        <div>
+          <h4><span class="en">Wise / BigPay + Touch ’n Go (Alipay+)</span><span class="zh">Wise / BigPay 多币卡 + TnG (Alipay+)</span></h4>
+          <p><span class="en">Use <strong>Wise</strong> (exchange MYR→JPY in-app when rate dips!) for zero-markup card taps, Apple Suica top-ups &amp; 7-Bank ATM withdrawals. <strong>TnG eWallet</strong> works at many Don Quijote / Lawson Alipay+ scanners too!</span><span class="zh">用 <strong>Wise</strong> 趁汇率好提前换日元，刷卡和充 Apple Suica 免高额汇率差；<strong>TnG 电子钱包</strong>也能在标有 Alipay+ 的便利店和唐吉诃德直接扫码付！</span></p>
+        </div>
+      </div>
+
+      <div class="app-card">
+        <div class="app-ico">🍜</div>
+        <div>
+          <h4><span class="en">Tabelog (食べログ) + AirAsia MOVE</span><span class="zh">Tabelog 美食评分 + AirAsia MOVE</span></h4>
+          <p><span class="en"><strong>Tabelog</strong> is Japan’s real local food rating site (anything <strong>3.5★+</strong> is genuinely amazing!). Keep <strong>AirAsia MOVE</strong> ready for online check-in &amp; last-minute return baggage top-ups if bags exceed 20 kg!</span><span class="zh"><strong>Tabelog</strong> 是日本本地真实美食榜（<strong>3.5 分以上闭眼进</strong>！）；<strong>AirAsia MOVE</strong> 用于值机及周日称重若超 20kg 时线上加购托运。</span></p>
+        </div>
+      </div>
+
+      <div class="app-card">
+        <div class="app-ico">❄️</div>
+        <div>
+          <h4><span class="en">Japan Official Travel / Weather App</span><span class="zh">雅虎天气 / Biwako 官网收藏</span></h4>
+          <p><span class="en">Bookmark <strong>biwako-valley.com/winter</strong> on your home screen to check live summit wind at 07:15 AM on Tue 1/26 before boarding JR!</span><span class="zh">把 <strong>biwako-valley.com/winter</strong> 存到手机桌面，周二 07:15 起床先看一眼缆车风速状态再出发！</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 8: PACKING LIST + BOOKING CHECKLIST + AGREEMENT -->
+  <section class="block" id="packing">
+    <div class="sec-head">
+      <div>
+        <h2><span class="en">8. Winter Packing List, Booking Timeline &amp; Couple Agreement</span><span class="zh">8. 冬季打包清单 · 订票时间线 · 情侣旅行约定</span></h2>
+        <p class="sub"><span class="en">Late-Jan Kansai is 1°C–9°C in cities &amp; -4°C–2°C on Biwako snow mountain! Tick items as you pack (auto-saved).</span><span class="zh">1 月底关西市区约 1°C–9°C，琵琶湖雪山约 -4°C–2°C！每准备好一项即可打勾（自动保存）。</span></p>
+      </div>
+    </div>
+
+    <div class="grid-3" style="margin-bottom:18px;">
+      <!-- Packing 1: Docs & Money -->
+      <div class="card">
+        <h3 style="font-size:15.5px;color:var(--indigo);margin-bottom:10px;">📄 <span class="en">Documents &amp; Money</span><span class="zh">证件与财务</span></h3>
+        <label class="check-item"><input type="checkbox" data-todo="p1"><span><span class="en">Passports (≥6 mo validity) + AirAsia Flight PDF</span><span class="zh">护照（有效期 6 个月以上）+ 亚航电子行程单 PDF</span></span></label>
+        <label class="check-item"><input type="checkbox" data-todo="p2"><span><span class="en"><strong>Winter-Sports + Medical Travel Insurance</strong> (AirAsia cover excludes ski!)</span><span class="zh"><strong>含滑雪与医疗保障的旅游险</strong>（亚航附带险不保滑雪！）</span></span></label>
+        <label class="check-item"><input type="checkbox" data-todo="p3"><span><span class="en">Visit Japan Web QR screenshots (Entry + Tax-Free)</span><span class="zh">Visit Japan Web 离线截图（入境 + 退税码）</span></span></label>
+        <label class="check-item"><input type="checkbox" data-todo="p4"><span><span class="en">Wise / Multi-currency Cards + Cash ~RM 950 (¥35,000 for Tofu/shrines/lockers)</span><span class="zh">Wise / 信用卡 + 日元现金约 ¥35,000（RM 950，汤豆腐/御守/巴士用）</span></span></label>
+        <label class="check-item"><input type="checkbox" data-todo="p5"><span><span class="en">2 Hotel confirmations (with Japanese addresses for taxis!)</span><span class="zh">2 间酒店日文地址截图（打车直接给司机看！）</span></span></label>
+      </div>
+
+      <!-- Packing 2: Winter & Ski Clothing -->
+      <div class="card">
+        <h3 style="font-size:15.5px;color:var(--indigo);margin-bottom:10px;">🧥 <span class="en">Winter &amp; Ski Essentials</span><span class="zh">冬日保暖与滑雪必带</span></h3>
+        <label class="check-item"><input type="checkbox" data-todo="p6"><span><span class="en"><strong>Wide/V-neck Heattech top + thermal leggings</strong> (for under Kimono!)</span><span class="zh"><strong>大领口保暖内衣 + 打底裤</strong>（穿和服打底不露领子！）</span></span></label>
+        <label class="check-item"><input type="checkbox" data-todo="p7"><span><span class="en"><strong>Waterproof Ski Gloves + Ski Goggles + Beanie</strong> (NOT in Biwako rental!)</span><span class="zh"><strong>防水滑雪手套 + 雪镜 + 毛线帽</strong>（琵琶湖雪场不租借，必自备！）</span></span></label>
+        <label class="check-item"><input type="checkbox" data-todo="p8"><span><span class="en">Warm windproof down jacket + scarf + thick wool socks</span><span class="zh">防风羽绒服 + 围巾 + 厚羊毛袜（防海风和雪地冷）</span></span></label>
+        <label class="check-item"><input type="checkbox" data-todo="p9"><span><span class="en"><strong>Broken-in comfy walking shoes</strong> + waterproof spray (no new stiff shoes!)</span><span class="zh"><strong>最舒服的旧运动鞋</strong> + 防水喷雾（千万别穿磨脚新鞋！）</span></span></label>
+        <label class="check-item"><input type="checkbox" data-todo="p10"><span><span class="en">Light daypack for Biwako ski day (holds gloves, goggles, scarf &amp; power bank)</span><span class="zh">轻便小双肩包（滑雪日装手套、雪镜、围巾和充电宝！）</span></span></label>
+      </div>
+
+      <!-- Packing 3: Gadgets & Health -->
+      <div class="card">
+        <h3 style="font-size:15.5px;color:var(--indigo);margin-bottom:10px;">🔌 <span class="en">Gadgets &amp; Lifesavers</span><span class="zh">数码与救命小物</span></h3>
+        <label class="check-item"><input type="checkbox" data-todo="p11"><span><span class="en"><strong>Mini Digital Luggage Scale</strong> (protect your 20 kg AirAsia return limit!)</span><span class="zh"><strong>便携电子行李秤</strong>（周日晚精准防超 20kg！）</span></span></label>
+        <label class="check-item"><input type="checkbox" data-todo="p12"><span><span class="en">10,000–20,000 mAh Power Bank (cold drains phone battery fast! Carry-on only!)</span><span class="zh">大容量充电宝（低温掉电极快，务必随身登机勿托运！）</span></span></label>
+        <label class="check-item"><input type="checkbox" data-todo="p13"><span><span class="en">Japan 2-Pin Type-A Adapter + Japan eSIM (install before takeoff!)</span><span class="zh">日本双扁脚插头转换器 + 提前装好日本 eSIM</span></span></label>
+        <label class="check-item"><input type="checkbox" data-todo="p14"><span><span class="en">Lip balm, rich hand cream &amp; moisturizer (Jan Japanese air is super dry!)</span><span class="zh">润唇膏、护手霜与强保湿面霜（日本冬天室内暖气极干！）</span></span></label>
+        <label class="check-item"><input type="checkbox" data-todo="p15"><span><span class="en">Foldable shopping tote + blister plasters + buy heat packs (暖宝宝) at Lawson</span><span class="zh">折叠购物袋 + 创可贴 + 落地便利店买贴式暖宝宝</span></span></label>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3 style="font-size:16px;color:var(--indigo);margin-bottom:12px;">🗓️ <span class="en">Booking Priority Timeline</span><span class="zh">订票优先时间线</span></h3>
+        <label class="check-item"><input type="checkbox" data-todo="b1"><span><strong><span class="en">6–9 Mo Out:</span><span class="zh">提前 6–9 个月：</span></strong> <span class="en">Lock free-cancel Jan low-season rooms for your <strong>2 hotels</strong> (Kyoto 4N: 1/23–27 · Osaka Namba 5N: 1/27–2/1)!</span><span class="zh">尽早锁定 1 月淡季可免费取消的<strong>两间酒店</strong>（京都连住 4 晚 + 大阪难波连住 5 晚），轻松拿下温泉/SPA 酒店好价！</span></span></label>
+        <label class="check-item"><input type="checkbox" data-todo="b2"><span><strong><span class="en">1–2 Mo Out:</span><span class="zh">提前 1–2 个月：</span></strong> <span class="en">Reserve <strong>Solaniwa Onsen 90-min Private Bath</strong> (Wed 1/27 14:30) online + optional <strong>Kyoto LUNA SPA / Osaka Head Spa</strong>!</span><span class="zh">官网抢约<strong>空庭温泉 90 分钟露天私汤</strong>（周三 1/27 14:30）及可选情侣 SPA / 日式头部按摩！</span></span></label>
+        <label class="check-item"><input type="checkbox" data-todo="b3"><span><strong><span class="en">Oct–Nov 2026:</span><span class="zh">2026 年 10–11 月：</span></strong> <span class="en">Buy <strong>USJ Passes</strong> + reserve <strong>Okamoto Kimono</strong> (Mon 1/25 10:00) + optional <strong>Hirakuza Sumo / Craft DIY / Design Pocket</strong>.</span><span class="zh">买 USJ 门票 + 约冈本和服（周一 10:00）+ 按需约相扑秀 / 手作 DIY / 食品模型。</span></span></label>
+        <label class="check-item"><input type="checkbox" data-todo="b4"><span><strong><span class="en">Dec 2026 – Jan 2027:</span><span class="zh">2026 年 12 月 – 2027 年 1 月：</span></strong> <span class="en">Book <strong>32nd Kobe Luminarie</strong> Sat 1/30 timed tickets (RM 40 / 2), <strong>JR Haruka</strong> discount tickets &amp; Ski Insurance!</span><span class="zh">抢周六 1/30 神户光之雕像早鸟票（RM 40/2人）、Haruka 优惠票并买含滑雪保障的旅游险！</span></span></label>
+      </div>
+
+      <div class="card">
+        <h3 style="font-size:16px;color:var(--indigo);margin-bottom:12px;">🤝 <span class="en">Candy &amp; Benjamin’s Travel Agreement</span><span class="zh">Candy &amp; Benjamin 日本旅行约定</span></h3>
+        <ul style="padding-left:18px;margin:0;color:var(--muted);line-height:1.9;font-size:14px;">
+          <li><span class="en">Every day keeps only <strong>1–2 main highlights</strong>; everything else is Optional.</span><span class="zh">每天只留 <strong>1–2 个必玩主亮点</strong>，其余全是可选项。</span></li>
+          <li><span class="en">Either person can call a <strong>rest break anytime</strong> — zero guilt.</span><span class="zh">任何一方累了随时有权提出休息，绝不内疚。</span></li>
+          <li><span class="en">Spend <strong>RM 30–42 on a short taxi</strong> whenever legs feel tired or buses look packed.</span><span class="zh">遇到巴士挤爆或脚累，果断花 RM 30–42 打车买轻松。</span></li>
+          <li><span class="en">Take <strong>5 minutes each evening</strong> to agree on tomorrow’s start time &amp; mood.</span><span class="zh">每晚花 5 分钟一起定隔天的出发时间与体力状态，不单方面做决定。</span></li>
+          <li><span class="en">Never force an activity just because a ticket was already bought.</span><span class="zh">绝不因为已付钱，就勉强撑完不想继续的活动。</span></li>
+          <li><span class="en">If any friction happens, solve the moment kindly — never bring up old scores.</span><span class="zh">有小情绪时温柔解决当下问题，不翻旧账、不冷战。</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <footer class="credits">
+    <span class="en">Exchange rate reference: ¥100 ≈ RM 2.65 (verify live MYR/JPY rate &amp; Jan 2027 attraction hours before booking). Map tiles © CartoDB / OpenStreetMap.</span>
+    <span class="zh">汇率参考：¥100 ≈ RM 2.65（实际下单请以当日实时汇率及各官网 2027 年 1 月最新营业时间为准）。互动地图 © CartoDB / OpenStreetMap。</span>
+  </footer>
+</main>
+
+<!-- DIETARY MODAL -->
+<div class="modal-backdrop" id="dietModal" onclick="if(event.target===this) closeDietaryModal()">
+  <div class="modal-box">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <span class="badge b-red"><span class="en">SHOW TO RESTAURANT STAFF IN JAPAN</span><span class="zh">在日本餐厅直接亮给店员看</span></span>
+      <button type="button" onclick="closeDietaryModal()" style="border:none;background:none;font-size:22px;cursor:pointer;color:var(--muted);">✕</button>
+    </div>
+    <h3 style="margin-top:10px;color:var(--indigo);"><span class="en">Japanese No-Beef / No-Beef-Tallow / No-Beef-Dashi Card</span><span class="zh">日语免牛肉 · 免牛脂油 · 免牛高汤点餐卡</span></h3>
+    <div class="jp-card">
+      すみません、私たちは牛肉が食べられません。<br>
+      牛肉・牛脂（ヘット）・牛のだしが入っていない料理を教えていただけますか？<br>
+      鶏肉・豚肉・豆腐は大丈夫です。ありがとうございます！
+    </div>
+    <p style="font-size:13.5px;color:var(--muted);margin-bottom:14px;">
+      <span class="en"><strong>Meaning:</strong> “Excuse me, we cannot eat beef. Could you tell us which dishes do NOT contain beef, beef tallow (hetto), or beef broth/dashi? Chicken, pork, and tofu are fine. Thank you!”</span>
+      <span class="zh"><strong>中文意思：</strong>“不好意思，我们不吃牛肉。请问有哪些料理是不含牛肉、牛脂（炸油）以及牛肉高汤的呢？鸡肉、猪肉和豆腐都可以吃，谢谢您！”</span>
+    </p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;">
+      <button class="btn btn-primary" type="button" onclick="copyJpText(this)">📋 <span class="en">Copy Japanese Text</span><span class="zh">复制这段日语</span></button>
+      <button class="btn" style="background:#eef3f2;color:var(--indigo);" type="button" onclick="closeDietaryModal()"><span class="en">Close</span><span class="zh">关闭</span></button>
+    </div>
+  </div>
+</div>
+
+<!-- LIGHTBOX MODAL -->
+<div class="modal-backdrop" id="imgModal" onclick="closeLightbox()">
+  <div class="lightbox-inner" onclick="event.stopPropagation()">
+    <img id="lb-img" src="" alt="">
+    <div class="lightbox-cap" id="lb-cap"></div>
+    <button class="btn btn-ghost" style="margin-top:12px;" type="button" onclick="closeLightbox()"><span class="en">Close Preview (Esc)</span><span class="zh">关闭大图 (Esc)</span></button>
+  </div>
+</div>
+
+<script>
+  const STORAGE_KEY = 'kansai2027_master_v5';
+  const FIXED_FLIGHTS = 5400;
+  const FIXED_TRANSIT = 720; // Haruka + Biwako RT + Kyoto->Osaka + USJ + Nara + Nankai + 4 short taxis (no Takkyubin needed!)
+  const FIXED_CORE_TICKETS = 2100; // Solaniwa 90m Private Onsen RM380 + USJ RM470 + Biwako Ski/Gear RM760 + Kimono/Temples/Kobe Combo/Port Tower/Luminarie RM490
+  const FIXED_MISC = 420; // KL Grab 2x RM180 + eSIM RM70 + Ski Insurance RM170
+
+  // --- INTERACTIVE LEAFLET MAP ---
+  let map, markerLayers = [], lineLayers = [];
+  const stops = [
+    { id: 'kix', num: '✈', group: ['all','nara'], lat: 34.4347, lng: 135.2440, color: '#172e38', img: 'images/kix.webp',
+      enT: 'KIX Airport (D1 & D10)', zhT: '关西国际机场 KIX（首尾日）',
+      enD: 'Land Sat 1/23 09:45 → JR Haruka 75m direct (RM 143). Fly Mon 2/1 11:00!', zhD: '1/23 09:45 落地搭 Haruka 75m 直达京都（RM 143）；2/1 11:00 回马！' },
+    { id: 'kyoto', num: '1', group: ['all','kyoto','biwako'], lat: 34.9858, lng: 135.7588, color: '#146c60', img: 'images/kyoto_station.jpg',
+      enT: 'Base 1 · Kyoto Station (4N: D1–D4)', zhT: '据点 1 · 京都站连住 4 晚',
+      enD: '2–6m walk! Natural onsen & free massage chairs (Dormy Inn / Onyado Nono / Elcient).', zhD: '步行 2–6 分钟直上站台！选带天然温泉与免费按摩椅酒店，滑雪不搬箱！' },
+    { id: 'inari', num: '2', group: ['all','kyoto'], lat: 34.9671, lng: 135.7727, color: '#146c60', img: 'images/inari.webp',
+      enT: 'D2 · Fushimi Inari Red Torii', zhT: 'D2 · 伏见稻荷千本鸟居',
+      enD: '5m direct JR from Kyoto Station (RM 8). Lower torii loop only — no climb!', zhD: 'JR 直达 5 分钟（RM 8），只走前段不爬山！' },
+    { id: 'pontocho', num: '2', group: ['all','kyoto'], lat: 35.0061, lng: 135.7711, color: '#146c60', img: 'images/pontocho.jpg',
+      enT: 'D2 · Couple Craft & Pontocho Alley', zhT: 'D2 · 京都情侣手作 & 先斗町',
+      enD: '10m Keihan direct from Inari. Seated craft DIY + romantic dusk lanterns.', zhD: '京阪直达 10 分钟；下午坐着做手作，傍晚逛灯笼古巷！' },
+    { id: 'kiyomizu', num: '3', group: ['all','kyoto'], lat: 34.9949, lng: 135.7850, color: '#146c60', img: 'images/kiyomizu.webp',
+      enT: 'D3 · Weekday Kimono, Tofu & Rickshaw', zhT: 'D3 · 周一和服 · 清水寺 · 人力车',
+      enD: '12m taxi (RM 42) skips Bus 206! Okutan Tofu (OPEN Mon) + downhill stroll.', zhD: '打车 RM 42 避开 206 巴士！奥丹汤豆腐周一营业，全程走下坡。' },
+    { id: 'biwako', num: '4', group: ['all','biwako'], lat: 35.2215, lng: 135.9182, color: '#d47f0a', img: 'images/snow.webp',
+      enT: 'D4 · Hands-Free Biwako Valley Ski Day', zhT: 'D4 · 琵琶湖山谷空手滑雪日',
+      enD: 'Leave bags in Kyoto room! 35m JR + 10m bus; return to hotel onsen & massage chairs!', zhD: '行李全放京都房！35m JR 直达空手滑雪，傍晚回酒店泡大浴场+按摩椅！' },
+    { id: 'solaniwa', num: '5', group: ['all','osaka'], lat: 34.6693, lng: 135.4616, color: '#c8750b', img: 'images/act_solaniwa.jpg',
+      enT: 'D5 · Solaniwa 90m Private Onsen & Spa', zhT: 'D5 · 空庭温泉 90m 露天私汤 + 按摩',
+      enD: '15m from Namba! Yukatas + Edo garden + 90m Private Open-Air Bath (RM 380 / 2)!', zhD: '距难波 15 分钟！换浴衣拍灯笼街 + 两人独享 90 分钟露天私汤（RM 380）！' },
+    { id: 'namba', num: '5', group: ['all','osaka','kobe','nara'], lat: 34.6637, lng: 135.5019, color: '#1956a6', img: 'images/dotonbori.webp',
+      enT: 'Base 2 · Osaka Namba Hub (5N: D5–D9)', zhT: '据点 2 · 大阪难波连住 5 晚',
+      enD: 'Only 1 hotel move all trip! SkySpa / Onsen / Massage hotels right by station.', zhD: '整趟只搬这一次家！高空浴场、天然温泉与按摩垫酒店全在车站旁。' },
+    { id: 'usj', num: '6', group: ['all','osaka'], lat: 34.6654, lng: 135.4323, color: '#7d3fa6', img: 'images/nintendo.webp',
+      enT: 'D6 · USJ Nintendo & Harry Potter', zhT: 'D6 · USJ 大阪环球影城',
+      enD: '15m rail from Namba (RM 42 RT). Weekday entry + sleep-in next day!', zhD: '难波出发 15 分钟车程（来回 RM 42），隔天睡到自然醒！' },
+    { id: 'kobe_zoo', num: '8', group: ['all','kobe'], lat: 34.6548, lng: 135.2225, color: '#c6482f', img: 'images/capybara.jpg',
+      enT: 'D8 · Kobe Animal Kingdom (Capybaras!)', zhT: 'D8 · 神户动物王国（室内喂水豚）',
+      enD: 'RM 160 combo covers entry + BOTH round-trip trains! 70% warm indoor!', zhD: 'RM 160 套票全包来回电车+门票，70% 恒温室内零距离喂水豚！' },
+    { id: 'kobe_lum', num: '8', group: ['all','kobe'], lat: 34.6826, lng: 135.1867, color: '#c6482f', img: 'images/luminarie.jpg',
+      enT: 'D8 · Port Tower & 32nd Kobe Luminarie ★', zhT: 'D8 · 神户港塔 & 第 32 届光之雕像 ★',
+      enD: 'Short RM 30 taxi from Sannomiya! Sunset tower + once-a-year light cathedral!', zhD: '三宫打车 RM 30 免暴走！看日落港塔 + 1/29–2/7 限定光之长廊！' },
+    { id: 'nara', num: '9', group: ['all','nara'], lat: 34.6851, lng: 135.8430, color: '#2d7d46', img: 'images/nara.webp',
+      enT: 'D9 · Nara Deer & Todai-ji Great Buddha', zhT: 'D9 · 奈良公园小鹿 & 东大寺',
+      enD: '35m direct Kintetsu (RM 72 RT) + RM 13 bus skips uphill! Back by 15:00.', zhD: '近铁 35 分钟直达（来回 RM 72），搭 RM 13 巴士免爬坡，3 点回大阪！' }
+  ];
+
+  const routes = [
+    { group: ['all','kyoto'], color: '#146c60', dash: '7,6', pts: [[34.4347,135.2440],[34.72,135.48],[34.9858,135.7588]] }, // Haruka KIX -> Kyoto
+    { group: ['all','biwako'], color: '#d47f0a', dash: null, pts: [[34.9858,135.7588],[35.1011,135.8975],[35.2215,135.9182]] }, // JR Kosei RT
+    { group: ['all','osaka'], color: '#1956a6', dash: null, pts: [[34.9858,135.7588],[34.7024,135.4959],[34.6637,135.5019]] }, // Kyoto -> Osaka Namba (1 move!)
+    { group: ['all','osaka'], color: '#c8750b', dash: '4,4', pts: [[34.6637,135.5019],[34.6693,135.4616]] }, // Namba <-> Solaniwa
+    { group: ['all','osaka'], color: '#7d3fa6', dash: '4,5', pts: [[34.6637,135.5019],[34.6654,135.4323]] }, // Namba <-> USJ
+    { group: ['all','kobe'], color: '#c6482f', dash: null, pts: [[34.6637,135.5019],[34.6937,135.1955],[34.6548,135.2225],[34.6826,135.1867]] }, // Namba <-> Kobe
+    { group: ['all','nara'], color: '#2d7d46', dash: null, pts: [[34.6637,135.5019],[34.6851,135.8430]] }, // Namba <-> Nara
+    { group: ['all','nara'], color: '#172e38', dash: '6,5', pts: [[34.6637,135.5019],[34.4347,135.2440]] } // Namba -> KIX
+  ];
+
+  let activeMapGroup = 'all';
+  function initMap() {
+    if (typeof L === 'undefined') {
+      document.getElementById('kansai-map').innerHTML = '<div style="padding:40px;text-align:center;color:#52646c;">Connect to internet to view interactive Leaflet map tiles (all route transfer cards below remain visible offline!).</div>';
+      return;
+    }
+    map = L.map('kansai-map', { scrollWheelZoom: false }).setView([34.82, 135.55], 9);
+    L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
+      attribution: '&copy; OpenStreetMap &copy; CARTO',
+      maxZoom: 18
+    }).addTo(map);
+    renderMapLayers('all');
+  }
+
+  function renderMapLayers(group) {
+    if (!map) return;
+    activeMapGroup = group;
+    const lang = document.documentElement.getAttribute('data-lang') || 'en';
+    markerLayers.forEach(m => map.removeLayer(m));
+    lineLayers.forEach(l => map.removeLayer(l));
+    markerLayers = []; lineLayers = [];
+
+    routes.filter(r => r.group.includes(group)).forEach(r => {
+      const pl = L.polyline(r.pts, { color: r.color, weight: 3.8, opacity: 0.85, dashArray: r.dash }).addTo(map);
+      lineLayers.push(pl);
+    });
+
+    const bounds = [];
+    stops.filter(s => s.group.includes(group)).forEach(s => {
+      bounds.push([s.lat, s.lng]);
+      const icon = L.divIcon({
+        className: '',
+        html: `<div class="custom-pin" style="background:${s.color}">${s.num}</div>`,
+        iconSize: [30, 30], iconAnchor: [15, 15], popupAnchor: [0, -14]
+      });
+      const title = lang === 'zh' ? s.zhT : s.enT;
+      const desc = lang === 'zh' ? s.zhD : s.enD;
+      const popupHtml = `<img class="pop-img" src="${s.img}" alt=""><div class="pop-body"><h4>${title}</h4><p>${desc}</p></div>`;
+      const m = L.marker([s.lat, s.lng], { icon }).bindPopup(popupHtml).addTo(map);
+      markerLayers.push(m);
+    });
+
+    if (bounds.length > 1) map.fitBounds(bounds, { padding: [36, 36], maxZoom: 13 });
+  }
+
+  function filterMap(group, btn) {
+    document.querySelectorAll('.mfilter').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    renderMapLayers(group);
+  }
+
+  // --- UI CONTROLS ---
+  function setLang(lang) {
+    document.documentElement.setAttribute('data-lang', lang);
+    document.documentElement.lang = lang === 'zh' ? 'zh-Hans' : 'en';
+    document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+    document.getElementById('btn-zh').classList.toggle('active', lang === 'zh');
+    recalcBudget();
+    if (map) renderMapLayers(activeMapGroup);
+  }
+
+  function switchHotelTab(id, btn) {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('tab-' + id).classList.add('active');
+  }
+
+  function openDietaryModal() { document.getElementById('dietModal').classList.add('open'); }
+  function closeDietaryModal() { document.getElementById('dietModal').classList.remove('open'); }
+  function zoomImg(src, cap) {
+    document.getElementById('lb-img').src = src;
+    document.getElementById('lb-cap').textContent = cap;
+    document.getElementById('imgModal').classList.add('open');
+  }
+  function closeLightbox() { document.getElementById('imgModal').classList.remove('open'); }
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeDietaryModal(); closeLightbox(); } });
+
+  function copyJpText(btn) {
+    const txt = 'すみません、私たちは牛肉が食べられません。牛肉・牛脂（ヘット）・牛のだしが入っていない料理を教えていただけますか？鶏肉・豚肉・豆腐は大丈夫です。ありがとうございます！';
+    navigator.clipboard.writeText(txt).then(() => {
+      const lang = document.documentElement.getAttribute('data-lang');
+      btn.textContent = lang === 'zh' ? '✓ 已复制！' : '✓ Copied!';
+      setTimeout(() => { btn.innerHTML = '📋 <span class="en">Copy Japanese Text</span><span class="zh">复制这段日语</span>'; }, 1800);
+    });
+  }
+
+  // --- LIVE BUDGET BUILDER ---
+  function resetToBudget() {
+    document.querySelector('input[name="kyoto"][value="960"]').checked = true;
+    document.querySelector('input[name="osaka"][value="1450"]').checked = true;
+    document.querySelector('input[name="food"][value="1850"]').checked = true;
+    document.querySelectorAll('.extra-chk').forEach(c => c.checked = false);
+    recalcBudget();
+  }
+
+  function applySpaPreset() {
+    document.querySelector('input[name="kyoto"][value="1400"]').checked = true; // Dormy Inn Natural Onsen + Free Massage Chairs
+    document.querySelector('input[name="osaka"][value="1800"]').checked = true; // Candeo 17F SkySpa
+    document.querySelector('input[name="food"][value="1850"]').checked = true;
+    document.querySelectorAll('.extra-chk').forEach((c, i) => c.checked = (i === 0)); // Solaniwa On-Site Body/Foot Massage (+RM 260)
+    recalcBudget();
+  }
+
+  function recalcBudget() {
+    const lang = document.documentElement.getAttribute('data-lang') || 'en';
+    const getRadio = name => Number((document.querySelector(`input[name="${name}"]:checked`) || {value:0}).value);
+    const kyoto = getRadio('kyoto');
+    const osaka = getRadio('osaka');
+    const food = getRadio('food');
+
+    let extras = 0;
+    document.querySelectorAll('.extra-chk').forEach(chk => {
+      chk.closest('.choice-pill').classList.toggle('selected', chk.checked);
+      if (chk.checked) extras += Number(chk.dataset.cost);
+    });
+    document.querySelectorAll('input[type="radio"]').forEach(r => {
+      r.closest('.choice-pill').classList.toggle('selected', r.checked);
+    });
+
+    const hotels = kyoto + osaka;
+    const total = FIXED_FLIGHTS + hotels + food + FIXED_TRANSIT + FIXED_CORE_TICKETS + extras + FIXED_MISC;
+    const remain = total - FIXED_FLIGHTS;
+
+    document.getElementById('b-hotels').textContent = 'RM ' + hotels.toLocaleString();
+    document.getElementById('b-food').textContent = 'RM ' + food.toLocaleString();
+    document.getElementById('b-extras').textContent = 'RM ' + extras.toLocaleString();
+    const totalEl = document.getElementById('b-total');
+    totalEl.textContent = 'RM ' + total.toLocaleString();
+    totalEl.classList.toggle('under', total <= 14000);
+    document.getElementById('b-remain').textContent = 'RM ' + remain.toLocaleString();
+
+    const diff = total - 14000;
+    if (lang === 'zh') {
+      document.getElementById('b-delta').textContent = diff <= 0
+        ? `✅ 稳稳控制在 RM 14,000 内（还余 RM ${Math.abs(diff).toLocaleString()}）· 不含个人购物`
+        : `较 RM 14,000 目标多 RM ${diff.toLocaleString()} · 不含个人购物`;
+    } else {
+      document.getElementById('b-delta').textContent = diff <= 0
+        ? `✅ RM ${Math.abs(diff).toLocaleString()} UNDER your RM 14,000 budget! · Excl. personal shopping`
+        : `+RM ${diff.toLocaleString()} above RM 14,000 target · Excl. personal shopping`;
+    }
+
+    const pct = Math.max(12, Math.min(100, ((total - 12000) / 6500) * 100));
+    document.getElementById('b-bar').style.width = pct + '%';
+    saveState();
+  }
+
+  function saveState() {
+    const state = { lang: document.documentElement.getAttribute('data-lang') || 'en', radios: {}, extras: [], todos: {} };
+    ['kyoto','osaka','food'].forEach(n => {
+      const el = document.querySelector(`input[name="${n}"]:checked`);
+      if (el) state.radios[n] = el.value;
+    });
+    document.querySelectorAll('.extra-chk').forEach((c, i) => state.extras[i] = c.checked);
+    document.querySelectorAll('[data-todo]').forEach(c => state.todos[c.dataset.todo] = c.checked);
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch(e) {}
+  }
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return;
+      const state = JSON.parse(raw);
+      if (state.lang === 'zh' || state.lang === 'en') {
+        document.documentElement.setAttribute('data-lang', state.lang);
+        document.documentElement.lang = state.lang === 'zh' ? 'zh-Hans' : 'en';
+        document.getElementById('btn-en').classList.toggle('active', state.lang === 'en');
+        document.getElementById('btn-zh').classList.toggle('active', state.lang === 'zh');
+      }
+      if (state.radios) {
+        Object.entries(state.radios).forEach(([n, v]) => {
+          const el = document.querySelector(`input[name="${n}"][value="${v}"]`);
+          if (el) el.checked = true;
+        });
+      }
+      if (state.extras) {
+        document.querySelectorAll('.extra-chk').forEach((c, i) => {
+          if (typeof state.extras[i] === 'boolean') c.checked = state.extras[i];
+        });
+      }
+      if (state.todos) {
+        document.querySelectorAll('[data-todo]').forEach(c => {
+          if (state.todos[c.dataset.todo]) {
+            c.checked = true;
+            c.closest('.check-item').classList.add('done');
+          }
+        });
+      }
+    } catch(e) {}
+  }
+
+  document.querySelectorAll('input[type="radio"], .extra-chk').forEach(el => el.addEventListener('change', recalcBudget));
+  document.querySelectorAll('[data-todo]').forEach(el => {
+    el.addEventListener('change', () => {
+      el.closest('.check-item').classList.toggle('done', el.checked);
+      saveState();
+    });
+  });
+
+  loadState();
+  recalcBudget();
+  initMap();
+</script>
+</body>
+</html>
