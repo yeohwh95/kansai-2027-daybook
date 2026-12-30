@@ -135,6 +135,17 @@
   .hp-sub { font-size: 11.5px; color: var(--muted); margin-top: -3px; }
   .hp-specs { display: flex; flex-wrap: wrap; gap: 5px; font-size: 11.5px; color: #36454f; }
   .hp-specs span { background: #f4f2ec; padding: 2px 7px; border-radius: 6px; font-weight: 600; }
+  .hp-live {
+    font-size: 11.5px; font-weight: 700; color: var(--jade); background: var(--jade-soft);
+    border: 1px solid #cce6de; padding: 5px 8px; border-radius: 8px; line-height: 1.42;
+  }
+  .icon-btn.live-btn { background: var(--jade-soft); border-color: #b7ddd4; }
+  .custom-price-wrap { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .cp-input {
+    width: 96px; padding: 5px 8px; border: 1px solid var(--line); border-radius: 9px;
+    font-size: 12.5px; font-weight: 700; color: var(--ink); background: #faf8f4;
+  }
+  .cp-input:focus { outline: none; border-color: var(--jade); background: #fff; }
   .hp-note { font-size: 12px; color: var(--muted); line-height: 1.48; }
   .hp-foot {
     margin-top: auto; padding-top: 10px; border-top: 1px solid #f0ece4;
@@ -446,8 +457,9 @@
         <p><span class="en">Everything else (flights, 09:30 start, skiing, USJ, Solaniwa, Kobe Luminarie) is already arranged. Just pick below!</span><span class="zh">航班、09:30 出门、琵琶湖滑雪、空庭私汤、USJ 与神户光祭都已排妥，你和 Candy 只需下面 4 步勾选即可！</span></p>
       </div>
       <div class="preset-row">
-        <button type="button" class="ghost-btn jade" onclick="applyModernPreset()">✨ <span class="en">Try Modern Onsen (RM 13,850)</span><span class="zh">一键试：现代温泉双冠 (RM 13,850)</span></button>
-        <button type="button" class="ghost-btn" onclick="resetBase()">↺ <span class="en">Reset Base (RM 12,900)</span><span class="zh">恢复省钱版 (RM 12,900)</span></button>
+        <button type="button" class="ghost-btn jade" onclick="applyModernPreset()">✨ <span class="en">Modern Onsen (Ala+Candeo · RM 14,156)</span><span class="zh">一键试：现代温泉 (Ala+光芒 · RM 14,156)</span></button>
+        <button type="button" class="ghost-btn" onclick="applyCheapestPreset()">💰 <span class="en">Lowest Live (Sakura+Forza · RM 13,469)</span><span class="zh">实查最省 (樱花+福尔扎 · RM 13,469)</span></button>
+        <button type="button" class="ghost-btn" onclick="resetBase()">↺ <span class="en">Reset (RM 13,705)</span><span class="zh">恢复主力 (RM 13,705)</span></button>
       </div>
     </div>
 
@@ -455,21 +467,55 @@
     <div class="step-card" id="decide-kyoto">
       <div class="step-head">
         <div>
-          <div class="step-num"><span class="en">STEP 1 OF 4 · BASE 1</span><span class="zh">第 1 步 / 共 4 步 · 据点 1</span></div>
+          <div class="step-num"><span class="en">STEP 1 OF 4 · LIVE VERIFIED DEC 31, 2026</span><span class="zh">第 1 步 / 共 4 步 · 实查 2027/01/23–27 真实房价</span></div>
           <h2>🏨 <span class="en">Pick Kyoto Station Hotel (4 Nights: 1/23–1/27)</span><span class="zh">选京都站酒店（连住 4 晚：1/23–1/27 · 滑雪不搬箱）</span></h2>
-          <p><span class="en">Showing Top 3 curated picks first — clean, modern & 2–4 min from Kyoto Station.</span><span class="zh">先展示最推荐的 3 间（离车站 2–4 分钟、干净宽敞），点下方可看全部 8 间。</span></p>
+          <p><span class="en">Live MYR quotes from Trip.com / Agoda / Klook / Booking! Tap 🔍 on any card to open exact-date live comparison.</span><span class="zh">已按你们准确日期实查 Trip.com / Agoda / Klook / Booking 实时价！点每张卡右下 🔍 可直接复查实时报价。</span></p>
         </div>
-        <div class="picked-pill" id="badge-kyoto">✓ 京都艾尔森特 · RM 960</div>
+        <div class="custom-price-wrap">
+          <div class="picked-pill" id="badge-kyoto">✓ 艾尔森特 · RM 1,140</div>
+          <input type="number" class="cp-input" id="custom-kyoto" placeholder="自定义 RM" title="Optional: override with your exact checkout RM" oninput="setCustomPrice('kyoto', this.value)">
+        </div>
       </div>
       <div class="hgrid" id="grid-kyoto">
         
+        <div class="hpick" data-hotel-city="kyoto" data-hotel-id="kyoto-sakura" onclick="selectHotel('kyoto','kyoto-sakura')">
+          <div class="hp-img" onclick="event.stopPropagation(); zoomImg('images/hotel_sakura_kyoto.jpg', 'Sakura Terrace Kyoto (京都樱花露台酒店) — 18–22㎡')">
+            <img src="images/hotel_sakura_kyoto.jpg" alt="Sakura Terrace Kyoto" loading="lazy">
+            <span class="hp-score">★ 4.4 / 9.0</span>
+          </div>
+          <div class="hp-body">
+            <div class="hp-tag"><span class="en">🏆 CHEAPEST LIVE · BATH + FREE DRINK</span><span class="zh">🏆 实查最低价 · 浴场+免费调酒</span></div>
+            <h5><span class="en">Sakura Terrace Kyoto</span><span class="zh">京都樱花露台酒店</span></h5>
+            <div class="hp-sub"><span class="en">京都樱花露台酒店</span><span class="zh">Sakura Terrace Kyoto</span></div>
+            <div class="hp-specs">
+              <span>🚶 <span class="en">1m Kujo / 6m Kyoto</span><span class="zh">九条 1m / 京都 6m</span></span>
+              <span>📐 18–22㎡</span>
+              <span><span class="en">♨️ Bath + Free Cocktail</span><span class="zh">♨️ 大浴场+每日免费酒</span></span>
+            </div>
+            <div class="hp-live">⚡ <span class="en">Live 1/23–27: Agoda RM 904 · Booking RM 976 · Official RM 1,036</span><span class="zh">实查 1/23–27：Agoda RM 904 · Booking RM 976 · 官网 RM 1,036</span></div>
+            <p class="hp-note">📕 <span class="en">Stylish modern adults vibe, 1 free welcome cocktail daily + public bath & ceramic sauna!</span><span class="zh">现代度假氛围极佳！每晚送 1 杯免费调酒 + 免费咖啡茶饮 + 大浴场与陶板浴，全京都性价比第一。</span></p>
+            <div class="hp-foot">
+              <div>
+                <div class="hp-price">RM 904 <small>/4<span class="en">N</span><span class="zh">晚</span></small></div>
+                <div class="hp-per">RM 226/<span class="en">N</span><span class="zh">晚</span> · RM 113/<span class="en">pax/N</span><span class="zh">人/晚</span></div>
+              </div>
+              <div class="hp-btns" onclick="event.stopPropagation()">
+                <a class="icon-btn live-btn" href="https://www.google.com/travel/search?q=Sakura+Terrace+Kyoto&ap=ugEHcHJpY2Vz&hl=en&gl=my&curr=MYR&ts=CAEaIAoCGgASGhIUCgcI6w8QARgXEgcI6w8QARgbGAQyAggBKgkKBToDTVlSGgA" target="_blank" rel="noopener" title="Check Live 2027 Rates">🔍</a>
+                <a class="icon-btn" href="https://www.google.com/maps/search/?api=1&query=Sakura+Terrace+Kyoto" target="_blank" rel="noopener" title="Google Maps">📍</a>
+                <a class="icon-btn" href="https://www.sakuraterrace.jp/en/" target="_blank" rel="noopener" title="Official Website">🌐</a>
+                <button type="button" class="pick-btn" onclick="selectHotel('kyoto','kyoto-sakura')"><span class="en">Pick</span><span class="zh">选这间</span></button>
+              </div>
+            </div>
+          </div>
+        </div>
+
         <div class="hpick selected" data-hotel-city="kyoto" data-hotel-id="kyoto-elcient" onclick="selectHotel('kyoto','kyoto-elcient')">
           <div class="hp-img" onclick="event.stopPropagation(); zoomImg('images/hotel_elcient.webp', 'Hotel Elcient Kyoto (京都艾尔森特酒店) — 20㎡ Twin')">
             <img src="images/hotel_elcient.webp" alt="Hotel Elcient Kyoto" loading="lazy">
             <span class="hp-score">★ 4.4 / 8.8</span>
           </div>
           <div class="hp-body">
-            <div class="hp-tag"><span class="en">★ BEST VALUE · PUBLIC BATH</span><span class="zh">★ 省钱首选 · 含大浴场</span></div>
+            <div class="hp-tag"><span class="en">★ 2M STATION · BATH + SAUNA</span><span class="zh">★ 京都站 2m · 含大浴场桑拿</span></div>
             <h5><span class="en">Hotel Elcient Kyoto</span><span class="zh">京都艾尔森特酒店</span></h5>
             <div class="hp-sub"><span class="en">京都艾尔森特酒店</span><span class="zh">Hotel Elcient Kyoto</span></div>
             <div class="hp-specs">
@@ -477,13 +523,15 @@
               <span>📐 20㎡ Twin</span>
               <span><span class="en">♨️ Bath + Sauna</span><span class="zh">♨️ 大浴场+桑拿</span></span>
             </div>
-            <p class="hp-note">📕 <span class="en">Unbeatable RM 120/pax/N! Spotless 20㎡ Twin + big sauna bath; lobby busy at check-in.</span><span class="zh">仅 RM 120/人/晚！20㎡ 双床宽敞洁净还带桑拿大浴场；入住高峰前台略忙。</span></p>
+            <div class="hp-live">⚡ <span class="en">Live 1/23–27: Klook RM 1,140 · Trip.com RM 1,284 · Agoda RM 1,308</span><span class="zh">实查 1/23–27：Klook RM 1,140 · Trip RM 1,284 · Agoda RM 1,308</span></div>
+            <p class="hp-note">📕 <span class="en">Super close 2m walk + spotless 20㎡ rooms & big sauna bath; lobby busy at check-in.</span><span class="zh">京都站八条口仅 2 分钟！房间干净还带桑拿大浴场（官网 RM 2,036，务必在 Klook/Trip/Agoda 订！）。</span></p>
             <div class="hp-foot">
               <div>
-                <div class="hp-price">RM 960 <small>/4<span class="en">N</span><span class="zh">晚</span></small></div>
-                <div class="hp-per">RM 240/<span class="en">N</span><span class="zh">晚</span> · RM 120/<span class="en">pax/N</span><span class="zh">人/晚</span></div>
+                <div class="hp-price">RM 1,140 <small>/4<span class="en">N</span><span class="zh">晚</span></small></div>
+                <div class="hp-per">RM 285/<span class="en">N</span><span class="zh">晚</span> · RM 142/<span class="en">pax/N</span><span class="zh">人/晚</span></div>
               </div>
               <div class="hp-btns" onclick="event.stopPropagation()">
+                <a class="icon-btn live-btn" href="https://www.google.com/travel/search?q=Hotel+Elcient+Kyoto&ap=ugEHcHJpY2Vz&hl=en&gl=my&curr=MYR&ts=CAEaIAoCGgASGhIUCgcI6w8QARgXEgcI6w8QARgbGAQyAggBKgkKBToDTVlSGgA" target="_blank" rel="noopener" title="Check Live 2027 Rates">🔍</a>
                 <a class="icon-btn" href="https://www.google.com/maps/search/?api=1&query=Hotel+Elcient+Kyoto" target="_blank" rel="noopener" title="Google Maps">📍</a>
                 <a class="icon-btn" href="https://www.elcient.com/kyoto/en/" target="_blank" rel="noopener" title="Official Website">🌐</a>
                 <button type="button" class="pick-btn" onclick="selectHotel('kyoto','kyoto-elcient')"><span class="en">Pick</span><span class="zh">选这间</span></button>
@@ -498,7 +546,7 @@
             <span class="hp-score">9.5★ Agoda</span>
           </div>
           <div class="hp-body">
-            <div class="hp-tag"><span class="en">✨ MODERN 2022 · 10F ONSEN</span><span class="zh">✨ 现代新潮 · 10F 露天温泉</span></div>
+            <div class="hp-tag"><span class="en">✨ MODERN 9.5★ · TRIP.COM DEAL!</span><span class="zh">✨ 现代 9.5★ 露天温泉 · Trip 神价！</span></div>
             <h5><span class="en">Ala Hotel Kyoto</span><span class="zh">京都站前阿拉酒店</span></h5>
             <div class="hp-sub"><span class="en">京都站前阿拉酒店</span><span class="zh">Ala Hotel Kyoto</span></div>
             <div class="hp-specs">
@@ -506,13 +554,15 @@
               <span>📐 20–26㎡</span>
               <span><span class="en">♨️ 10F Open-Air Onsen</span><span class="zh">♨️ 10F 露天天然汤</span></span>
             </div>
-            <p class="hp-note">📕 <span class="en">XHS #1 modern dark-wood vibe + 10F natural onsen & sauna! Request high inner floor for quiet.</span><span class="zh">小红书高赞现代轻奢风 + 10 楼露天温泉桑拿，房新宽敞；浅眠备注高楼内侧房。</span></p>
+            <div class="hp-live">⚡ <span class="en">Live 1/23–27: Trip.com RM 1,336 (Double) · Booking RM 1,776 (vs Official Twin RM 2,470!)</span><span class="zh">实查 1/23–27：Trip.com RM 1,336 · Booking RM 1,776（比官网双床 ¥96,000≈RM 2,470 省超多！）</span></div>
+            <p class="hp-note">📕 <span class="en">XHS #1 modern dark-wood luxury + 10F natural onsen & sauna! Book via Trip.com/Booking, NOT official rack rate!</span><span class="zh">小红书高赞现代轻奢风 + 10 楼露天温泉桑拿！千万别在官网原价订，去 Trip.com / Booking 订立省 RM 700–1,100！</span></p>
             <div class="hp-foot">
               <div>
-                <div class="hp-price">RM 1,560 <small>/4<span class="en">N</span><span class="zh">晚</span></small></div>
-                <div class="hp-per">RM 390/<span class="en">N</span><span class="zh">晚</span> · RM 195/<span class="en">pax/N</span><span class="zh">人/晚</span></div>
+                <div class="hp-price">RM 1,336 <small>/4<span class="en">N</span><span class="zh">晚</span></small></div>
+                <div class="hp-per">RM 334/<span class="en">N</span><span class="zh">晚</span> · RM 167/<span class="en">pax/N</span><span class="zh">人/晚</span></div>
               </div>
               <div class="hp-btns" onclick="event.stopPropagation()">
+                <a class="icon-btn live-btn" href="https://www.google.com/travel/search?q=Ala+Hotel+Kyoto&ap=ugEHcHJpY2Vz&hl=en&gl=my&curr=MYR&ts=CAEaIAoCGgASGhIUCgcI6w8QARgXEgcI6w8QARgbGAQyAggBKgkKBToDTVlSGgA" target="_blank" rel="noopener" title="Check Live 2027 Rates">🔍</a>
                 <a class="icon-btn" href="https://www.google.com/maps/search/?api=1&query=Ala+Hotel+Kyoto" target="_blank" rel="noopener" title="Google Maps">📍</a>
                 <a class="icon-btn" href="https://alahotel-kyoto.co.jp/" target="_blank" rel="noopener" title="Official Website">🌐</a>
                 <button type="button" class="pick-btn" onclick="selectHotel('kyoto','kyoto-ala')"><span class="en">Pick</span><span class="zh">选这间</span></button>
@@ -521,7 +571,69 @@
           </div>
         </div>
 
-        <div class="hpick" data-hotel-city="kyoto" data-hotel-id="kyoto-dormy" onclick="selectHotel('kyoto','kyoto-dormy')">
+        <div class="hpick more-hotel hidden-hotel" data-hotel-city="kyoto" data-hotel-id="kyoto-ref" onclick="selectHotel('kyoto','kyoto-ref')">
+          <div class="hp-img" onclick="event.stopPropagation(); zoomImg('images/hotel_ref_kyoto.jpg', 'REF Kyoto Hachijoguchi (京都八条口 REF 酒店) — 20–25㎡')">
+            <img src="images/hotel_ref_kyoto.jpg" alt="REF Kyoto Hachijoguchi" loading="lazy">
+            <span class="hp-score">★ 4.5 / 9.1</span>
+          </div>
+          <div class="hp-body">
+            <div class="hp-tag"><span class="en">📐 BIGGEST 25㎡ MODERN ROOM</span><span class="zh">📐 原木现代最大 25㎡ 房</span></div>
+            <h5><span class="en">REF Kyoto Hachijoguchi</span><span class="zh">京都八条口 REF 酒店</span></h5>
+            <div class="hp-sub"><span class="en">京都八条口 REF 酒店</span><span class="zh">REF Kyoto Hachijoguchi</span></div>
+            <div class="hp-specs">
+              <span>🚶 <span class="en">3m Kyoto Stn</span><span class="zh">京都站 3 分钟</span></span>
+              <span>📐 20–25㎡</span>
+              <span><span class="en">🍵 Free Drinks</span><span class="zh">🍵 免费饮品+大空间</span></span>
+            </div>
+            <div class="hp-live">⚡ <span class="en">Live 1/23–27: Booking.com RM 1,304 · Agoda RM 1,384</span><span class="zh">实查 1/23–27：Booking RM 1,304 · Agoda RM 1,384</span></div>
+            <p class="hp-note">📕 <span class="en">Clean light-wood minimalist design with huge 20–25㎡ rooms (no public bath).</span><span class="zh">清新现代原木风，3 分钟到站、20–25㎡ 空间宽敞卫生佳（无大浴场）。</span></p>
+            <div class="hp-foot">
+              <div>
+                <div class="hp-price">RM 1,304 <small>/4<span class="en">N</span><span class="zh">晚</span></small></div>
+                <div class="hp-per">RM 326/<span class="en">N</span><span class="zh">晚</span> · RM 163/<span class="en">pax/N</span><span class="zh">人/晚</span></div>
+              </div>
+              <div class="hp-btns" onclick="event.stopPropagation()">
+                <a class="icon-btn live-btn" href="https://www.google.com/travel/search?q=REF+Kyoto+Hachijoguchi+by+VESSEL+HOTELS&ap=ugEHcHJpY2Vz&hl=en&gl=my&curr=MYR&ts=CAEaIAoCGgASGhIUCgcI6w8QARgXEgcI6w8QARgbGAQyAggBKgkKBToDTVlSGgA" target="_blank" rel="noopener" title="Check Live 2027 Rates">🔍</a>
+                <a class="icon-btn" href="https://www.google.com/maps/search/?api=1&query=REF+Kyoto+Hachijoguchi+by+VESSEL+HOTELS" target="_blank" rel="noopener" title="Google Maps">📍</a>
+                <a class="icon-btn" href="https://www.vessel-hotel.jp/ref/kyoto/" target="_blank" rel="noopener" title="Official Website">🌐</a>
+                <button type="button" class="pick-btn" onclick="selectHotel('kyoto','kyoto-ref')"><span class="en">Pick</span><span class="zh">选这间</span></button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hpick more-hotel hidden-hotel" data-hotel-city="kyoto" data-hotel-id="kyoto-vischio" onclick="selectHotel('kyoto','kyoto-vischio')">
+          <div class="hp-img" onclick="event.stopPropagation(); zoomImg('images/hotel_vischio.jpg', 'Hotel Vischio Kyoto (京都比偲奇酒店) — 21–23㎡ Twin')">
+            <img src="images/hotel_vischio.jpg" alt="Hotel Vischio Kyoto" loading="lazy">
+            <span class="hp-score">★ 4.5 / 9.2</span>
+          </div>
+          <div class="hp-body">
+            <div class="hp-tag"><span class="en">✨ GRANVIA MODERN + BATH</span><span class="zh">✨ 格兰比亚现代 + 大浴场</span></div>
+            <h5><span class="en">Hotel Vischio Kyoto</span><span class="zh">京都比偲奇酒店</span></h5>
+            <div class="hp-sub"><span class="en">京都比偲奇酒店</span><span class="zh">Hotel Vischio Kyoto</span></div>
+            <div class="hp-specs">
+              <span>🚶 <span class="en">2m Kyoto Stn</span><span class="zh">京都站 2 分钟</span></span>
+              <span>📐 21–23㎡ Twin</span>
+              <span><span class="en">♨️ Sleek Bath + Sauna</span><span class="zh">♨️ 质感浴场+桑拿</span></span>
+            </div>
+            <div class="hp-live">⚡ <span class="en">Live 1/23–27: Klook RM 1,420 · Traveloka RM 1,492 · Trip RM 1,608</span><span class="zh">实查 1/23–27：Klook RM 1,420 · Traveloka RM 1,492 · Trip RM 1,608</span></div>
+            <p class="hp-note">📕 <span class="en">Twin easily opens two 28" bags! Spotless Granvia modern quality + public bath.</span><span class="zh">21–23㎡ 双床轻松平摊两只 28 寸大箱！洁癖级卫生 + 时尚大浴场。</span></p>
+            <div class="hp-foot">
+              <div>
+                <div class="hp-price">RM 1,420 <small>/4<span class="en">N</span><span class="zh">晚</span></small></div>
+                <div class="hp-per">RM 355/<span class="en">N</span><span class="zh">晚</span> · RM 178/<span class="en">pax/N</span><span class="zh">人/晚</span></div>
+              </div>
+              <div class="hp-btns" onclick="event.stopPropagation()">
+                <a class="icon-btn live-btn" href="https://www.google.com/travel/search?q=Hotel+Vischio+Kyoto+by+GRANVIA&ap=ugEHcHJpY2Vz&hl=en&gl=my&curr=MYR&ts=CAEaIAoCGgASGhIUCgcI6w8QARgXEgcI6w8QARgbGAQyAggBKgkKBToDTVlSGgA" target="_blank" rel="noopener" title="Check Live 2027 Rates">🔍</a>
+                <a class="icon-btn" href="https://www.google.com/maps/search/?api=1&query=Hotel+Vischio+Kyoto+by+GRANVIA" target="_blank" rel="noopener" title="Google Maps">📍</a>
+                <a class="icon-btn" href="https://www.hotelvischio-kyoto.com/en/" target="_blank" rel="noopener" title="Official Website">🌐</a>
+                <button type="button" class="pick-btn" onclick="selectHotel('kyoto','kyoto-vischio')"><span class="en">Pick</span><span class="zh">选这间</span></button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hpick more-hotel hidden-hotel" data-hotel-city="kyoto" data-hotel-id="kyoto-dormy" onclick="selectHotel('kyoto','kyoto-dormy')">
           <div class="hp-img" onclick="event.stopPropagation(); zoomImg('images/hotel_dormy_kyoto.jpg', 'Dormy Inn Premium Kyoto (天然温泉 花萤之汤 多美迎) — 18–21㎡')">
             <img src="images/hotel_dormy_kyoto.jpg" alt="Dormy Inn Premium Kyoto" loading="lazy">
             <span class="hp-score">★ 4.4 / 9.0</span>
@@ -535,13 +647,15 @@
               <span>📐 18–21㎡</span>
               <span><span class="en">💆 Free Chairs + Ramen</span><span class="zh">💆 免费按摩椅+夜宵面</span></span>
             </div>
+            <div class="hp-live">⚡ <span class="en">Live 1/23–27: Booking RM 1,708 · Official RM 1,724 · Klook RM 1,744 · Agoda RM 1,784</span><span class="zh">实查 1/23–27：Booking RM 1,708 · 官网 RM 1,724 · Agoda RM 1,784</span></div>
             <p class="hp-note">📕 <span class="en">Heaven after skiing! Natural onsen, free massage chairs, ice pops & 21:30 ramen; book Twin.</span><span class="zh">滑完雪爽翻！天然温泉+免费按摩椅+冰棒养乐多+免费拉面；建议选双床更宽敞。</span></p>
             <div class="hp-foot">
               <div>
-                <div class="hp-price">RM 1,400 <small>/4<span class="en">N</span><span class="zh">晚</span></small></div>
-                <div class="hp-per">RM 350/<span class="en">N</span><span class="zh">晚</span> · RM 175/<span class="en">pax/N</span><span class="zh">人/晚</span></div>
+                <div class="hp-price">RM 1,708 <small>/4<span class="en">N</span><span class="zh">晚</span></small></div>
+                <div class="hp-per">RM 427/<span class="en">N</span><span class="zh">晚</span> · RM 214/<span class="en">pax/N</span><span class="zh">人/晚</span></div>
               </div>
               <div class="hp-btns" onclick="event.stopPropagation()">
+                <a class="icon-btn live-btn" href="https://www.google.com/travel/search?q=Dormy+Inn+Premium+Kyoto+Ekimae&ap=ugEHcHJpY2Vz&hl=en&gl=my&curr=MYR&ts=CAEaIAoCGgASGhIUCgcI6w8QARgXEgcI6w8QARgbGAQyAggBKgkKBToDTVlSGgA" target="_blank" rel="noopener" title="Check Live 2027 Rates">🔍</a>
                 <a class="icon-btn" href="https://www.google.com/maps/search/?api=1&query=Dormy+Inn+Premium+Kyoto+Ekimae" target="_blank" rel="noopener" title="Google Maps">📍</a>
                 <a class="icon-btn" href="https://dormy-hotels.com/dormyinn/hotels/kyoto/" target="_blank" rel="noopener" title="Official Website">🌐</a>
                 <button type="button" class="pick-btn" onclick="selectHotel('kyoto','kyoto-dormy')"><span class="en">Pick</span><span class="zh">选这间</span></button>
@@ -564,45 +678,18 @@
               <span>📐 18–24㎡</span>
               <span><span class="en">♨️ Multi-Pool Onsen</span><span class="zh">♨️ 多池温泉+按摩椅</span></span>
             </div>
-            <p class="hp-note">📕 <span class="en">Barefoot tatami throughout (cleanliness lovers adore it!) + free ramen; bath busy 21:00–22:00.</span><span class="zh">全馆赤脚榻榻米洁癖狂喜！多池露天汤+免费夜宵面；21:00–22:00 略挤建议错峰。</span></p>
+            <div class="hp-live">⚡ <span class="en">Live 1/23–27: Klook RM 2,320 · Booking RM 2,388 · Official RM 2,416 · Agoda RM 2,488</span><span class="zh">实查 1/23–27：Klook RM 2,320 · Booking RM 2,388 · Agoda RM 2,488</span></div>
+            <p class="hp-note">📕 <span class="en">Barefoot tatami throughout + multi-pool onsen & free ramen; pricey on Jan 23–27!</span><span class="zh">全馆赤脚榻榻米洁癖狂喜！多池露天汤+免费夜宵面，但 1/23–27 实价偏贵。</span></p>
             <div class="hp-foot">
               <div>
-                <div class="hp-price">RM 1,640 <small>/4<span class="en">N</span><span class="zh">晚</span></small></div>
-                <div class="hp-per">RM 410/<span class="en">N</span><span class="zh">晚</span> · RM 205/<span class="en">pax/N</span><span class="zh">人/晚</span></div>
+                <div class="hp-price">RM 2,320 <small>/4<span class="en">N</span><span class="zh">晚</span></small></div>
+                <div class="hp-per">RM 580/<span class="en">N</span><span class="zh">晚</span> · RM 290/<span class="en">pax/N</span><span class="zh">人/晚</span></div>
               </div>
               <div class="hp-btns" onclick="event.stopPropagation()">
-                <a class="icon-btn" href="https://www.google.com/maps/search/?api=1&query=Onyado+Nono+Kyoto+Shichijo" target="_blank" rel="noopener" title="Google Maps">📍</a>
+                <a class="icon-btn live-btn" href="https://www.google.com/travel/search?q=Onyado+Nono+Kyoto+Shichijo+Natural+Hot+Spring&ap=ugEHcHJpY2Vz&hl=en&gl=my&curr=MYR&ts=CAEaIAoCGgASGhIUCgcI6w8QARgXEgcI6w8QARgbGAQyAggBKgkKBToDTVlSGgA" target="_blank" rel="noopener" title="Check Live 2027 Rates">🔍</a>
+                <a class="icon-btn" href="https://www.google.com/maps/search/?api=1&query=Onyado+Nono+Kyoto+Shichijo+Natural+Hot+Spring" target="_blank" rel="noopener" title="Google Maps">📍</a>
                 <a class="icon-btn" href="https://dormy-hotels.com/dormyinn/hotels/nono_kyoto/" target="_blank" rel="noopener" title="Official Website">🌐</a>
                 <button type="button" class="pick-btn" onclick="selectHotel('kyoto','kyoto-onyado')"><span class="en">Pick</span><span class="zh">选这间</span></button>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="hpick more-hotel hidden-hotel" data-hotel-city="kyoto" data-hotel-id="kyoto-sakura" onclick="selectHotel('kyoto','kyoto-sakura')">
-          <div class="hp-img" onclick="event.stopPropagation(); zoomImg('images/hotel_sakura_kyoto.jpg', 'Sakura Terrace Kyoto (京都樱花露台酒店) — 18–22㎡')">
-            <img src="images/hotel_sakura_kyoto.jpg" alt="Sakura Terrace Kyoto" loading="lazy">
-            <span class="hp-score">★ 4.4 / 9.0</span>
-          </div>
-          <div class="hp-body">
-            <div class="hp-tag"><span class="en">🍸 MODERN + FREE COCKTAIL</span><span class="zh">🍸 现代风 + 每日免费酒</span></div>
-            <h5><span class="en">Sakura Terrace Kyoto</span><span class="zh">京都樱花露台酒店</span></h5>
-            <div class="hp-sub"><span class="en">京都樱花露台酒店</span><span class="zh">Sakura Terrace Kyoto</span></div>
-            <div class="hp-specs">
-              <span>🚶 <span class="en">1m Kujo / 6m Kyoto</span><span class="zh">九条 1m / 京都 6m</span></span>
-              <span>📐 18–22㎡</span>
-              <span><span class="en">♨️ Bath + Free Drink</span><span class="zh">♨️ 浴场+每日免费调酒</span></span>
-            </div>
-            <p class="hp-note">📕 <span class="en">Stylish modern adults vibe, 1 free welcome cocktail daily + public bath & ceramic sauna.</span><span class="zh">现代度假氛围佳，每晚送 1 杯免费调酒 + 免费咖啡茶饮 + 大浴场与陶板浴。</span></p>
-            <div class="hp-foot">
-              <div>
-                <div class="hp-price">RM 1,120 <small>/4<span class="en">N</span><span class="zh">晚</span></small></div>
-                <div class="hp-per">RM 280/<span class="en">N</span><span class="zh">晚</span> · RM 140/<span class="en">pax/N</span><span class="zh">人/晚</span></div>
-              </div>
-              <div class="hp-btns" onclick="event.stopPropagation()">
-                <a class="icon-btn" href="https://www.google.com/maps/search/?api=1&query=Sakura+Terrace+Kyoto" target="_blank" rel="noopener" title="Google Maps">📍</a>
-                <a class="icon-btn" href="https://www.sakuraterrace.jp/en/" target="_blank" rel="noopener" title="Official Website">🌐</a>
-                <button type="button" class="pick-btn" onclick="selectHotel('kyoto','kyoto-sakura')"><span class="en">Pick</span><span class="zh">选这间</span></button>
               </div>
             </div>
           </div>
@@ -614,82 +701,26 @@
             <span class="hp-score">9.4★ Trip</span>
           </div>
           <div class="hp-body">
-            <div class="hp-tag"><span class="en">✨ MODERN CHIC · 9.4★</span><span class="zh">✨ 现代质感 · Trip 9.4★</span></div>
+            <div class="hp-tag"><span class="en">⚠️ CLOSES JAN 31 FOR RENO</span><span class="zh">⚠️ 1/31 起停业装修 · 房源紧</span></div>
             <h5><span class="en">Mitsui Garden Kyoto Station</span><span class="zh">三井花园饭店京都站前</span></h5>
             <div class="hp-sub"><span class="en">三井花园饭店京都站前</span><span class="zh">Mitsui Garden Kyoto Station</span></div>
             <div class="hp-specs">
               <span>🚶 <span class="en">3m Kyoto Stn</span><span class="zh">京都站 3 分钟</span></span>
               <span>📐 21㎡+</span>
-              <span><span class="en">🛋️ Modern Lounge</span><span class="zh">🛋️ 现代精致+茶室</span></span>
+              <span><span class="en">🛋️ Modern Lounge</span><span class="zh">🛋️ 现代精致 (无浴场)</span></span>
             </div>
-            <p class="hp-note">📕 <span class="en">Crisp contemporary design, spotless Mitsui standard, 3m to station (no public bath on-site).</span><span class="zh">现代质感极佳、三井招牌洁癖级卫生，距京都站仅 3 分钟（本店无大浴场）。</span></p>
+            <div class="hp-live">⚡ <span class="en">Est. ~RM 1,800 (Closes Jan 31–Feb 4, 2027 for renovation — check 🔍 live availability!)</span><span class="zh">估 ~RM 1,800（1/31–2/4 闭馆装修，1/23–27 房源极少，点 🔍 查实时空房！）</span></div>
+            <p class="hp-note">📕 <span class="en">Crisp contemporary Mitsui design, 3m to station — recommend Ala or Vischio instead for Jan 2027!</span><span class="zh">卫生质感一流，但紧邻装修闭馆日且无浴场，更推荐同价位的 Ala 或 Vischio！</span></p>
             <div class="hp-foot">
               <div>
                 <div class="hp-price">RM 1,800 <small>/4<span class="en">N</span><span class="zh">晚</span></small></div>
                 <div class="hp-per">RM 450/<span class="en">N</span><span class="zh">晚</span> · RM 225/<span class="en">pax/N</span><span class="zh">人/晚</span></div>
               </div>
               <div class="hp-btns" onclick="event.stopPropagation()">
+                <a class="icon-btn live-btn" href="https://www.google.com/travel/search?q=Mitsui+Garden+Hotel+Kyoto+Station&ap=ugEHcHJpY2Vz&hl=en&gl=my&curr=MYR&ts=CAEaIAoCGgASGhIUCgcI6w8QARgXEgcI6w8QARgbGAQyAggBKgkKBToDTVlSGgA" target="_blank" rel="noopener" title="Check Live 2027 Rates">🔍</a>
                 <a class="icon-btn" href="https://www.google.com/maps/search/?api=1&query=Mitsui+Garden+Hotel+Kyoto+Station" target="_blank" rel="noopener" title="Google Maps">📍</a>
                 <a class="icon-btn" href="https://www.gardenhotels.co.jp/kyoto-station/" target="_blank" rel="noopener" title="Official Website">🌐</a>
                 <button type="button" class="pick-btn" onclick="selectHotel('kyoto','kyoto-mitsui')"><span class="en">Pick</span><span class="zh">选这间</span></button>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="hpick more-hotel hidden-hotel" data-hotel-city="kyoto" data-hotel-id="kyoto-vischio" onclick="selectHotel('kyoto','kyoto-vischio')">
-          <div class="hp-img" onclick="event.stopPropagation(); zoomImg('images/hotel_vischio.jpg', 'Hotel Vischio Kyoto (京都比偲奇酒店) — 21–23㎡ Twin')">
-            <img src="images/hotel_vischio.jpg" alt="Hotel Vischio Kyoto" loading="lazy">
-            <span class="hp-score">★ 4.5 / 9.2</span>
-          </div>
-          <div class="hp-body">
-            <div class="hp-tag"><span class="en">✨ GRANVIA MODERN + BATH</span><span class="zh">✨ 格兰比亚现代 + 浴场</span></div>
-            <h5><span class="en">Hotel Vischio Kyoto</span><span class="zh">京都比偲奇酒店</span></h5>
-            <div class="hp-sub"><span class="en">京都比偲奇酒店</span><span class="zh">Hotel Vischio Kyoto</span></div>
-            <div class="hp-specs">
-              <span>🚶 <span class="en">2m Kyoto Stn</span><span class="zh">京都站 2 分钟</span></span>
-              <span>📐 21–23㎡ Twin</span>
-              <span><span class="en">♨️ Sleek Bath + Sauna</span><span class="zh">♨️ 质感浴场+桑拿</span></span>
-            </div>
-            <p class="hp-note">📕 <span class="en">Twin easily opens two 28" bags! Spotless Granvia modern quality + public bath.</span><span class="zh">21–23㎡ 双床可平摊两只 28 寸大箱！洁癖级卫生 + 时尚大浴场和休息室。</span></p>
-            <div class="hp-foot">
-              <div>
-                <div class="hp-price">RM 1,800 <small>/4<span class="en">N</span><span class="zh">晚</span></small></div>
-                <div class="hp-per">RM 450/<span class="en">N</span><span class="zh">晚</span> · RM 225/<span class="en">pax/N</span><span class="zh">人/晚</span></div>
-              </div>
-              <div class="hp-btns" onclick="event.stopPropagation()">
-                <a class="icon-btn" href="https://www.google.com/maps/search/?api=1&query=Hotel+Vischio+Kyoto" target="_blank" rel="noopener" title="Google Maps">📍</a>
-                <a class="icon-btn" href="https://www.hotelvischio-kyoto.com/en/" target="_blank" rel="noopener" title="Official Website">🌐</a>
-                <button type="button" class="pick-btn" onclick="selectHotel('kyoto','kyoto-vischio')"><span class="en">Pick</span><span class="zh">选这间</span></button>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="hpick more-hotel hidden-hotel" data-hotel-city="kyoto" data-hotel-id="kyoto-ref" onclick="selectHotel('kyoto','kyoto-ref')">
-          <div class="hp-img" onclick="event.stopPropagation(); zoomImg('images/hotel_ref_kyoto.jpg', 'REF Kyoto Hachijoguchi (京都八条口 REF 酒店) — 20–25㎡')">
-            <img src="images/hotel_ref_kyoto.jpg" alt="REF Kyoto Hachijoguchi" loading="lazy">
-            <span class="hp-score">★ 4.5 / 9.1</span>
-          </div>
-          <div class="hp-body">
-            <div class="hp-tag"><span class="en">📐 BIGGEST BUDGET ROOM</span><span class="zh">📐 平价最大 25㎡ 房</span></div>
-            <h5><span class="en">REF Kyoto Hachijoguchi</span><span class="zh">京都八条口 REF 酒店</span></h5>
-            <div class="hp-sub"><span class="en">京都八条口 REF 酒店</span><span class="zh">REF Kyoto Hachijoguchi</span></div>
-            <div class="hp-specs">
-              <span>🚶 <span class="en">3m Kyoto Stn</span><span class="zh">京都站 3 分钟</span></span>
-              <span>📐 20–25㎡</span>
-              <span><span class="en">🍵 Free Drinks</span><span class="zh">🍵 免费饮品+超大房</span></span>
-            </div>
-            <p class="hp-note">📕 <span class="en">Clean light-wood minimalist design with huge 20–25㎡ rooms at budget price (no bath).</span><span class="zh">现代原木风，平价住 20–25㎡ 大空间且卫生评分高（无大浴场）。</span></p>
-            <div class="hp-foot">
-              <div>
-                <div class="hp-price">RM 1,080 <small>/4<span class="en">N</span><span class="zh">晚</span></small></div>
-                <div class="hp-per">RM 270/<span class="en">N</span><span class="zh">晚</span> · RM 135/<span class="en">pax/N</span><span class="zh">人/晚</span></div>
-              </div>
-              <div class="hp-btns" onclick="event.stopPropagation()">
-                <a class="icon-btn" href="https://www.google.com/maps/search/?api=1&query=REF+Kyoto+Hachijoguchi+by+Vessel+Hotels" target="_blank" rel="noopener" title="Google Maps">📍</a>
-                <a class="icon-btn" href="https://www.vessel-hotel.jp/ref/kyoto/" target="_blank" rel="noopener" title="Official Website">🌐</a>
-                <button type="button" class="pick-btn" onclick="selectHotel('kyoto','kyoto-ref')"><span class="en">Pick</span><span class="zh">选这间</span></button>
               </div>
             </div>
           </div>
@@ -704,11 +735,14 @@
     <div class="step-card" id="decide-osaka">
       <div class="step-head">
         <div>
-          <div class="step-num"><span class="en">STEP 2 OF 4 · BASE 2</span><span class="zh">第 2 步 / 共 4 步 · 据点 2</span></div>
+          <div class="step-num"><span class="en">STEP 2 OF 4 · LIVE VERIFIED DEC 31, 2026</span><span class="zh">第 2 步 / 共 4 步 · 实查 2027/01/27–02/01 真实房价</span></div>
           <h2>🏨 <span class="en">Pick Osaka Namba Hotel (5 Nights: 1/27–2/1)</span><span class="zh">选大阪难波酒店（连住 5 晚：1/27–2/1 · 下楼逛街 + 直达机场）</span></h2>
-          <p><span class="en">Showing Top 4 modern / spa picks first — click below to compare all 10.</span><span class="zh">先展示最推荐的 4 间现代/高空汤/洗烘机酒店，点下方可看全部 10 间。</span></p>
+          <p><span class="en">Live MYR quotes (OTA beats official websites by RM 600–1,464!). Tap 🔍 on any card to check live exact dates.</span><span class="zh">实查显示 Klook / Trip / Agoda 比官网便宜 RM 600–1,464！点右下 🔍 一键打开你们日期的实时比价。</span></p>
         </div>
-        <div class="picked-pill" id="badge-osaka">✓ 大阪福尔扎 · RM 1,450</div>
+        <div class="custom-price-wrap">
+          <div class="picked-pill" id="badge-osaka">✓ 福尔扎 · RM 2,075</div>
+          <input type="number" class="cp-input" id="custom-osaka" placeholder="自定义 RM" title="Optional: override with your exact checkout RM" oninput="setCustomPrice('osaka', this.value)">
+        </div>
       </div>
       <div class="hgrid g4" id="grid-osaka">
         
@@ -718,7 +752,7 @@
             <span class="hp-score">★ 4.4 / 9.0</span>
           </div>
           <div class="hp-body">
-            <div class="hp-tag"><span class="en">★ BEST VALUE · MASSAGER</span><span class="zh">★ 超值现代 · 房内按摩垫</span></div>
+            <div class="hp-tag"><span class="en">★ BEST VALUE MODERN · MASSAGER</span><span class="zh">★ 难波高性价比现代 · 按摩垫</span></div>
             <h5><span class="en">Hotel Forza Osaka Namba</span><span class="zh">大阪难波福尔扎酒店</span></h5>
             <div class="hp-sub"><span class="en">大阪难波福尔扎酒店</span><span class="zh">Hotel Forza Osaka Namba</span></div>
             <div class="hp-specs">
@@ -726,13 +760,15 @@
               <span>📐 18–24㎡</span>
               <span><span class="en">💆 In-Room Massager</span><span class="zh">💆 房内按摩垫+免费咖啡</span></span>
             </div>
+            <div class="hp-live">⚡ <span class="en">Live 1/27–2/1: Klook RM 2,075 · Official Site RM 2,700</span><span class="zh">实查 1/27–2/1：Klook RM 2,075 · 官网 RM 2,700</span></div>
             <p class="hp-note">📕 <span class="en">2021 modern & spotless with dry/wet bath + massage cushion; 3F lobby elevator transfer.</span><span class="zh">2021 新净现代、干湿分离+房内按摩垫+免费咖啡；前台在 3 楼需换电梯。</span></p>
             <div class="hp-foot">
               <div>
-                <div class="hp-price">RM 1,450 <small>/5<span class="en">N</span><span class="zh">晚</span></small></div>
-                <div class="hp-per">RM 290/<span class="en">N</span><span class="zh">晚</span> · RM 145/<span class="en">pax/N</span><span class="zh">人/晚</span></div>
+                <div class="hp-price">RM 2,075 <small>/5<span class="en">N</span><span class="zh">晚</span></small></div>
+                <div class="hp-per">RM 415/<span class="en">N</span><span class="zh">晚</span> · RM 208/<span class="en">pax/N</span><span class="zh">人/晚</span></div>
               </div>
               <div class="hp-btns" onclick="event.stopPropagation()">
+                <a class="icon-btn live-btn" href="https://www.google.com/travel/search?q=Hotel+Forza+Osaka+Namba+Dotonbori&ap=ugEHcHJpY2Vz&hl=en&gl=my&curr=MYR&ts=CAEaIAoCGgASGhIUCgcI6w8QARgbEgcI6w8QAhgBGAUyAggBKgkKBToDTVlSGgA" target="_blank" rel="noopener" title="Check Live 2027 Rates">🔍</a>
                 <a class="icon-btn" href="https://www.google.com/maps/search/?api=1&query=Hotel+Forza+Osaka+Namba+Dotonbori" target="_blank" rel="noopener" title="Google Maps">📍</a>
                 <a class="icon-btn" href="https://www.hotelforza.jp/osakanamba/" target="_blank" rel="noopener" title="Official Website">🌐</a>
                 <button type="button" class="pick-btn" onclick="selectHotel('osaka','osaka-forza')"><span class="en">Pick</span><span class="zh">选这间</span></button>
@@ -755,16 +791,49 @@
               <span>📐 18–23㎡</span>
               <span><span class="en">♨️ 17F SkySpa + Sauna</span><span class="zh">♨️ 17F 露天汤+桑拿</span></span>
             </div>
+            <div class="hp-live">⚡ <span class="en">Live 1/27–2/1: Klook RM 2,330 · Official RM 2,565 · Trip RM 2,930</span><span class="zh">实查 1/27–2/1：Klook RM 2,330 · 官网 RM 2,565 · Trip RM 2,930</span></div>
             <p class="hp-note">📕 <span class="en">XHS favorite rooftop night spa! Near Soemoncho nightlife edge — walk main bright streets late.</span><span class="zh">小红书超爱 17F 夜景露天汤！靠近宗右卫门町，深夜回酒店走主干道更安心。</span></p>
             <div class="hp-foot">
               <div>
-                <div class="hp-price">RM 1,800 <small>/5<span class="en">N</span><span class="zh">晚</span></small></div>
-                <div class="hp-per">RM 360/<span class="en">N</span><span class="zh">晚</span> · RM 180/<span class="en">pax/N</span><span class="zh">人/晚</span></div>
+                <div class="hp-price">RM 2,330 <small>/5<span class="en">N</span><span class="zh">晚</span></small></div>
+                <div class="hp-per">RM 466/<span class="en">N</span><span class="zh">晚</span> · RM 233/<span class="en">pax/N</span><span class="zh">人/晚</span></div>
               </div>
               <div class="hp-btns" onclick="event.stopPropagation()">
+                <a class="icon-btn live-btn" href="https://www.google.com/travel/search?q=Candeo+Hotels+Osaka+Namba&ap=ugEHcHJpY2Vz&hl=en&gl=my&curr=MYR&ts=CAEaIAoCGgASGhIUCgcI6w8QARgbEgcI6w8QAhgBGAUyAggBKgkKBToDTVlSGgA" target="_blank" rel="noopener" title="Check Live 2027 Rates">🔍</a>
                 <a class="icon-btn" href="https://www.google.com/maps/search/?api=1&query=Candeo+Hotels+Osaka+Namba" target="_blank" rel="noopener" title="Google Maps">📍</a>
                 <a class="icon-btn" href="https://www.candeohotels.com/en/osaka-namba/" target="_blank" rel="noopener" title="Official Website">🌐</a>
                 <button type="button" class="pick-btn" onclick="selectHotel('osaka','osaka-candeo')"><span class="en">Pick</span><span class="zh">选这间</span></button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hpick" data-hotel-city="osaka" data-hotel-id="osaka-hiyori" onclick="selectHotel('osaka','osaka-hiyori')">
+          <div class="hp-img" onclick="event.stopPropagation(); zoomImg('images/hotel_hiyori.jpg', 'Hiyori Hotel Namba Station (大阪难波站前日和酒店) — 21–23㎡')">
+            <img src="images/hotel_hiyori.jpg" alt="Hiyori Hotel Namba Station" loading="lazy">
+            <span class="hp-score">★ 4.5 / 9.1</span>
+          </div>
+          <div class="hp-body">
+            <div class="hp-tag"><span class="en">🔥 TRIP.COM STEAL! FOOT MASSAGER</span><span class="zh">🔥 Trip 神价！每房按脚机 + 2m 机场线</span></div>
+            <h5><span class="en">Hiyori Hotel Namba Station</span><span class="zh">大阪难波站前日和酒店</span></h5>
+            <div class="hp-sub"><span class="en">大阪难波站前日和酒店</span><span class="zh">Hiyori Hotel Namba Station</span></div>
+            <div class="hp-specs">
+              <span>🚶 <span class="en">2m Nankai Namba!</span><span class="zh">南海难波正对面 2m</span></span>
+              <span>📐 21–23㎡</span>
+              <span><span class="en">💆 Foot Massager + Supper</span><span class="zh">💆 按脚机+卷发棒+宵夜</span></span>
+            </div>
+            <div class="hp-live">⚡ <span class="en">Live 1/27–2/1: Trip.com RM 2,350 · Booking RM 2,630 (vs Official RM 3,814 — saves RM 1,464!)</span><span class="zh">实查 1/27–2/1：Trip RM 2,350 · Booking RM 2,630（官网 RM 3,814，Trip 直省 RM 1,464！）</span></div>
+            <p class="hp-note">📕 <span class="en">Zero-stress 2m walk to 06:35 airport train + foot massager, curling iron & free chazuke supper!</span><span class="zh">最后一天 06:35 推箱 2 分钟直上机场特急！每房配按脚机、卷发棒和免费茶泡饭宵夜。</span></p>
+            <div class="hp-foot">
+              <div>
+                <div class="hp-price">RM 2,350 <small>/5<span class="en">N</span><span class="zh">晚</span></small></div>
+                <div class="hp-per">RM 470/<span class="en">N</span><span class="zh">晚</span> · RM 235/<span class="en">pax/N</span><span class="zh">人/晚</span></div>
+              </div>
+              <div class="hp-btns" onclick="event.stopPropagation()">
+                <a class="icon-btn live-btn" href="https://www.google.com/travel/search?q=Hiyori+Hotel+Osaka+Namba+Station&ap=ugEHcHJpY2Vz&hl=en&gl=my&curr=MYR&ts=CAEaIAoCGgASGhIUCgcI6w8QARgbEgcI6w8QAhgBGAUyAggBKgkKBToDTVlSGgA" target="_blank" rel="noopener" title="Check Live 2027 Rates">🔍</a>
+                <a class="icon-btn" href="https://www.google.com/maps/search/?api=1&query=Hiyori+Hotel+Osaka+Namba+Station" target="_blank" rel="noopener" title="Google Maps">📍</a>
+                <a class="icon-btn" href="https://namba.hiyori-hotel.jp/" target="_blank" rel="noopener" title="Official Website">🌐</a>
+                <button type="button" class="pick-btn" onclick="selectHotel('osaka','osaka-hiyori')"><span class="en">Pick</span><span class="zh">选这间</span></button>
               </div>
             </div>
           </div>
@@ -776,7 +845,7 @@
             <span class="hp-score">9.5★ Agoda</span>
           </div>
           <div class="hp-body">
-            <div class="hp-tag"><span class="en">✨ BRAND-NEW 2025 · 9.5★</span><span class="zh">✨ 2025 全新现代大房 · 9.5★</span></div>
+            <div class="hp-tag"><span class="en">✨ BRAND-NEW 2025 · 9.5★ SUITE</span><span class="zh">✨ 2025 全新极简大房 · 9.5★</span></div>
             <h5><span class="en">&Here OSAKA NAMBA</span><span class="zh">大阪难波 &Here 现代酒店</span></h5>
             <div class="hp-sub"><span class="en">大阪难波 &Here 现代酒店</span><span class="zh">&Here OSAKA NAMBA</span></div>
             <div class="hp-specs">
@@ -784,13 +853,15 @@
               <span>📐 21–30㎡</span>
               <span><span class="en">✨ 2025 Minimalist Suite</span><span class="zh">✨ 2025 极简套房+微波炉</span></span>
             </div>
+            <div class="hp-live">⚡ <span class="en">Live 1/27–2/1: Agoda RM 2,975 · Google RM 3,185 (vs Official RM 769/N!)</span><span class="zh">实查 1/27–2/1：Agoda RM 2,975 · Google RM 3,185（比官网 RM 769/晚省不少！）</span></div>
             <p class="hp-note">📕 <span class="en">Opened Apr 2025! Ultra-clean spacious 21–30㎡ modern rooms, 180m to airport Rapi:t train!</span><span class="zh">2025 年全新极简现代风！21–30㎡ 超大房配微波炉，距机场南海电铁仅 180 米！</span></p>
             <div class="hp-foot">
               <div>
-                <div class="hp-price">RM 2,350 <small>/5<span class="en">N</span><span class="zh">晚</span></small></div>
-                <div class="hp-per">RM 470/<span class="en">N</span><span class="zh">晚</span> · RM 235/<span class="en">pax/N</span><span class="zh">人/晚</span></div>
+                <div class="hp-price">RM 2,975 <small>/5<span class="en">N</span><span class="zh">晚</span></small></div>
+                <div class="hp-per">RM 595/<span class="en">N</span><span class="zh">晚</span> · RM 298/<span class="en">pax/N</span><span class="zh">人/晚</span></div>
               </div>
               <div class="hp-btns" onclick="event.stopPropagation()">
+                <a class="icon-btn live-btn" href="https://www.google.com/travel/search?q=%26Here+OSAKA+NAMBA&ap=ugEHcHJpY2Vz&hl=en&gl=my&curr=MYR&ts=CAEaIAoCGgASGhIUCgcI6w8QARgbEgcI6w8QAhgBGAUyAggBKgkKBToDTVlSGgA" target="_blank" rel="noopener" title="Check Live 2027 Rates">🔍</a>
                 <a class="icon-btn" href="https://www.google.com/maps/search/?api=1&query=%26Here+OSAKA+NAMBA" target="_blank" rel="noopener" title="Google Maps">📍</a>
                 <a class="icon-btn" href="https://andherehotels-osakanamba.com/en/" target="_blank" rel="noopener" title="Official Website">🌐</a>
                 <button type="button" class="pick-btn" onclick="selectHotel('osaka','osaka-andhere')"><span class="en">Pick</span><span class="zh">选这间</span></button>
@@ -799,59 +870,32 @@
           </div>
         </div>
 
-        <div class="hpick" data-hotel-city="osaka" data-hotel-id="osaka-mercure" onclick="selectHotel('osaka','osaka-mercure')">
-          <div class="hp-img" onclick="event.stopPropagation(); zoomImg('images/hotel_mercure_namba.jpg', 'Mercure Tokyu Stay Namba (大阪难波美居东急 Stay) — 21–28㎡')">
-            <img src="images/hotel_mercure_namba.jpg" alt="Mercure Tokyu Stay Namba" loading="lazy">
-            <span class="hp-score">★ 4.4 / 9.0</span>
+        <div class="hpick more-hotel hidden-hotel" data-hotel-city="osaka" data-hotel-id="osaka-sotetsu" onclick="selectHotel('osaka','osaka-sotetsu')">
+          <div class="hp-img" onclick="event.stopPropagation(); zoomImg('images/hotel_sotetsu.jpg', 'Sotetsu Fresa Inn Namba (相铁 Fresa Inn 难波站前) — 18–20㎡ Twin')">
+            <img src="images/hotel_sotetsu.jpg" alt="Sotetsu Fresa Inn Namba" loading="lazy">
+            <span class="hp-score">★ 4.3 / 8.8</span>
           </div>
           <div class="hp-body">
-            <div class="hp-tag"><span class="en">🧺 MODERN + IN-ROOM WASHER</span><span class="zh">🧺 法式现代 + 房内洗烘机</span></div>
-            <h5><span class="en">Mercure Tokyu Stay Namba</span><span class="zh">大阪难波美居东急 Stay</span></h5>
-            <div class="hp-sub"><span class="en">大阪难波美居东急 Stay</span><span class="zh">Mercure Tokyu Stay Namba</span></div>
+            <div class="hp-tag"><span class="en">💰 1–3M STN · DOUBLE RM 1,129!</span><span class="zh">💰 1–3m 车站 · 双床 RM 2,129 / 小房 RM 1,129</span></div>
+            <h5><span class="en">Sotetsu Fresa Inn Namba</span><span class="zh">相铁 Fresa Inn 难波站前</span></h5>
+            <div class="hp-sub"><span class="en">相铁 Fresa Inn 难波站前</span><span class="zh">Sotetsu Fresa Inn Namba</span></div>
             <div class="hp-specs">
-              <span>🚶 <span class="en">4m Namba Exit 25</span><span class="zh">难波 25 口 4 分钟</span></span>
-              <span>📐 21–28㎡</span>
-              <span><span class="en">🧺 Washer/Dryer in Room</span><span class="zh">🧺 房内洗烘一体机！</span></span>
+              <span>🚶 <span class="en">1–3m Nankai & Metro</span><span class="zh">南海与地铁 1–3 分钟</span></span>
+              <span>📐 18–20㎡ Twin</span>
+              <span><span class="en">💰 Lowest Station Price</span><span class="zh">💰 黄金地段高性价比</span></span>
             </div>
-            <p class="hp-note">📕 <span class="en">XHS #1 practical modern pick: washer/dryer in room (pack half the winter clothes!). Confirm room type!</span><span class="zh">小红书实用神仙酒店！房内带洗烘一体机与微波炉（少带一半衣服！订房确认含洗衣机房型）。</span></p>
+            <div class="hp-live">⚡ <span class="en">Live Official 1/27–2/1: Twin RM 2,129 (Compact Double RM 1,129–1,223!) · Google RM 1,735</span><span class="zh">实查官网 1/27–2/1：宽双床 RM 2,129（紧凑双人房仅 RM 1,129–1,223！）· Google RM 1,735</span></div>
+            <p class="hp-note">📕 <span class="en">Lowest cost right by Nankai — budget shows 18–20㎡ Twin (RM 2,129) so you avoid the tiny 12㎡ room!</span><span class="zh">预算按舒适 18–20㎡ 双床（RM 2,129）算；若想极限省 RM 1,000 官网有 RM 1,129 紧凑房（但偏小）。</span></p>
             <div class="hp-foot">
               <div>
-                <div class="hp-price">RM 2,250 <small>/5<span class="en">N</span><span class="zh">晚</span></small></div>
-                <div class="hp-per">RM 450/<span class="en">N</span><span class="zh">晚</span> · RM 225/<span class="en">pax/N</span><span class="zh">人/晚</span></div>
+                <div class="hp-price">RM 2,129 <small>/5<span class="en">N</span><span class="zh">晚</span></small></div>
+                <div class="hp-per">RM 426/<span class="en">N</span><span class="zh">晚</span> · RM 213/<span class="en">pax/N</span><span class="zh">人/晚</span></div>
               </div>
               <div class="hp-btns" onclick="event.stopPropagation()">
-                <a class="icon-btn" href="https://www.google.com/maps/search/?api=1&query=Mercure+Tokyu+Stay+Osaka+Namba" target="_blank" rel="noopener" title="Google Maps">📍</a>
-                <a class="icon-btn" href="https://www.mercure-tokyustay-osaka.com/" target="_blank" rel="noopener" title="Official Website">🌐</a>
-                <button type="button" class="pick-btn" onclick="selectHotel('osaka','osaka-mercure')"><span class="en">Pick</span><span class="zh">选这间</span></button>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="hpick more-hotel hidden-hotel" data-hotel-city="osaka" data-hotel-id="osaka-onyado" onclick="selectHotel('osaka','osaka-onyado')">
-          <div class="hp-img" onclick="event.stopPropagation(); zoomImg('images/hotel_onyado_namba.jpg', 'Onyado Nono Namba (御宿野乃 难波天然温泉) — 20–24㎡ Twin')">
-            <img src="images/hotel_onyado_namba.jpg" alt="Onyado Nono Namba" loading="lazy">
-            <span class="hp-score">★ 4.5 / 9.2</span>
-          </div>
-          <div class="hp-body">
-            <div class="hp-tag"><span class="en">♨️ ONSEN + RELIEF SPA</span><span class="zh">♨️ 天然温泉 + 馆内指压SPA</span></div>
-            <h5><span class="en">Onyado Nono Namba</span><span class="zh">御宿野乃 难波天然温泉</span></h5>
-            <div class="hp-sub"><span class="en">御宿野乃 难波天然温泉</span><span class="zh">Onyado Nono Namba</span></div>
-            <div class="hp-specs">
-              <span>🚶 <span class="en">1m Nippombashi / 5m Namba</span><span class="zh">日本桥 1m / 难波 5m</span></span>
-              <span>📐 20–24㎡ Twin</span>
-              <span><span class="en">♨️ Onsen + Spa + Ramen</span><span class="zh">♨️ 温泉+指压+夜宵面</span></span>
-            </div>
-            <p class="hp-note">📕 <span class="en">Barefoot tatami + natural onsen + Relief Spa massage + free ramen! Book ≥20㎡ Twin.</span><span class="zh">赤脚榻榻米+天然温泉+馆内指压 SPA+免费拉面！避坑：务必订 20㎡ 以上双床。</span></p>
-            <div class="hp-foot">
-              <div>
-                <div class="hp-price">RM 2,000 <small>/5<span class="en">N</span><span class="zh">晚</span></small></div>
-                <div class="hp-per">RM 400/<span class="en">N</span><span class="zh">晚</span> · RM 200/<span class="en">pax/N</span><span class="zh">人/晚</span></div>
-              </div>
-              <div class="hp-btns" onclick="event.stopPropagation()">
-                <a class="icon-btn" href="https://www.google.com/maps/search/?api=1&query=Onyado+Nono+Namba+Natural+Hot+Spring" target="_blank" rel="noopener" title="Google Maps">📍</a>
-                <a class="icon-btn" href="https://dormy-hotels.com/dormyinn/hotels/nono_nanba/" target="_blank" rel="noopener" title="Official Website">🌐</a>
-                <button type="button" class="pick-btn" onclick="selectHotel('osaka','osaka-onyado')"><span class="en">Pick</span><span class="zh">选这间</span></button>
+                <a class="icon-btn live-btn" href="https://www.google.com/travel/search?q=Sotetsu+Fresa+Inn+Osaka-Namba&ap=ugEHcHJpY2Vz&hl=en&gl=my&curr=MYR&ts=CAEaIAoCGgASGhIUCgcI6w8QARgbEgcI6w8QAhgBGAUyAggBKgkKBToDTVlSGgA" target="_blank" rel="noopener" title="Check Live 2027 Rates">🔍</a>
+                <a class="icon-btn" href="https://www.google.com/maps/search/?api=1&query=Sotetsu+Fresa+Inn+Osaka-Namba" target="_blank" rel="noopener" title="Google Maps">📍</a>
+                <a class="icon-btn" href="https://sotetsu-hotels.com/en/fresa-inn/namba/" target="_blank" rel="noopener" title="Official Website">🌐</a>
+                <button type="button" class="pick-btn" onclick="selectHotel('osaka','osaka-sotetsu')"><span class="en">Pick</span><span class="zh">选这间</span></button>
               </div>
             </div>
           </div>
@@ -871,13 +915,15 @@
               <span>📐 20㎡+</span>
               <span><span class="en">☕ 2023 Botanical Chic</span><span class="zh">☕ 2023 新净+免费咖啡</span></span>
             </div>
+            <div class="hp-live">⚡ <span class="en">Live 1/27–2/1: Google Hotels RM 2,400 (RM 480/N)</span><span class="zh">实查 1/27–2/1：Google Hotels 实时 RM 2,400（RM 480/晚）</span></div>
             <p class="hp-note">📕 <span class="en">Fresh 2023 botanical-modern hotel, spotless clean, right by Namba Parks & Hirakuza Sumo!</span><span class="zh">2023 全新绿植现代风极干净！大堂免费星巴克，出门即 Namba Parks 灯光秀。</span></p>
             <div class="hp-foot">
               <div>
-                <div class="hp-price">RM 1,750 <small>/5<span class="en">N</span><span class="zh">晚</span></small></div>
-                <div class="hp-per">RM 350/<span class="en">N</span><span class="zh">晚</span> · RM 175/<span class="en">pax/N</span><span class="zh">人/晚</span></div>
+                <div class="hp-price">RM 2,400 <small>/5<span class="en">N</span><span class="zh">晚</span></small></div>
+                <div class="hp-per">RM 480/<span class="en">N</span><span class="zh">晚</span> · RM 240/<span class="en">pax/N</span><span class="zh">人/晚</span></div>
               </div>
               <div class="hp-btns" onclick="event.stopPropagation()">
+                <a class="icon-btn live-btn" href="https://www.google.com/travel/search?q=Hotel+Keihan+Namba+Grande&ap=ugEHcHJpY2Vz&hl=en&gl=my&curr=MYR&ts=CAEaIAoCGgASGhIUCgcI6w8QARgbEgcI6w8QAhgBGAUyAggBKgkKBToDTVlSGgA" target="_blank" rel="noopener" title="Check Live 2027 Rates">🔍</a>
                 <a class="icon-btn" href="https://www.google.com/maps/search/?api=1&query=Hotel+Keihan+Namba+Grande" target="_blank" rel="noopener" title="Google Maps">📍</a>
                 <a class="icon-btn" href="https://namba.hotelkeihan.co.jp/" target="_blank" rel="noopener" title="Official Website">🌐</a>
                 <button type="button" class="pick-btn" onclick="selectHotel('osaka','osaka-keihan')"><span class="en">Pick</span><span class="zh">选这间</span></button>
@@ -886,30 +932,63 @@
           </div>
         </div>
 
-        <div class="hpick more-hotel hidden-hotel" data-hotel-city="osaka" data-hotel-id="osaka-hiyori" onclick="selectHotel('osaka','osaka-hiyori')">
-          <div class="hp-img" onclick="event.stopPropagation(); zoomImg('images/hotel_hiyori.jpg', 'Hiyori Hotel Namba Station (大阪难波站前日和酒店) — 21–23㎡')">
-            <img src="images/hotel_hiyori.jpg" alt="Hiyori Hotel Namba Station" loading="lazy">
-            <span class="hp-score">★ 4.5 / 9.1</span>
+        <div class="hpick more-hotel hidden-hotel" data-hotel-city="osaka" data-hotel-id="osaka-onyado" onclick="selectHotel('osaka','osaka-onyado')">
+          <div class="hp-img" onclick="event.stopPropagation(); zoomImg('images/hotel_onyado_namba.jpg', 'Onyado Nono Namba (御宿野乃 难波天然温泉) — 20–24㎡ Twin')">
+            <img src="images/hotel_onyado_namba.jpg" alt="Onyado Nono Namba" loading="lazy">
+            <span class="hp-score">★ 4.5 / 9.2</span>
           </div>
           <div class="hp-body">
-            <div class="hp-tag"><span class="en">💆 FOOT MASSAGER IN ROOM</span><span class="zh">💆 每房配足底按摩机</span></div>
-            <h5><span class="en">Hiyori Hotel Namba Station</span><span class="zh">大阪难波站前日和酒店</span></h5>
-            <div class="hp-sub"><span class="en">大阪难波站前日和酒店</span><span class="zh">Hiyori Hotel Namba Station</span></div>
+            <div class="hp-tag"><span class="en">♨️ ONSEN + RELIEF SPA</span><span class="zh">♨️ 天然温泉 + 馆内指压SPA</span></div>
+            <h5><span class="en">Onyado Nono Namba</span><span class="zh">御宿野乃 难波天然温泉</span></h5>
+            <div class="hp-sub"><span class="en">御宿野乃 难波天然温泉</span><span class="zh">Onyado Nono Namba</span></div>
             <div class="hp-specs">
-              <span>🚶 <span class="en">2m Nankai Namba!</span><span class="zh">南海难波正对面 2m</span></span>
-              <span>📐 21–23㎡</span>
-              <span><span class="en">💆 Foot Massager + Supper</span><span class="zh">💆 按脚机+卷发棒+宵夜</span></span>
+              <span>🚶 <span class="en">1m Nippombashi / 5m Namba</span><span class="zh">日本桥 1m / 难波 5m</span></span>
+              <span>📐 20–24㎡ Twin</span>
+              <span><span class="en">♨️ Onsen + Spa + Ramen</span><span class="zh">♨️ 温泉+指压+夜宵面</span></span>
             </div>
-            <p class="hp-note">📕 <span class="en">Zero-stress 2m walk to airport train + foot massager, curling iron & free chazuke supper!</span><span class="zh">最后一天 2 分钟推箱上 Rapi:t！每房配按脚机、卷发棒和免费茶泡饭宵夜。</span></p>
+            <div class="hp-live">⚡ <span class="en">Live 1/27–2/1: Agoda RM 2,540 · Klook RM 3,575 · Official RM 3,620 (Agoda saves RM 1,080!)</span><span class="zh">实查 1/27–2/1：Agoda RM 2,540 · Klook RM 3,575 · 官网 RM 3,620（Agoda 省 RM 1,080！）</span></div>
+            <p class="hp-note">📕 <span class="en">Barefoot tatami + natural onsen + Relief Spa massage + free ramen! Book ≥20㎡ Twin.</span><span class="zh">赤脚榻榻米+天然温泉+馆内指压 SPA+免费拉面！避坑：务必订 20㎡ 以上双床。</span></p>
             <div class="hp-foot">
               <div>
-                <div class="hp-price">RM 2,400 <small>/5<span class="en">N</span><span class="zh">晚</span></small></div>
-                <div class="hp-per">RM 480/<span class="en">N</span><span class="zh">晚</span> · RM 240/<span class="en">pax/N</span><span class="zh">人/晚</span></div>
+                <div class="hp-price">RM 2,540 <small>/5<span class="en">N</span><span class="zh">晚</span></small></div>
+                <div class="hp-per">RM 508/<span class="en">N</span><span class="zh">晚</span> · RM 254/<span class="en">pax/N</span><span class="zh">人/晚</span></div>
               </div>
               <div class="hp-btns" onclick="event.stopPropagation()">
-                <a class="icon-btn" href="https://www.google.com/maps/search/?api=1&query=Hiyori+Hotel+Osaka+Namba+Station" target="_blank" rel="noopener" title="Google Maps">📍</a>
-                <a class="icon-btn" href="https://namba.hiyori-hotel.jp/" target="_blank" rel="noopener" title="Official Website">🌐</a>
-                <button type="button" class="pick-btn" onclick="selectHotel('osaka','osaka-hiyori')"><span class="en">Pick</span><span class="zh">选这间</span></button>
+                <a class="icon-btn live-btn" href="https://www.google.com/travel/search?q=Onyado+Nono+Namba+Natural+Hot+Spring&ap=ugEHcHJpY2Vz&hl=en&gl=my&curr=MYR&ts=CAEaIAoCGgASGhIUCgcI6w8QARgbEgcI6w8QAhgBGAUyAggBKgkKBToDTVlSGgA" target="_blank" rel="noopener" title="Check Live 2027 Rates">🔍</a>
+                <a class="icon-btn" href="https://www.google.com/maps/search/?api=1&query=Onyado+Nono+Namba+Natural+Hot+Spring" target="_blank" rel="noopener" title="Google Maps">📍</a>
+                <a class="icon-btn" href="https://dormy-hotels.com/dormyinn/hotels/nono_nanba/" target="_blank" rel="noopener" title="Official Website">🌐</a>
+                <button type="button" class="pick-btn" onclick="selectHotel('osaka','osaka-onyado')"><span class="en">Pick</span><span class="zh">选这间</span></button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hpick more-hotel hidden-hotel" data-hotel-city="osaka" data-hotel-id="osaka-mercure" onclick="selectHotel('osaka','osaka-mercure')">
+          <div class="hp-img" onclick="event.stopPropagation(); zoomImg('images/hotel_mercure_namba.jpg', 'Mercure Tokyu Stay Namba (大阪难波美居东急 Stay) — 21–28㎡')">
+            <img src="images/hotel_mercure_namba.jpg" alt="Mercure Tokyu Stay Namba" loading="lazy">
+            <span class="hp-score">★ 4.4 / 9.0</span>
+          </div>
+          <div class="hp-body">
+            <div class="hp-tag"><span class="en">🧺 MODERN + IN-ROOM WASHER</span><span class="zh">🧺 法式现代 + 房内洗烘机</span></div>
+            <h5><span class="en">Mercure Tokyu Stay Namba</span><span class="zh">大阪难波美居东急 Stay</span></h5>
+            <div class="hp-sub"><span class="en">大阪难波美居东急 Stay</span><span class="zh">Mercure Tokyu Stay Namba</span></div>
+            <div class="hp-specs">
+              <span>🚶 <span class="en">4m Namba Exit 25</span><span class="zh">难波 25 口 4 分钟</span></span>
+              <span>📐 21–28㎡</span>
+              <span><span class="en">🧺 Washer/Dryer in Room</span><span class="zh">🧺 房内洗烘一体机！</span></span>
+            </div>
+            <div class="hp-live">⚡ <span class="en">Live 1/27–2/1: Google Hotels RM 2,830 (RM 566/N)</span><span class="zh">实查 1/27–2/1：Google Hotels 实时 RM 2,830（RM 566/晚）</span></div>
+            <p class="hp-note">📕 <span class="en">XHS #1 practical modern pick: washer/dryer in room (pack half the winter clothes!). Confirm room type!</span><span class="zh">小红书实用神仙酒店！房内带洗烘一体机与微波炉（少带一半衣服！订房确认含洗衣机房型）。</span></p>
+            <div class="hp-foot">
+              <div>
+                <div class="hp-price">RM 2,830 <small>/5<span class="en">N</span><span class="zh">晚</span></small></div>
+                <div class="hp-per">RM 566/<span class="en">N</span><span class="zh">晚</span> · RM 283/<span class="en">pax/N</span><span class="zh">人/晚</span></div>
+              </div>
+              <div class="hp-btns" onclick="event.stopPropagation()">
+                <a class="icon-btn live-btn" href="https://www.google.com/travel/search?q=Mercure+Tokyu+Stay+Osaka+Namba&ap=ugEHcHJpY2Vz&hl=en&gl=my&curr=MYR&ts=CAEaIAoCGgASGhIUCgcI6w8QARgbEgcI6w8QAhgBGAUyAggBKgkKBToDTVlSGgA" target="_blank" rel="noopener" title="Check Live 2027 Rates">🔍</a>
+                <a class="icon-btn" href="https://www.google.com/maps/search/?api=1&query=Mercure+Tokyu+Stay+Osaka+Namba" target="_blank" rel="noopener" title="Google Maps">📍</a>
+                <a class="icon-btn" href="https://www.mercure-tokyustay-osaka.com/" target="_blank" rel="noopener" title="Official Website">🌐</a>
+                <button type="button" class="pick-btn" onclick="selectHotel('osaka','osaka-mercure')"><span class="en">Pick</span><span class="zh">选这间</span></button>
               </div>
             </div>
           </div>
@@ -929,45 +1008,18 @@
               <span>📐 23–27㎡</span>
               <span><span class="en">🛁 Deep Soaking Tub</span><span class="zh">🛁 独立深浴缸干湿分离</span></span>
             </div>
+            <div class="hp-live">⚡ <span class="en">Live 1/27–2/1: Klook RM 3,095 · Booking RM 3,215 · Official RM 3,320 · Agoda RM 3,465</span><span class="zh">实查 1/27–2/1：Klook RM 3,095 · Booking RM 3,215 · Agoda RM 3,465</span></div>
             <p class="hp-note">📕 <span class="en">Iconic modern chic steps from Glico & Onitsuka Tiger! Big 23–27㎡ rooms w/ deep soaking tubs.</span><span class="zh">黑红摩登设计感，出门即格力高与鬼冢虎！23–27㎡ 大房配独立深浴缸。</span></p>
             <div class="hp-foot">
               <div>
-                <div class="hp-price">RM 2,500 <small>/5<span class="en">N</span><span class="zh">晚</span></small></div>
-                <div class="hp-per">RM 500/<span class="en">N</span><span class="zh">晚</span> · RM 250/<span class="en">pax/N</span><span class="zh">人/晚</span></div>
+                <div class="hp-price">RM 3,095 <small>/5<span class="en">N</span><span class="zh">晚</span></small></div>
+                <div class="hp-per">RM 619/<span class="en">N</span><span class="zh">晚</span> · RM 310/<span class="en">pax/N</span><span class="zh">人/晚</span></div>
               </div>
               <div class="hp-btns" onclick="event.stopPropagation()">
+                <a class="icon-btn live-btn" href="https://www.google.com/travel/search?q=Cross+Hotel+Osaka&ap=ugEHcHJpY2Vz&hl=en&gl=my&curr=MYR&ts=CAEaIAoCGgASGhIUCgcI6w8QARgbEgcI6w8QAhgBGAUyAggBKgkKBToDTVlSGgA" target="_blank" rel="noopener" title="Check Live 2027 Rates">🔍</a>
                 <a class="icon-btn" href="https://www.google.com/maps/search/?api=1&query=Cross+Hotel+Osaka" target="_blank" rel="noopener" title="Google Maps">📍</a>
                 <a class="icon-btn" href="https://www.crosshotel.com/osaka/en/" target="_blank" rel="noopener" title="Official Website">🌐</a>
                 <button type="button" class="pick-btn" onclick="selectHotel('osaka','osaka-cross')"><span class="en">Pick</span><span class="zh">选这间</span></button>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="hpick more-hotel hidden-hotel" data-hotel-city="osaka" data-hotel-id="osaka-sotetsu" onclick="selectHotel('osaka','osaka-sotetsu')">
-          <div class="hp-img" onclick="event.stopPropagation(); zoomImg('images/hotel_sotetsu.jpg', 'Sotetsu Fresa Inn Namba (相铁 Fresa Inn 难波站前) — 18–20㎡ Twin')">
-            <img src="images/hotel_sotetsu.jpg" alt="Sotetsu Fresa Inn Namba" loading="lazy">
-            <span class="hp-score">★ 4.3 / 8.8</span>
-          </div>
-          <div class="hp-body">
-            <div class="hp-tag"><span class="en">💰 CHEAPEST · 1–3M STN</span><span class="zh">💰 最低价 · 1–3m 直达站</span></div>
-            <h5><span class="en">Sotetsu Fresa Inn Namba</span><span class="zh">相铁 Fresa Inn 难波站前</span></h5>
-            <div class="hp-sub"><span class="en">相铁 Fresa Inn 难波站前</span><span class="zh">Sotetsu Fresa Inn Namba</span></div>
-            <div class="hp-specs">
-              <span>🚶 <span class="en">1–3m Nankai & Metro</span><span class="zh">南海与地铁 1–3 分钟</span></span>
-              <span>📐 18–20㎡ Twin</span>
-              <span><span class="en">💰 Lowest Station Price</span><span class="zh">💰 黄金地段最低价</span></span>
-            </div>
-            <p class="hp-note">📕 <span class="en">Lowest price right by Nankai — MUST book 18–20㎡ Twin (skip tiny 12㎡ standard double!).</span><span class="zh">交通与价格王炸！避坑：千万避开 12㎡ 迷你大床房，务必订 18–20㎡ 双床。</span></p>
-            <div class="hp-foot">
-              <div>
-                <div class="hp-price">RM 1,300 <small>/5<span class="en">N</span><span class="zh">晚</span></small></div>
-                <div class="hp-per">RM 260/<span class="en">N</span><span class="zh">晚</span> · RM 130/<span class="en">pax/N</span><span class="zh">人/晚</span></div>
-              </div>
-              <div class="hp-btns" onclick="event.stopPropagation()">
-                <a class="icon-btn" href="https://www.google.com/maps/search/?api=1&query=Sotetsu+Fresa+Inn+Osaka-Namba" target="_blank" rel="noopener" title="Google Maps">📍</a>
-                <a class="icon-btn" href="https://sotetsu-hotels.com/en/fresa-inn/namba/" target="_blank" rel="noopener" title="Official Website">🌐</a>
-                <button type="button" class="pick-btn" onclick="selectHotel('osaka','osaka-sotetsu')"><span class="en">Pick</span><span class="zh">选这间</span></button>
               </div>
             </div>
           </div>
@@ -987,13 +1039,15 @@
               <span>📐 27–30㎡ HUGE</span>
               <span><span class="en">💆 Thai SPA Cenvaree</span><span class="zh">💆 正宗高端泰式 SPA</span></span>
             </div>
+            <div class="hp-live">⚡ <span class="en">Live 1/27–2/1: Google Hotels RM 3,415 (RM 683/N)</span><span class="zh">实查 1/27–2/1：Google Hotels 实时 RM 3,415（RM 683/晚）</span></div>
             <p class="hp-note">📕 <span class="en">2023 33-floor 5-star modern tower! Huge 27–30㎡ rooms + authentic Thai SPA Cenvaree.</span><span class="zh">2023 新开业 33 层五星高空塔！27–30㎡ 阔绰空间 + 正宗泰式 SPA 与高空酒吧。</span></p>
             <div class="hp-foot">
               <div>
-                <div class="hp-price">RM 3,400 <small>/5<span class="en">N</span><span class="zh">晚</span></small></div>
-                <div class="hp-per">RM 680/<span class="en">N</span><span class="zh">晚</span> · RM 340/<span class="en">pax/N</span><span class="zh">人/晚</span></div>
+                <div class="hp-price">RM 3,415 <small>/5<span class="en">N</span><span class="zh">晚</span></small></div>
+                <div class="hp-per">RM 683/<span class="en">N</span><span class="zh">晚</span> · RM 342/<span class="en">pax/N</span><span class="zh">人/晚</span></div>
               </div>
               <div class="hp-btns" onclick="event.stopPropagation()">
+                <a class="icon-btn live-btn" href="https://www.google.com/travel/search?q=Centara+Grand+Hotel+Osaka&ap=ugEHcHJpY2Vz&hl=en&gl=my&curr=MYR&ts=CAEaIAoCGgASGhIUCgcI6w8QARgbEgcI6w8QAhgBGAUyAggBKgkKBToDTVlSGgA" target="_blank" rel="noopener" title="Check Live 2027 Rates">🔍</a>
                 <a class="icon-btn" href="https://www.google.com/maps/search/?api=1&query=Centara+Grand+Hotel+Osaka" target="_blank" rel="noopener" title="Google Maps">📍</a>
                 <a class="icon-btn" href="https://www.centarahotelsresorts.com/centaragrand/cgoj" target="_blank" rel="noopener" title="Official Website">🌐</a>
                 <button type="button" class="pick-btn" onclick="selectHotel('osaka','osaka-centara')"><span class="en">Pick</span><span class="zh">选这间</span></button>
@@ -2820,7 +2874,7 @@
   </section>
 
   <footer class="foot-note">
-    <span class="en">Exchange rate: ¥100 ≈ RM 2.65 · Verified real photos + Google &amp; Xiaohongshu reviews · </span><span class="zh">汇率参考：¥100 ≈ RM 2.65 · 实景图片 + Google 与小红书真实评价 · </span>
+    <span class="en">Exchange rate: ¥100 ≈ RM 2.57 (card ~RM 2.65) · Hotel quotes live-verified Dec 31, 2026 for exact 2027 dates · </span><span class="zh">实时汇率：¥100 ≈ RM 2.57（刷卡约 2.65）· 18 间酒店已于 2026/12/31 按准确日期实查 · </span>
     <a href="v2.html"><span class="en">Compare v2 Long-Scroll View</span><span class="zh">查看旧版 v2 长页视图</span></a>
   </footer>
 </main>
@@ -2892,24 +2946,24 @@
   const BASE_FOOD = 1850;
 
   const HOTELS = {
-    'kyoto-elcient': { city:'kyoto', cost:960, en:'Hotel Elcient Kyoto', zh:'京都艾尔森特酒店', short:'艾尔森特', img:'images/hotel_elcient.webp', map:'https://www.google.com/maps/search/?api=1&query=Hotel+Elcient+Kyoto' },
-    'kyoto-ala':     { city:'kyoto', cost:1560, en:'Ala Hotel Kyoto (9.5★)', zh:'京都阿拉酒店 (9.5★现代温泉)', short:'阿拉 Ala', img:'images/hotel_ala_kyoto.jpg', map:'https://www.google.com/maps/search/?api=1&query=Ala+Hotel+Kyoto' },
-    'kyoto-dormy':   { city:'kyoto', cost:1400, en:'Dormy Inn Kyoto (Onsen)', zh:'多美迎京都 (温泉+按摩椅)', short:'多美迎', img:'images/hotel_dormy_kyoto.jpg', map:'https://www.google.com/maps/search/?api=1&query=Dormy+Inn+Premium+Kyoto+Ekimae' },
-    'kyoto-onyado':  { city:'kyoto', cost:1640, en:'Onyado Nono Kyoto', zh:'御宿野乃京都七条', short:'御宿野乃', img:'images/hotel_onyado_kyoto.jpg', map:'https://www.google.com/maps/search/?api=1&query=Onyado+Nono+Kyoto+Shichijo' },
-    'kyoto-sakura':  { city:'kyoto', cost:1120, en:'Sakura Terrace Kyoto', zh:'京都樱花露台酒店', short:'樱花露台', img:'images/hotel_sakura_kyoto.jpg', map:'https://www.google.com/maps/search/?api=1&query=Sakura+Terrace+Kyoto' },
+    'kyoto-sakura':  { city:'kyoto', cost:904,  en:'Sakura Terrace Kyoto', zh:'京都樱花露台酒店', short:'樱花露台', img:'images/hotel_sakura_kyoto.jpg', map:'https://www.google.com/maps/search/?api=1&query=Sakura+Terrace+Kyoto' },
+    'kyoto-elcient': { city:'kyoto', cost:1140, en:'Hotel Elcient Kyoto', zh:'京都艾尔森特酒店', short:'艾尔森特', img:'images/hotel_elcient.webp', map:'https://www.google.com/maps/search/?api=1&query=Hotel+Elcient+Kyoto' },
+    'kyoto-ref':     { city:'kyoto', cost:1304, en:'REF Kyoto Hachijoguchi', zh:'京都八条口 REF', short:'REF 京都', img:'images/hotel_ref_kyoto.jpg', map:'https://www.google.com/maps/search/?api=1&query=REF+Kyoto+Hachijoguchi+by+Vessel+Hotels' },
+    'kyoto-ala':     { city:'kyoto', cost:1336, en:'Ala Hotel Kyoto (9.5★)', zh:'京都阿拉酒店 (9.5★现代温泉)', short:'阿拉 Ala', img:'images/hotel_ala_kyoto.jpg', map:'https://www.google.com/maps/search/?api=1&query=Ala+Hotel+Kyoto' },
+    'kyoto-vischio': { city:'kyoto', cost:1420, en:'Hotel Vischio Kyoto', zh:'京都比偲奇酒店', short:'比偲奇', img:'images/hotel_vischio.jpg', map:'https://www.google.com/maps/search/?api=1&query=Hotel+Vischio+Kyoto' },
+    'kyoto-dormy':   { city:'kyoto', cost:1708, en:'Dormy Inn Kyoto (Onsen)', zh:'多美迎京都 (温泉+按摩椅)', short:'多美迎', img:'images/hotel_dormy_kyoto.jpg', map:'https://www.google.com/maps/search/?api=1&query=Dormy+Inn+Premium+Kyoto+Ekimae' },
     'kyoto-mitsui':  { city:'kyoto', cost:1800, en:'Mitsui Garden Kyoto Stn', zh:'三井花园京都站前', short:'三井花园', img:'images/hotel_mitsui_kyoto.jpg', map:'https://www.google.com/maps/search/?api=1&query=Mitsui+Garden+Hotel+Kyoto+Station' },
-    'kyoto-vischio': { city:'kyoto', cost:1800, en:'Hotel Vischio Kyoto', zh:'京都比偲奇酒店', short:'比偲奇', img:'images/hotel_vischio.jpg', map:'https://www.google.com/maps/search/?api=1&query=Hotel+Vischio+Kyoto' },
-    'kyoto-ref':     { city:'kyoto', cost:1080, en:'REF Kyoto Hachijoguchi', zh:'京都八条口 REF', short:'REF 京都', img:'images/hotel_ref_kyoto.jpg', map:'https://www.google.com/maps/search/?api=1&query=REF+Kyoto+Hachijoguchi+by+Vessel+Hotels' },
-    'osaka-forza':   { city:'osaka', cost:1450, en:'Hotel Forza Osaka Namba', zh:'大阪难波福尔扎酒店', short:'福尔扎', img:'images/hotel_forza.webp', map:'https://www.google.com/maps/search/?api=1&query=Hotel+Forza+Osaka+Namba+Dotonbori' },
-    'osaka-candeo':  { city:'osaka', cost:1800, en:'Candeo Namba (17F SkySpa)', zh:'大阪光芒 (17F天空温泉)', short:'光芒 Candeo', img:'images/hotel_candeo_namba.jpg', map:'https://www.google.com/maps/search/?api=1&query=Candeo+Hotels+Osaka+Namba' },
-    'osaka-andhere': { city:'osaka', cost:2350, en:'&Here OSAKA NAMBA (2025)', zh:'大阪 &Here (2025全新大房)', short:'&Here 2025', img:'images/hotel_andhere_namba.jpg', map:'https://www.google.com/maps/search/?api=1&query=%26Here+OSAKA+NAMBA' },
-    'osaka-mercure': { city:'osaka', cost:2250, en:'Mercure Tokyu Stay (Washer)', zh:'美居东急 Stay (房内洗烘机)', short:'美居东急', img:'images/hotel_mercure_namba.jpg', map:'https://www.google.com/maps/search/?api=1&query=Mercure+Tokyu+Stay+Osaka+Namba' },
-    'osaka-onyado':  { city:'osaka', cost:2000, en:'Onyado Nono Namba', zh:'御宿野乃难波', short:'御宿野乃', img:'images/hotel_onyado_namba.jpg', map:'https://www.google.com/maps/search/?api=1&query=Onyado+Nono+Namba+Natural+Hot+Spring' },
-    'osaka-keihan':  { city:'osaka', cost:1750, en:'Keihan Namba Grande', zh:'难波京阪格兰德', short:'京阪格兰德', img:'images/hotel_keihan_namba.jpg', map:'https://www.google.com/maps/search/?api=1&query=Hotel+Keihan+Namba+Grande' },
-    'osaka-hiyori':  { city:'osaka', cost:2400, en:'Hiyori Namba Station', zh:'难波站前日和酒店', short:'日和 Hiyori', img:'images/hotel_hiyori.jpg', map:'https://www.google.com/maps/search/?api=1&query=Hiyori+Hotel+Osaka+Namba+Station' },
-    'osaka-cross':   { city:'osaka', cost:2500, en:'Cross Hotel Osaka', zh:'大阪十字酒店', short:'Cross 十字', img:'images/hotel_cross_osaka.jpg', map:'https://www.google.com/maps/search/?api=1&query=Cross+Hotel+Osaka' },
-    'osaka-sotetsu': { city:'osaka', cost:1300, en:'Sotetsu Fresa Namba Twin', zh:'相铁难波双床', short:'相铁难波', img:'images/hotel_sotetsu.jpg', map:'https://www.google.com/maps/search/?api=1&query=Sotetsu+Fresa+Inn+Osaka-Namba' },
-    'osaka-centara': { city:'osaka', cost:3400, en:'Centara Grand Osaka 5★', zh:'大阪盛泰澜五星', short:'盛泰澜 5★', img:'images/hotel_centara_osaka.jpg', map:'https://www.google.com/maps/search/?api=1&query=Centara+Grand+Hotel+Osaka' },
+    'kyoto-onyado':  { city:'kyoto', cost:2320, en:'Onyado Nono Kyoto', zh:'御宿野乃京都七条', short:'御宿野乃', img:'images/hotel_onyado_kyoto.jpg', map:'https://www.google.com/maps/search/?api=1&query=Onyado+Nono+Kyoto+Shichijo' },
+    'osaka-forza':   { city:'osaka', cost:2075, en:'Hotel Forza Osaka Namba', zh:'大阪难波福尔扎酒店', short:'福尔扎', img:'images/hotel_forza.webp', map:'https://www.google.com/maps/search/?api=1&query=Hotel+Forza+Osaka+Namba+Dotonbori' },
+    'osaka-sotetsu': { city:'osaka', cost:2129, en:'Sotetsu Fresa Namba Twin', zh:'相铁难波双床', short:'相铁双床', img:'images/hotel_sotetsu.jpg', map:'https://www.google.com/maps/search/?api=1&query=Sotetsu+Fresa+Inn+Osaka-Namba' },
+    'osaka-candeo':  { city:'osaka', cost:2330, en:'Candeo Namba (17F SkySpa)', zh:'大阪光芒 (17F天空温泉)', short:'光芒 Candeo', img:'images/hotel_candeo_namba.jpg', map:'https://www.google.com/maps/search/?api=1&query=Candeo+Hotels+Osaka+Namba' },
+    'osaka-hiyori':  { city:'osaka', cost:2350, en:'Hiyori Namba Station', zh:'难波站前日和酒店', short:'日和 Hiyori', img:'images/hotel_hiyori.jpg', map:'https://www.google.com/maps/search/?api=1&query=Hiyori+Hotel+Osaka+Namba+Station' },
+    'osaka-keihan':  { city:'osaka', cost:2400, en:'Keihan Namba Grande', zh:'难波京阪格兰德', short:'京阪格兰德', img:'images/hotel_keihan_namba.jpg', map:'https://www.google.com/maps/search/?api=1&query=Hotel+Keihan+Namba+Grande' },
+    'osaka-onyado':  { city:'osaka', cost:2540, en:'Onyado Nono Namba', zh:'御宿野乃难波', short:'御宿野乃', img:'images/hotel_onyado_namba.jpg', map:'https://www.google.com/maps/search/?api=1&query=Onyado+Nono+Namba+Natural+Hot+Spring' },
+    'osaka-mercure': { city:'osaka', cost:2830, en:'Mercure Tokyu Stay (Washer)', zh:'美居东急 Stay (房内洗烘机)', short:'美居东急', img:'images/hotel_mercure_namba.jpg', map:'https://www.google.com/maps/search/?api=1&query=Mercure+Tokyu+Stay+Osaka+Namba' },
+    'osaka-andhere': { city:'osaka', cost:2975, en:'&Here OSAKA NAMBA (2025)', zh:'大阪 &Here (2025全新大房)', short:'&Here 2025', img:'images/hotel_andhere_namba.jpg', map:'https://www.google.com/maps/search/?api=1&query=%26Here+OSAKA+NAMBA' },
+    'osaka-cross':   { city:'osaka', cost:3095, en:'Cross Hotel Osaka', zh:'大阪十字酒店', short:'Cross 十字', img:'images/hotel_cross_osaka.jpg', map:'https://www.google.com/maps/search/?api=1&query=Cross+Hotel+Osaka' },
+    'osaka-centara': { city:'osaka', cost:3415, en:'Centara Grand Osaka 5★', zh:'大阪盛泰澜五星', short:'盛泰澜 5★', img:'images/hotel_centara_osaka.jpg', map:'https://www.google.com/maps/search/?api=1&query=Centara+Grand+Hotel+Osaka' },
   };
 
   const SUMOS = {
@@ -2926,6 +2980,8 @@
     day: 1,
     kyoto: 'kyoto-elcient',
     osaka: 'osaka-forza',
+    customKyoto: 0,
+    customOsaka: 0,
     sumo: 'sumo-none',
     extras: {},
     todos: {},
@@ -3024,6 +3080,15 @@
   function selectHotel(city, hid) {
     if (!HOTELS[hid]) return;
     state[city] = hid;
+    if (city === 'kyoto') { state.customKyoto = 0; const inp = document.getElementById('custom-kyoto'); if (inp) inp.value = ''; }
+    if (city === 'osaka') { state.customOsaka = 0; const inp = document.getElementById('custom-osaka'); if (inp) inp.value = ''; }
+    renderAll();
+  }
+
+  function setCustomPrice(city, val) {
+    const n = parseInt(val, 10);
+    if (city === 'kyoto') state.customKyoto = (n > 0 ? n : 0);
+    if (city === 'osaka') state.customOsaka = (n > 0 ? n : 0);
     renderAll();
   }
 
@@ -3041,6 +3106,20 @@
   function resetBase() {
     state.kyoto = 'kyoto-elcient';
     state.osaka = 'osaka-forza';
+    state.customKyoto = 0; state.customOsaka = 0;
+    document.getElementById('custom-kyoto').value = '';
+    document.getElementById('custom-osaka').value = '';
+    state.sumo = 'sumo-none';
+    state.extras = {};
+    renderAll();
+  }
+
+  function applyCheapestPreset() {
+    state.kyoto = 'kyoto-sakura';
+    state.osaka = 'osaka-forza';
+    state.customKyoto = 0; state.customOsaka = 0;
+    document.getElementById('custom-kyoto').value = '';
+    document.getElementById('custom-osaka').value = '';
     state.sumo = 'sumo-none';
     state.extras = {};
     renderAll();
@@ -3049,6 +3128,9 @@
   function applyModernPreset() {
     state.kyoto = 'kyoto-ala';
     state.osaka = 'osaka-candeo';
+    state.customKyoto = 0; state.customOsaka = 0;
+    document.getElementById('custom-kyoto').value = '';
+    document.getElementById('custom-osaka').value = '';
     state.sumo = 'sumo-none';
     state.extras = {};
     renderAll();
@@ -3059,20 +3141,23 @@
     const k = HOTELS[state.kyoto] || HOTELS['kyoto-elcient'];
     const o = HOTELS[state.osaka] || HOTELS['osaka-forza'];
     const s = SUMOS[state.sumo] || SUMOS['sumo-none'];
+    const kCost = state.customKyoto > 0 ? state.customKyoto : k.cost;
+    const oCost = state.customOsaka > 0 ? state.customOsaka : o.cost;
 
     // Update Hotel cards & day hotel strips
     ['kyoto', 'osaka'].forEach(city => {
       const curId = state[city];
       const h = HOTELS[curId];
+      const cCost = city === 'kyoto' ? kCost : oCost;
       document.querySelectorAll(`.hpick[data-hotel-city="${city}"]`).forEach(card => {
         const sel = card.dataset.hotelId === curId;
         card.classList.toggle('selected', sel);
         const btn = card.querySelector('.pick-btn');
         if (btn) btn.textContent = sel ? (zh ? '✓ 已选' : '✓ Picked') : (zh ? '选这间' : 'Pick');
       });
-      document.getElementById('badge-' + city).textContent = `✓ ${zh ? h.short : h.en} · RM ${h.cost.toLocaleString()}`;
+      document.getElementById('badge-' + city).textContent = `✓ ${zh ? h.short : h.en} · RM ${cCost.toLocaleString()}`;
       document.querySelectorAll(`.cur-${city}-img`).forEach(el => { el.src = h.img; el.alt = zh ? h.zh : h.en; });
-      document.querySelectorAll(`.cur-${city}-name`).forEach(el => el.textContent = `${zh ? h.zh : h.en} · RM ${h.cost.toLocaleString()}`);
+      document.querySelectorAll(`.cur-${city}-name`).forEach(el => el.textContent = `${zh ? h.zh : h.en} · RM ${cCost.toLocaleString()}`);
       document.querySelectorAll(`.cur-${city}-map`).forEach(el => el.href = h.map);
     });
 
@@ -3102,7 +3187,7 @@
       document.querySelectorAll(`[data-toggle-extra="${chk.id}"]`).forEach(b => b.classList.toggle('active', on));
     });
 
-    const hotels = k.cost + o.cost;
+    const hotels = kCost + oCost;
     const food = BASE_FOOD + foodDelta;
     const extrasTotal = s.cost + optCost;
     const total = FIXED_FLIGHTS + hotels + food + FIXED_TRANSIT + FIXED_CORE + extrasTotal + FIXED_MISC;
@@ -3148,6 +3233,9 @@
     document.documentElement.setAttribute('data-lang', state.lang);
     document.documentElement.lang = state.lang === 'zh' ? 'zh-Hans' : 'en';
     document.getElementById('lang-toggle').textContent = state.lang === 'zh' ? 'EN' : '中文';
+    const ph = state.lang === 'zh' ? '自定义 RM' : 'Custom RM';
+    document.getElementById('custom-kyoto').placeholder = ph;
+    document.getElementById('custom-osaka').placeholder = ph;
     renderAll();
     if (map) renderMap('all');
   }
@@ -3240,6 +3328,8 @@
       if (raw) {
         const saved = JSON.parse(raw);
         Object.assign(state, saved);
+        if (state.customKyoto > 0) document.getElementById('custom-kyoto').value = state.customKyoto;
+        if (state.customOsaka > 0) document.getElementById('custom-osaka').value = state.customOsaka;
       } else {
         // Carry over ticked todos from v2/v6 if any
         const old = localStorage.getItem('kansai2027_unified_v2') || localStorage.getItem('kansai2027_master_v6');
